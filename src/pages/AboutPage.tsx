@@ -13,7 +13,7 @@ export function AboutPage() {
 
   return (
     <>
-      <MissionSection headingAs="h1" className="pt-32 lg:pt-36" />
+      <MissionSection headingAs="h1" />
       <PrivacySection />
       {/* No closing CTA here: the contact form is already an ask, and a second
           one stacked under it reads as noise. */}

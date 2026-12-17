@@ -1,47 +1,55 @@
 export type Feature = {
-  id: string;
+  id: 'navigation' | 'reports' | 'sharing' | 'offline' | 'sos';
   title: string;
+  /** One or two sentences, for the cards on the home page. */
+  summary: string;
+  /** The fuller version, for the features page. */
   body: string;
 };
 
 /**
  * What the app does once you are actually walking.
  *
- * Every entry below reflects functionality described on the current
- * SafeWalkMaps product pages — nothing here is invented for the redesign.
+ * All of it is still in development and being tried in the beta, so wherever
+ * these are shown, BETA_NOTE is shown with them.
  */
 export const features: Feature[] = [
   {
     id: 'navigation',
-    title: 'Turn-by-turn, with the score in view',
-    body: 'Walking directions that keep the route’s safety score and the reason behind it on screen, instead of burying them behind a tap.',
-  },
-  {
-    id: 'updates',
-    title: 'Updates mid-walk',
-    body: 'If a new report lands on the street ahead or a closure appears, SafeWalkMaps offers you a re-route rather than quietly changing its mind.',
-  },
-  {
-    id: 'sharing',
-    title: 'Share the walk, not your history',
-    body: 'Send someone a temporary link that follows you until you arrive, then expires. No permanent trail, no account needed to use it.',
+    title: 'Directions that keep the score in view',
+    summary:
+      'See the next turn and the reason behind the route. If something changes ahead, you are offered a new route.',
+    body: 'Turn-by-turn walking directions, with the route’s score and the reason behind it always on screen. If a new report lands on the street ahead, you are offered another route. SafeWalkMaps never changes it without asking.',
   },
   {
     id: 'reports',
     title: 'Report what the data misses',
-    body: 'A light that is out, a pavement that is closed, an underpass that feels wrong. Two taps, anonymous, and it feeds back into everyone’s routing.',
+    summary:
+      'A light that is out, a closed pavement. Two taps, anonymous, and it helps the next person.',
+    body: 'A light that is out, a pavement that is closed, an underpass that feels wrong. Two taps, anonymous, and it counts towards everyone’s routes. Each report fades as it gets older.',
+  },
+  {
+    id: 'sharing',
+    title: 'Share the walk, not your history',
+    summary: 'Send a link that follows you until you arrive, then stops working.',
+    body: 'Send someone a link that follows you until you arrive, then stops working. There is no trail left behind, and no account needed.',
   },
   {
     id: 'offline',
     title: 'Works without a signal',
-    body: 'Download an area before you leave and keep navigation and saved safety scores. Live reports sync back up when you reconnect.',
+    summary: 'Download an area before you leave. Directions and saved scores carry on.',
+    body: 'Download an area before you leave, and directions and saved scores carry on without a signal. New reports catch up when you are back online.',
   },
   {
     id: 'sos',
-    title: 'SOS when you need it',
-    body: 'Alerts emergency services with your location, notifies your emergency contacts with a link to follow, and sounds an alarm from your phone.',
+    title: 'SOS, for when something is wrong',
+    summary: 'One press to alert people with your location and sound an alarm.',
+    body: 'One press to alert emergency services with your location, send your emergency contacts a link to follow, and sound an alarm on your phone.',
   },
 ];
+
+export const BETA_NOTE =
+  'We are still building all of this, and trying it out in our beta in London and Sheffield.';
 
 export type Scenario = {
   id: string;
@@ -50,39 +58,37 @@ export type Scenario = {
   body: string;
 };
 
-/**
- * Real situations, written without implying cities are dangerous.
- */
+/** Ordinary walks, in the order a night happens. */
 export const scenarios: Scenario[] = [
   {
-    id: 'library',
-    title: 'Leaving the library late',
-    time: '23:40',
-    body: 'The quickest way back cuts behind the sports hall. SafeWalkMaps shows you what three extra minutes on the main road buys you, and you decide.',
-  },
-  {
-    id: 'station',
-    title: 'Walking home from the station',
-    time: '22:15',
-    body: 'You take the same route most nights without thinking about it. Worth knowing whether the one street over is better lit.',
+    id: 'new-city',
+    title: 'A city you do not know yet',
+    time: '20:05',
+    body: 'You have no local instinct to fall back on. The score and the reasons behind it stand in until you do.',
   },
   {
     id: 'dinner',
     title: 'Heading back after dinner',
     time: '21:30',
-    body: 'An unfamiliar part of town and a phone on 12%. Download the area first and the directions keep working either way.',
+    body: 'An unfamiliar part of town and a phone on 12%. Download the area first and the directions keep working.',
+  },
+  {
+    id: 'station',
+    title: 'Walking home from the station',
+    time: '22:15',
+    body: 'You take the same way most nights without thinking about it. It is worth knowing if the next street over is better lit.',
+  },
+  {
+    id: 'library',
+    title: 'Leaving the library late',
+    time: '23:40',
+    body: 'The quickest way back cuts behind the sports hall. You can see what three more minutes on the main road buys you, and decide.',
   },
   {
     id: 'shift',
     title: 'Starting an early shift',
     time: '05:20',
-    body: 'Before sunrise the lighting weighting still applies, and the streets that are busy at 6pm are empty now. The score reflects that.',
-  },
-  {
-    id: 'new-city',
-    title: 'A city you do not know yet',
-    time: '20:05',
-    body: 'No local instinct to fall back on. The score and the reasons behind it stand in for the knowledge you have not built up.',
+    body: 'It is still dark, so lighting still counts, and streets that are busy at six in the evening are empty. The score reflects both.',
   },
 ];
 
@@ -111,6 +117,6 @@ export const privacyPoints: PrivacyPoint[] = [
   },
   {
     title: 'No account required',
-    body: 'You can plan and walk a route without signing up for anything. The features that genuinely need an account — like emergency contacts — ask for one then.',
+    body: 'You can plan and walk a route without signing up for anything. The few features that need an account, such as emergency contacts, ask for one when you get there.',
   },
 ];

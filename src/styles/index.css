@@ -19,7 +19,7 @@
 
    The colour, type, radius, shadow, spacing and motion custom properties are
    emitted onto `:root` by the Tailwind plugin in tailwind.config.ts, from the
-   values in src/theme/tokens.ts. Inline SVG illustrations and GSAP timelines
+   values in src/theme/tokens.ts. Inline SVG illustrations
    read the same variables the utilities do (`--brand-green`, `--surface`, …),
    so changing a token moves everything at once. Only the properties that are
    not design tokens live here: the generated springs, the press timings and
@@ -61,24 +61,11 @@
     /* Street lamps: the one warm colour, used only as light. */
     --lamp: #ffc873;
 
+    /* Error text on the navy surface, where the normal red is too dark to read. */
+    --danger-on-navy: #ffb4a6;
+
     /* Layout */
     --nav-height: 4.5rem;
-
-    /**
-     * Scroll distance per beat of a pinned scroll story.
-     *
-     * Pinned scrolling reads as much longer than it measures — nothing passes
-     * by, so the only feedback is the thing changing on screen. On a phone the
-     * whole page is already a long thumb journey, so each beat gets less
-     * distance — but not so little that the beat is over before it is read.
-     *
-     * The sticky stage eats one viewport of the total, so the figure that
-     * matters is what is left over per beat:
-     *   phone    (58svh x 6) - 100svh = ~41svh per beat
-     *   desktop  (72svh x 6) - 100svh = ~55svh per beat
-     * Roughly one thumb flick, and one comfortable wheel turn, respectively.
-     */
-    --signal-step: 58svh;
 
     color-scheme: var(--color-scheme);
     -webkit-tap-highlight-color: transparent;
@@ -162,12 +149,6 @@
     }
   }
 
-  @media (min-width: 1024px) {
-    :root {
-      --signal-step: 72svh;
-    }
-  }
-
   * {
     @apply border-line;
   }
@@ -246,24 +227,10 @@
    =========================================================================== */
 @layer components {
   /* The gutter grows to clear a notch when a phone is held sideways. */
-  .shell,
-  .shell-wide {
+  .shell {
     @apply mx-auto w-full max-w-shell;
     padding-left: max(var(--space-gutter), env(safe-area-inset-left));
     padding-right: max(var(--space-gutter), env(safe-area-inset-right));
-  }
-
-  .shell-wide {
-    @apply max-w-shell-wide;
-  }
-
-  /* Small all-caps section index, e.g. "01 — The problem" */
-  .eyebrow {
-    @apply flex items-center gap-2.5 font-sans text-label font-semibold uppercase text-ink-tertiary;
-  }
-
-  .eyebrow-rule {
-    @apply h-px w-8 bg-line-strong;
   }
 
   /* Illustrative-data disclaimer used beside demo visuals. */
@@ -287,17 +254,9 @@
    * each caller pairs this with `motion-reduce:active:scale-100` so no
    * geometry moves when motion is not wanted.
    */
-  /**
-   * `translate` is listed separately from `transform` on purpose: a
-   * pointer-follow lean written to `translate` composes with the press scale
-   * instead of replacing it (see useMagnetic). Its duration is short because
-   * the travel is a few pixels, and anything longer trails the pointer rather
-   * than following it.
-   */
   .tappable {
     transition:
       transform var(--duration-press-out) var(--ease-spring),
-      translate var(--duration-fast) var(--ease-out-quint),
       box-shadow var(--duration-base) var(--ease-out-expo),
       background-color var(--duration-base) var(--ease-out-expo),
       border-color var(--duration-base) var(--ease-out-expo),
@@ -461,8 +420,57 @@
     border-color: var(--color-line-inverse);
   }
 
-  .hairline {
-    @apply h-px w-full border-0 bg-line;
+  /* One lamp, lit in the lower corner of a night-time panel. */
+  .lamp-card {
+    background:
+      radial-gradient(34rem 22rem at 88% 110%, rgb(255 200 115 / 0.2), transparent 70%),
+      rgb(var(--color-surface-navy));
+  }
+
+  /* A lamp that follows the pointer across a card's drawing. */
+  .lamp-follow-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(
+      11rem circle at var(--lamp-x, 50%) var(--lamp-y, 50%),
+      rgb(255 200 115 / 0.32),
+      transparent 72%
+    );
+    transition: opacity var(--duration-base) var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .lamp-follow:hover .lamp-follow-art::after {
+      opacity: 1;
+    }
+  }
+
+  .footer-link {
+    background: linear-gradient(currentColor, currentColor) 0 72% / 0 1px no-repeat;
+    transition:
+      color var(--duration-fast),
+      background-size var(--duration-base) var(--ease-out-expo);
+  }
+
+  .footer-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .footer-relief {
+    margin: 0.5rem 0 -0.16em;
+    font-size: clamp(2.75rem, 14vw, 14rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.055em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    color: transparent;
+    background: linear-gradient(rgb(var(--color-navy-700) / 0.75), transparent 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   /**
@@ -655,25 +663,6 @@
   /* Dynamic viewport height that behaves on mobile Safari. */
   .min-h-screen-dvh {
     min-height: 100svh;
-  }
-
-  .h-screen-dvh {
-    height: 100svh;
-  }
-
-  .safe-bottom {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-
-  /* Edge-fade for horizontally scrolling rails on mobile. */
-  .fade-edges-x {
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 1.25rem,
-      #000 calc(100% - 1.25rem),
-      transparent 100%
-    );
   }
 }
 

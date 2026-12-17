@@ -12,29 +12,28 @@ const transparency = [
     label: 'Lowest single stretch',
     value: route.lowestSegment,
     suffix: '',
-    body: 'The worst-scoring segment on the route. A good average should never be allowed to hide one bad street, so the model penalises this directly — and the app shows it.',
+    body: 'The worst-scoring street on the way. A good average should never hide one bad street, so this pulls the score down, and the app shows it to you.',
   },
   {
-    label: 'Below par',
+    label: 'On low-scoring streets',
     value: route.exposurePercent,
     suffix: '%',
-    body: 'How much of the walk sits under the low-score threshold. Two routes can average the same and feel completely different; this is the number that tells them apart.',
+    body: 'How much of the walk is on streets that score poorly. Two routes can average the same and feel completely different. This is the number that tells them apart.',
   },
   {
     label: 'Data confidence',
     value: route.confidencePercent,
     suffix: '%',
-    body: 'How reliable, how complete and how recent the underlying data is. When confidence drops, the route is scored more cautiously rather than a shaky number being presented as a firm one.',
+    body: 'How reliable, complete and recent the data is. When confidence drops, the score gets more cautious, so a shaky number is never shown as a firm one.',
   },
 ];
 
 export type SafetyScoreSectionProps = {
   /** `h1` when this section leads its own route. */
   headingAs?: 'h1' | 'h2';
-  className?: string;
 };
 
-export function SafetyScoreSection({ headingAs = 'h2', className }: SafetyScoreSectionProps = {}) {
+export function SafetyScoreSection({ headingAs = 'h2' }: SafetyScoreSectionProps = {}) {
   // Derived, not a fixed `h3`: this section's sub-heading must sit exactly one
   // level below its own heading. Leading a page as an `h1` makes it an `h2`;
   // hard-coding `h3` would skip a level there and break the site's contiguous
@@ -42,19 +41,12 @@ export function SafetyScoreSection({ headingAs = 'h2', className }: SafetyScoreS
   const SubHeading = headingAs === 'h1' ? 'h2' : 'h3';
 
   return (
-    <Section id="safety-score" tone="navy" spacing="large" className={className}>
+    <Section id="safety-score" tone="navy" spacing="large" lead={headingAs === 'h1'}>
       <SectionHeading
-        eyebrow="The safety score"
-        tone="inverse"
         as={headingAs}
-        title={
-          <>
-            Understand the route,
-            <span className="block text-white/60">not just the number.</span>
-          </>
-        }
-        lede="A score on its own is a verdict you are asked to trust. A score with its reasons attached is information you can actually use — including the parts that count against it."
-        className="max-w-4xl"
+        tone="inverse"
+        title="Understand the route, not just the number."
+        lede="A score on its own asks for your trust. A score that comes with its reasons, good and bad, is something you can use."
       />
 
       <div className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
@@ -76,21 +68,19 @@ export function SafetyScoreSection({ headingAs = 'h2', className }: SafetyScoreS
                 value={route.safetyScore}
                 className="text-[clamp(3.5rem,11vw,5.5rem)] font-semibold leading-none tracking-[-0.045em] text-white"
               />
-              <span className="ml-1 text-body-lg font-medium text-white/70">/100</span>
+              <span className="ml-1 text-body-lg font-medium text-navy-200">/100</span>
             </span>
-            <span className="mt-2 text-label font-semibold uppercase tracking-[0.14em] text-green-300">
-              Safety score
-            </span>
+            <span className="mt-2 font-semibold text-green-300">Safety score</span>
           </SafetyScoreRing>
 
-          <p className="mt-6 text-center text-caption leading-relaxed text-white/70">
+          <p className="mt-6 text-center text-caption leading-relaxed text-navy-200">
             The notch on the ring marks the lowest-scoring stretch of this route.
           </p>
         </div>
 
         {/* Reasons and transparency */}
         <div data-reveal-stagger>
-          <SubHeading className="text-body-sm font-semibold uppercase tracking-[0.12em] text-white/70">
+          <SubHeading className="text-display-sm text-white">
             Why this route scored {route.safetyScore}
           </SubHeading>
 
@@ -109,7 +99,7 @@ export function SafetyScoreSection({ headingAs = 'h2', className }: SafetyScoreS
               <div key={item.label} className="flex gap-6 py-6">
                 <dt className="flex-1 text-body-lg font-semibold text-white">
                   {item.label}
-                  <p className="mt-2 max-w-prose text-body-sm font-normal leading-relaxed text-white/80">
+                  <p className="mt-2 max-w-prose text-body-sm font-normal leading-relaxed text-navy-200">
                     {item.body}
                   </p>
                 </dt>
@@ -124,15 +114,15 @@ export function SafetyScoreSection({ headingAs = 'h2', className }: SafetyScoreS
             ))}
           </dl>
 
-          <div className="mt-8 rounded-xl border border-line-inverse bg-white/[0.04] px-5 py-4">
-            <p className="text-body-sm leading-relaxed text-white/80">
-              A Safety Score compares the routes available to you at a point in time, from the data
-              we hold for that area. It is not a guarantee, and a lower-scoring street is not
-              inherently dangerous — sometimes it is just a street nobody publishes much about.
+          <div className="mt-8 rounded-2xl border border-line-inverse bg-surface-navy-soft px-5 py-4">
+            <p className="text-body-sm leading-relaxed text-navy-200">
+              A score compares the routes open to you at one moment, from the data we hold for that
+              area. It is not a guarantee, and a lower-scoring street is not a dangerous one. It may
+              just be a street nobody publishes much about.
             </p>
           </div>
 
-          <p className="mt-4 text-caption text-white/70">{ILLUSTRATIVE_NOTE}</p>
+          <p className="mt-4 text-caption text-navy-200">{ILLUSTRATIVE_NOTE}</p>
         </div>
       </div>
     </Section>

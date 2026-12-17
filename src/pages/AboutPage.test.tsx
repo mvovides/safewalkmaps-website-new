@@ -17,7 +17,9 @@ describe('AboutPage', () => {
 
   it('leads with the mission statement as the h1', () => {
     renderPage();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/Walking should not mean/i);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(
+      /Walking should not mean/i,
+    );
   });
 
   it('carries mission, privacy and contact', () => {

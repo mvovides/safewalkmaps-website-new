@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { renderWithRouter } from '@/test/renderWithRouter';
 
-import { FinalCtaSection } from './FinalCtaSection';
+import { ClosingSection } from './ClosingSection';
 import { HeroSection } from './hero/HeroSection';
 
 function waitlistLink() {
@@ -17,9 +17,9 @@ const WHERE_THE_LINK_RENDERS = ['/', '/features'];
 
 describe('waitlist cross-links', () => {
   it.each(WHERE_THE_LINK_RENDERS)(
-    'points the final call to action at the home page waitlist from %s',
+    'points the closing call to action at the home page waitlist from %s',
     (path) => {
-      renderWithRouter(<FinalCtaSection />, { initialEntries: [path] });
+      renderWithRouter(<ClosingSection />, { initialEntries: [path] });
       expect(waitlistLink()).toHaveAttribute('href', '/#waitlist');
     },
   );

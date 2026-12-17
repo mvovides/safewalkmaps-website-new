@@ -9,7 +9,7 @@ import { HomePage } from './HomePage';
 describe('HomePage', () => {
   it('keeps the narrative spine', () => {
     const { container } = renderWithRouter(<HomePage />);
-    for (const id of ['hero', 'problem', 'how-it-works', 'routes', 'waitlist']) {
+    for (const id of ['hero', 'how-it-works', 'routes', 'waitlist']) {
       expect(
         container.querySelector(`#${id}`),
         `#${id} should still be on the home page`,
@@ -38,17 +38,6 @@ describe('HomePage', () => {
   it('renders exactly one h1', () => {
     const { container } = renderWithRouter(<HomePage />);
     expect(container.querySelectorAll('h1')).toHaveLength(1);
-  });
-
-  it('numbers the remaining sections 01 to 04 in the document', () => {
-    // This reads the DOM, which includes the 02 eyebrow that SafetyLayerSection
-    // hides below `lg` with CSS. jsdom does not apply that, so the test says the
-    // markup is contiguous and nothing about what a phone shows.
-    const { container } = renderWithRouter(<HomePage />);
-    const indices = Array.from(container.querySelectorAll('.eyebrow .tabular'))
-      .map((el) => el.textContent?.trim())
-      .filter((text): text is string => Boolean(text && /^\d+$/.test(text)));
-    expect(indices).toEqual(['01', '02', '03', '04']);
   });
 
   it('forwards a link to a section that moved, to the page that now holds it', () => {

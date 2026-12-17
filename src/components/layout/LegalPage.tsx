@@ -88,32 +88,23 @@ export function LegalPage({ title, intro, updated, sections }: LegalPageProps) {
 
   return (
     <>
-      <header className="border-b border-line bg-surface-secondary pb-14 pt-32 lg:pb-16 lg:pt-36">
+      <header className="bg-surface pb-4 pt-32 sm:pt-36 lg:pt-44">
         <div className="shell">
-          <p className="eyebrow mb-5">
-            <span aria-hidden="true" className="eyebrow-rule" />
-            <span>Legal</span>
-          </p>
           <h1 className="max-w-[24ch] text-display-lg text-ink-primary">{title}</h1>
           <p className="mt-6 max-w-prose-lg text-body-lg text-ink-secondary">{intro}</p>
-          <p className="mt-7 text-caption text-ink-tertiary">Last updated {formatted}</p>
+          <p className="mt-5 text-body-sm text-ink-tertiary">Last updated {formatted}</p>
         </div>
       </header>
 
-      <div className="shell grid gap-12 py-section lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16">
+      <div className="shell grid gap-12 pb-section pt-12 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="text-label font-semibold uppercase tracking-[0.12em] text-ink-tertiary">
-            Contents
-          </h2>
-          <ol className="mt-4 space-y-2.5">
-            {sections.map((section, index) => (
-              <li key={section.id} className="flex gap-3">
-                <span className="tabular pt-px text-caption text-ink-tertiary">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+          <h2 className="text-body font-bold">On this page</h2>
+          <ol className="mt-2">
+            {sections.map((section) => (
+              <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="text-body-sm text-ink-secondary transition-colors duration-base hover:text-navy-800"
+                  className="flex min-h-11 items-center py-1 text-body-sm leading-snug text-ink-secondary transition-colors duration-base hover:text-navy-800 lg:min-h-9"
                 >
                   {section.title}
                 </a>
@@ -127,22 +118,17 @@ export function LegalPage({ title, intro, updated, sections }: LegalPageProps) {
             <section
               key={section.id}
               id={section.id}
-              className={cn('scroll-mt-28', index > 0 && 'mt-14 border-t border-line pt-14')}
+              className={cn('scroll-mt-28', index > 0 && 'mt-12 border-t border-line pt-12')}
             >
-              <h2 className="flex items-baseline gap-3 text-display-sm text-ink-primary">
-                <span className="tabular text-body-sm font-semibold text-green-800">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {section.title}
-              </h2>
+              <h2 className="text-display-sm">{section.title}</h2>
               <div className="mt-5 space-y-5">
                 <Blocks blocks={section.blocks} />
               </div>
             </section>
           ))}
 
-          <div className="mt-16 rounded-2xl border border-line bg-surface-secondary p-7">
-            <h2 className="text-body-lg text-ink-primary">Questions about this?</h2>
+          <div className="mt-16 rounded-3xl bg-surface-secondary px-6 py-8 sm:p-9">
+            <h2 className="text-body-xl font-bold">Questions about this?</h2>
             <p className="mt-2.5 text-ink-secondary">
               Email us and a person will reply. We read everything.
             </p>

@@ -1,5 +1,5 @@
 import { FeatureSection } from '@/components/sections/FeatureSection';
-import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
+import { ClosingSection } from '@/components/sections/ClosingSection';
 import { ScenariosSection } from '@/components/sections/ScenariosSection';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -13,10 +13,9 @@ export function FeaturesPage() {
 
   return (
     <>
-      {/* The lead section clears the fixed header, the way LegalPage does. */}
-      <FeatureSection headingAs="h1" className="pt-32 lg:pt-36" />
+      <FeatureSection headingAs="h1" />
       <ScenariosSection />
-      <FinalCtaSection />
+      <ClosingSection />
     </>
   );
 }

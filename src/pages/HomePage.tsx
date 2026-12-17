@@ -1,25 +1,16 @@
-import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
+import { CompareSection } from '@/components/sections/CompareSection';
+import { FeatureCardsSection } from '@/components/sections/FeatureCardsSection';
 import { HeroSection } from '@/components/sections/hero/HeroSection';
-import { ProblemSection } from '@/components/sections/ProblemSection';
-import { RouteChoiceSection } from '@/components/sections/RouteChoiceSection';
-import { SafetyLayerSection } from '@/components/sections/SafetyLayerSection';
+import { MapKeySection } from '@/components/sections/MapKeySection';
 import { WaitlistSection } from '@/components/sections/WaitlistSection';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useStaleHashRedirect } from '@/hooks/useStaleHashRedirect';
 import { siteConfig } from '@/lib/config';
 
 /**
- * The homepage is the argument, and nothing else:
- *
- *   hero          — the claim
- *   01 problem    — why the claim matters
- *   02 layer      — what it is built from
- *   03 routes     — and you still choose
- *   04 waitlist   — the ask
- *   final CTA
- *
- * The detail each of these raises lives on its own route: /safety-score,
- * /features, /about and /faq.
+ * The home page is the argument, and nothing else: the claim, what it rests on,
+ * what it costs you, what else the app does, and the ask. The detail behind each
+ * lives on its own page.
  */
 export function HomePage() {
   useDocumentMeta({
@@ -32,11 +23,17 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      <ProblemSection />
-      <SafetyLayerSection />
-      <RouteChoiceSection />
-      <WaitlistSection />
-      <FinalCtaSection />
+      {/* The day after: a sheet that slides up over the night. */}
+      <div className="relative z-[3] -mt-10 overflow-clip rounded-t-[2.5rem] bg-surface">
+        <MapKeySection
+          id="how-it-works"
+          title="How to read a safety score"
+          lede="Every map has a key. These are the five things we read off each street, and how much each one counts."
+        />
+        <CompareSection />
+        <FeatureCardsSection />
+        <WaitlistSection />
+      </div>
     </>
   );
 }

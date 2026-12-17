@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { FaqSection } from '@/components/sections/FaqSection';
-import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
+import { ClosingSection } from '@/components/sections/ClosingSection';
 import { faqItems } from '@/data/faq';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -47,8 +47,8 @@ export function FaqPage() {
 
   return (
     <>
-      <FaqSection headingAs="h1" className="pt-32 lg:pt-36" />
-      <FinalCtaSection />
+      <FaqSection headingAs="h1" />
+      <ClosingSection />
     </>
   );
 }

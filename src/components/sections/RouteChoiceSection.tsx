@@ -6,13 +6,7 @@ import { PhoneFrame } from '@/components/product/PhoneFrame';
 import { RoutePickerScreen } from '@/components/product/RoutePickerScreen';
 import { Chip } from '@/components/ui/Chip';
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
-import {
-  defaultRouteKey,
-  getRoute,
-  ILLUSTRATIVE_NOTE,
-  routes,
-  type RouteKey,
-} from '@/data/city';
+import { defaultRouteKey, getRoute, ILLUSTRATIVE_NOTE, routes, type RouteKey } from '@/data/city';
 
 const options = routes.map((route) => ({
   value: route.key,
@@ -27,18 +21,10 @@ export function RouteChoiceSection() {
   const delta = route.minutes - fastest.minutes;
 
   return (
-    <Section id="routes" tone="secondary">
+    <Section id="compare" className="pt-0">
       <SectionHeading
-        index="03"
-        eyebrow="Three routes"
-        title={
-          <>
-            You pick the route.
-            <span className="block text-ink-tertiary">We just show the trade.</span>
-          </>
-        }
-        lede="Fastest, Balanced and Safer are presented side by side with their times, distances and scores. SafeWalkMaps adds information to the decision — it never takes the decision away from you."
-        className="max-w-4xl"
+        title="You pick the route."
+        lede="Fastest, Balanced and Safer sit side by side with their times, distances and scores. Try them: the phone and the numbers follow your choice."
       />
 
       <div className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
@@ -60,9 +46,7 @@ export function RouteChoiceSection() {
           >
             <div className="flex flex-wrap items-end gap-x-9 gap-y-5">
               <div>
-                <p className="text-label font-semibold uppercase tracking-[0.12em] text-ink-tertiary">
-                  Time
-                </p>
+                <p className="text-body-sm font-medium text-ink-secondary">Time</p>
                 <p className="mt-1.5 flex items-baseline gap-1.5">
                   <AnimatedCounter
                     value={route.minutes}
@@ -75,9 +59,7 @@ export function RouteChoiceSection() {
               </div>
 
               <div>
-                <p className="text-label font-semibold uppercase tracking-[0.12em] text-ink-tertiary">
-                  Distance
-                </p>
+                <p className="text-body-sm font-medium text-ink-secondary">Distance</p>
                 <p className="tabular mt-1.5 flex items-baseline gap-1.5 text-display-md font-semibold text-ink-primary">
                   {route.distanceKm.toFixed(1)}
                   <span className="text-body-lg font-medium text-ink-tertiary">km</span>
@@ -85,9 +67,7 @@ export function RouteChoiceSection() {
               </div>
 
               <div>
-                <p className="text-label font-semibold uppercase tracking-[0.12em] text-ink-tertiary">
-                  Safety
-                </p>
+                <p className="text-body-sm font-medium text-ink-secondary">Safety</p>
                 <p className="mt-1.5 flex items-baseline gap-1.5">
                   <AnimatedCounter
                     value={route.safetyScore}
@@ -128,7 +108,7 @@ export function RouteChoiceSection() {
                 </dd>
               </div>
               <div>
-                <dt className="text-caption text-ink-tertiary">Below par</dt>
+                <dt className="text-caption text-ink-tertiary">Low-scoring</dt>
                 <dd className="tabular mt-1 text-body-lg font-semibold text-ink-primary">
                   {route.exposurePercent}%
                 </dd>
@@ -146,7 +126,10 @@ export function RouteChoiceSection() {
         </div>
 
         {/* Live phone */}
-        <div className="order-1 mx-auto w-full max-w-[19rem] lg:order-2 sm:max-w-[20.5rem]" data-reveal="scale">
+        <div
+          className="order-1 mx-auto w-full max-w-[19rem] sm:max-w-[20.5rem] lg:order-2"
+          data-reveal="scale"
+        >
           <PhoneFrame
             interactive
             elevation="soft"

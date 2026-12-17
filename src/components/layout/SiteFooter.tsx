@@ -1,24 +1,18 @@
-import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { Logo } from '@/components/brand/Logo';
 import { footerColumns } from '@/data/navigation';
-import { cn } from '@/lib/cn';
 import { siteConfig } from '@/lib/config';
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const className =
-    'group -my-1 inline-flex items-center gap-1 rounded-md py-2 text-body-sm text-white/75 transition-colors duration-base hover:text-white lg:py-1';
+  const className = 'footer-link inline-flex min-h-11 items-center text-navy-200 hover:text-white';
 
-  if (href.startsWith('/#') || href.startsWith('#')) {
-    return (
-      <a href={href} className={className}>
-        {children}
-      </a>
-    );
-  }
-
-  return (
+  // A plain anchor for sections of the home page, so the browser does the scrolling.
+  return href.includes('/#') ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
     <Link to={href} className={className}>
       {children}
     </Link>
@@ -26,79 +20,55 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 }
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer
       data-nav-theme="dark"
-      className="on-navy relative overflow-hidden bg-surface-navy text-white"
+      className="on-navy relative overflow-hidden bg-surface-navy pt-section text-white"
     >
-      {/* A last route line, running off the top edge of the footer. */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 200"
-        preserveAspectRatio="xMidYMin slice"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[200px] w-full opacity-[0.17]"
-      >
-        <path
-          d="M -40 190 H 220 V 96 H 540 V 150 H 860 V 54 H 1180 V 120 H 1480"
-          fill="none"
-          stroke="var(--brand-green)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="6 9"
-        />
-      </svg>
-
-      <div className="shell relative pb-10 pt-section">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,2fr)]">
-          <div>
-            <Logo variant="mono-light" className="text-[1.05rem]" markClassName="h-8" />
-            <p className="mt-5 max-w-[34ch] text-body-sm leading-relaxed text-white/75">
-              Safety-aware walking navigation. We compare the routes you could take and show you why
-              each one scores the way it does.
-            </p>
-            <a
-              href={`mailto:${siteConfig.contactEmail}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-pill border border-line-inverse-strong px-4 py-2 text-body-sm text-white/80 transition-colors duration-base hover:border-green-500/60 hover:text-white"
-            >
-              <Mail aria-hidden="true" className="h-4 w-4" />
-              {siteConfig.contactEmail}
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-            {footerColumns.map((column) => (
-              <nav key={column.title} aria-label={column.title}>
-                <h2 className="text-label font-semibold uppercase tracking-[0.12em] text-white/70">
-                  {column.title}
-                </h2>
-                <ul className="mt-4 space-y-1 lg:space-y-2">
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <FooterLink href={link.href}>{link.label}</FooterLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
+      <div className="shell grid gap-x-10 gap-y-12 min-[1000px]:grid-cols-[minmax(0,2.2fr)_minmax(0,3fr)]">
+        <div>
+          <Logo variant="mono-light" className="text-[1.125rem]" markClassName="h-9" />
+          <p className="mt-5 max-w-[20rem] text-navy-200">
+            Walking directions that show you how each route compares, and why.
+          </p>
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            className="footer-link mt-3 inline-flex min-h-11 items-center font-semibold hover:text-green-300"
+          >
+            {siteConfig.contactEmail}
+          </a>
         </div>
 
-        <div
-          className={cn(
-            'mt-14 flex flex-col gap-5 border-t border-line-inverse pt-7',
-            'sm:flex-row sm:items-center sm:justify-between',
-          )}
-        >
-          <p className="text-caption leading-relaxed text-white/70">© {year} SafeWalkMaps</p>
-          <p className="max-w-[46ch] text-caption leading-relaxed text-white/70">
-            Safety scores are relative guidance from available data, not a guarantee. In an
-            emergency, contact your local emergency services.
-          </p>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          {footerColumns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="text-body font-bold text-white">{column.title}</h2>
+              <ul className="mt-2">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterLink href={link.href}>{link.label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
+
+      <div className="shell mt-12">
+        <div className="flex flex-col gap-3 border-t border-line-inverse py-6 text-body-sm text-navy-200 sm:flex-row sm:justify-between sm:gap-12">
+          <p className="max-w-[36rem]">
+            Scores compare routes using available data. They are not a guarantee of safety. In an
+            emergency, call your local emergency number.
+          </p>
+          <p className="shrink-0">© {new Date().getFullYear()} SafeWalkMaps</p>
+        </div>
+      </div>
+
+      {/* The name once more, sunk into the ground. */}
+      <p aria-hidden="true" className="footer-relief font-wordmark">
+        SafeWalkMaps
+      </p>
     </footer>
   );
 }
