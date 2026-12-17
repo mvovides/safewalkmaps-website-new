@@ -1,7 +1,6 @@
 import { Logo } from '@/components/brand/Logo';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { footerColumns } from '@/data/navigation';
-import { siteConfig } from '@/lib/config';
 import type { ThemeConfig } from '@/theme/config';
 
 import { LabSection } from './LabSection';
@@ -23,9 +22,7 @@ export function LabFooter({ config }: { config: ThemeConfig }) {
                 <li key={label}>{label}</li>
               ))}
             </ul>
-            <p className="text-caption text-ink-tertiary">
-              © {year} SafeWalkMaps · a {siteConfig.parentCompany.name} product
-            </p>
+            <p className="text-caption text-ink-tertiary">© {year} SafeWalkMaps</p>
           </div>
         </footer>
       )}

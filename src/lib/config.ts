@@ -22,10 +22,6 @@ export const siteConfig = {
     'SafeWalkMaps compares walking routes using street lighting, police crime data, foot traffic and community reports, then shows you why each route scored the way it did.',
   /** Cities where the app is currently in beta. Keep this factual. */
   betaCities: ['London', 'Sheffield'] as const,
-  parentCompany: {
-    name: 'Marvian Tech',
-    url: 'https://marvian.tech',
-  },
 } as const;
 
 /**

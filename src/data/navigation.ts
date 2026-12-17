@@ -23,11 +23,11 @@ export const footerColumns = [
     ],
   },
   {
-    title: 'Company',
+    title: 'About',
     links: [
       { label: 'Our mission', href: '/about' },
       { label: 'Contact', href: '/about#contact' },
-      { label: 'Marvian Tech', href: 'https://marvian.tech', external: true },
+      { label: 'FAQ', href: '/faq' },
     ],
   },
   {
@@ -35,7 +35,6 @@ export const footerColumns = [
     links: [
       { label: 'Privacy policy', href: '/privacy' },
       { label: 'Terms of service', href: '/terms' },
-      { label: 'FAQ', href: '/faq' },
     ],
   },
 ] as const;

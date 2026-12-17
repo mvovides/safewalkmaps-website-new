@@ -4,15 +4,14 @@ import type { LegalSection } from '@/components/layout/LegalPage';
  * Legal copy.
  *
  * Substantive commitments here are carried over from the published
- * SafeWalkMaps privacy and terms pages. Where a specific legal or company
- * detail is not established — the operating entity, the governing jurisdiction,
- * a named DPO — the text says so in a visible `needs-confirmation` block
- * instead of inventing one. No certifications, audits or encryption standards
- * are claimed anywhere.
+ * SafeWalkMaps privacy and terms pages. Nothing here is invented: details that
+ * have not been settled, such as the operator's name and address or the
+ * governing law, are left out of the text and listed in docs/before-launch.md.
+ * No certifications, audits or encryption standards are claimed anywhere.
  */
 
-export const PRIVACY_UPDATED = '2026-10-09';
-export const TERMS_UPDATED = '2026-10-09';
+export const PRIVACY_UPDATED = '2026-12-18';
+export const TERMS_UPDATED = '2026-12-18';
 
 export const privacySections: LegalSection[] = [
   {
@@ -27,7 +26,7 @@ export const privacySections: LegalSection[] = [
         type: 'list',
         items: [
           'Your live location is not stored on our servers. Routing runs against map and safety data, not against a history of where you have walked.',
-          'If you share a walk, that creates a temporary link which expires. It is not a permanent trail.',
+          'Sharing a walk is designed to create a temporary link which expires. It is not a permanent trail.',
           'Community reports are anonymised. A report carries a place and a time, not a person.',
           'You can plan and walk a route without creating an account.',
           'We do not sell personal data.',
@@ -113,10 +112,6 @@ export const privacySections: LegalSection[] = [
         type: 'p',
         text: 'To exercise any of these, email us. We may need to verify your identity before we act on a request, and we aim to respond within 30 days.',
       },
-      {
-        type: 'needs-confirmation',
-        text: 'The registered operating entity, its registered address, and whether a Data Protection Officer has been formally appointed. These must be named here before this policy is published.',
-      },
     ],
   },
   {
@@ -129,15 +124,15 @@ export const privacySections: LegalSection[] = [
       },
       {
         type: 'p',
-        text: 'If you use the SOS feature, the information needed to respond — including your location — is passed to emergency services and to the emergency contacts you have chosen. That is the point of the feature.',
+        text: 'Some of them may process data outside the UK or the EEA. Email us and we will tell you which providers we use today and where they are.',
+      },
+      {
+        type: 'p',
+        text: 'SOS is still being developed. It is being built to pass your location to the emergency contacts you have chosen, and to the emergency services where that is supported, when you trigger it. Nothing is shared until then.',
       },
       {
         type: 'p',
         text: 'We may disclose data where we are legally required to do so.',
-      },
-      {
-        type: 'needs-confirmation',
-        text: 'The final list of sub-processors, and whether any of them process data outside the UK or EEA (which would require a transfer mechanism such as the UK IDTA or EU Standard Contractual Clauses to be named here).',
       },
     ],
   },
@@ -153,11 +148,8 @@ export const privacySections: LegalSection[] = [
           'Community reports: retained in anonymised form, and their influence on scoring decays over roughly a month.',
           'Waitlist details: until the launch campaign has run, or until you unsubscribe or ask us to delete them.',
           'Account details: until you delete your account.',
+          'Crash and diagnostic information: we have not set a fixed period yet. You can ask us to delete yours at any time.',
         ],
-      },
-      {
-        type: 'needs-confirmation',
-        text: 'Exact retention periods for diagnostic and crash data.',
       },
     ],
   },
@@ -222,11 +214,7 @@ export const termsSections: LegalSection[] = [
       },
       {
         type: 'p',
-        text: 'The app is in beta. Features may change, and coverage varies by city.',
-      },
-      {
-        type: 'needs-confirmation',
-        text: 'The registered operating entity that these terms are entered into with, and its registered address.',
+        text: 'The app is in beta and its features are still being developed. They may change, stop working or be withdrawn, and coverage varies by city.',
       },
     ],
   },
@@ -332,10 +320,6 @@ export const termsSections: LegalSection[] = [
       {
         type: 'p',
         text: 'Subject to that, and to the fullest extent the law allows, we are not liable for indirect or consequential loss arising from your use of the service, or for decisions you make on the basis of a safety score.',
-      },
-      {
-        type: 'needs-confirmation',
-        text: 'The liability cap and the governing law and jurisdiction clause. These need to be set by a qualified adviser for the operating entity rather than drafted here.',
       },
     ],
   },

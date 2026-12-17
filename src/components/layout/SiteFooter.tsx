@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { Logo } from '@/components/brand/Logo';
@@ -6,29 +6,9 @@ import { footerColumns } from '@/data/navigation';
 import { cn } from '@/lib/cn';
 import { siteConfig } from '@/lib/config';
 
-function FooterLink({
-  href,
-  external,
-  children,
-}: {
-  href: string;
-  external?: boolean;
-  children: React.ReactNode;
-}) {
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   const className =
     'group -my-1 inline-flex items-center gap-1 rounded-md py-2 text-body-sm text-white/75 transition-colors duration-base hover:text-white lg:py-1';
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noreferrer noopener" className={className}>
-        {children}
-        <ArrowUpRight
-          aria-hidden="true"
-          className="h-3.5 w-3.5 opacity-0 transition-opacity duration-base group-hover:opacity-100"
-        />
-      </a>
-    );
-  }
 
   if (href.startsWith('/#') || href.startsWith('#')) {
     return (
@@ -76,8 +56,8 @@ export function SiteFooter() {
           <div>
             <Logo variant="mono-light" className="text-[1.05rem]" markClassName="h-8" />
             <p className="mt-5 max-w-[34ch] text-body-sm leading-relaxed text-white/75">
-              Safety-aware walking navigation. We compare the routes you could take and show you
-              why each one scores the way it does.
+              Safety-aware walking navigation. We compare the routes you could take and show you why
+              each one scores the way it does.
             </p>
             <a
               href={`mailto:${siteConfig.contactEmail}`}
@@ -97,12 +77,7 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-1 lg:space-y-2">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <FooterLink
-                        href={link.href}
-                        external={'external' in link ? link.external : undefined}
-                      >
-                        {link.label}
-                      </FooterLink>
+                      <FooterLink href={link.href}>{link.label}</FooterLink>
                     </li>
                   ))}
                 </ul>
@@ -117,18 +92,7 @@ export function SiteFooter() {
             'sm:flex-row sm:items-center sm:justify-between',
           )}
         >
-          <p className="text-caption leading-relaxed text-white/70">
-            © {year} SafeWalkMaps. A{' '}
-            <a
-              href={siteConfig.parentCompany.url}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-white underline decoration-white/40 underline-offset-4 transition-colors duration-base hover:decoration-white"
-            >
-              {siteConfig.parentCompany.name}
-            </a>{' '}
-            product.
-          </p>
+          <p className="text-caption leading-relaxed text-white/70">© {year} SafeWalkMaps</p>
           <p className="max-w-[46ch] text-caption leading-relaxed text-white/70">
             Safety scores are relative guidance from available data, not a guarantee. In an
             emergency, contact your local emergency services.

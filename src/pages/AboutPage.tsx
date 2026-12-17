@@ -7,7 +7,7 @@ export function AboutPage() {
   useDocumentMeta({
     title: 'About — SafeWalkMaps',
     description:
-      'Why SafeWalkMaps exists, how it treats your data, and how to get in touch. Built by Marvian Tech, in beta in London and Sheffield.',
+      'Why SafeWalkMaps exists, how it treats your data, and how to get in touch. In beta in London and Sheffield.',
     path: '/about',
   });
 

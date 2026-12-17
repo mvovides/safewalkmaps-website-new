@@ -1,4 +1,3 @@
-import { AlertTriangle } from 'lucide-react';
 import { useMemo } from 'react';
 
 import { ButtonLink } from '@/components/ui/Button';
@@ -8,10 +7,7 @@ import { siteConfig } from '@/lib/config';
 export type LegalBlock =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
-  | { type: 'definitions'; items: { term: string; text: string }[] }
-  /** A detail that must be confirmed before publication. Rendered visibly so
-   *  it cannot be missed, rather than silently invented. */
-  | { type: 'needs-confirmation'; text: string };
+  | { type: 'definitions'; items: { term: string; text: string }[] };
 
 export type LegalSection = {
   id: string;
@@ -66,33 +62,15 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }) {
           );
         }
 
-        if (block.type === 'definitions') {
-          return (
-            <dl key={key} className="space-y-4">
-              {block.items.map((item) => (
-                <div key={item.term}>
-                  <dt className="font-semibold text-ink-primary">{item.term}</dt>
-                  <dd className="mt-1 text-ink-secondary">{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-          );
-        }
-
         return (
-          <div
-            key={key}
-            className="flex gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3.5"
-          >
-            <AlertTriangle
-              aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-warning-ink"
-            />
-            <p className="text-body-sm text-warning-ink">
-              <span className="font-semibold">Needs confirmation before publication: </span>
-              {block.text}
-            </p>
-          </div>
+          <dl key={key} className="space-y-4">
+            {block.items.map((item) => (
+              <div key={item.term}>
+                <dt className="font-semibold text-ink-primary">{item.term}</dt>
+                <dd className="mt-1 text-ink-secondary">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
         );
       })}
     </>
