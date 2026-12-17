@@ -43,7 +43,7 @@ export function MotionTab() {
         label="Preview with reduced motion"
         checked={ui.reducedMotion}
         onChange={(reducedMotion) => setUi({ reducedMotion })}
-        hint="Emulates prefers-reduced-motion for the CSS in the Component lab. The real site's GSAP stories read the OS setting, so toggle that to test Live site mode."
+        hint="Emulates prefers-reduced-motion for the CSS in the Component lab. The real site's opening reads the OS setting, so toggle that to test Live site mode."
       />
     </div>
   );

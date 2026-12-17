@@ -1,22 +1,31 @@
 # Implementation progress
 
-Status as of the initial build of the redesigned site. Branch: `feature/website-build`.
+**Current state (2026-12-18).** Branch `website-refinement-claude`, not merged, not pushed, not
+deployed. The site has been rebuilt in the "After dark" direction and passes lint, type-check,
+282 tests and a production build. What is still open before it can replace the live site is in
+[`before-launch.md`](before-launch.md).
+
+The newest work is described last, under
+[Refinement before replacing the live site](#refinement-before-replacing-the-live-site).
+Everything between here and there is the history of earlier passes. Where it mentions GSAP,
+Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
+describing code that the rebuild replaced.
 
 ## Complete
 
-| Area             | State                                                                                                                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Toolchain        | Vite + React 18 + TypeScript + Tailwind 3, ESLint, Prettier. `lint`, `typecheck` and `build` all pass clean.                                                                                  |
-| Design system    | Tokens in `tailwind.config.ts` and `src/styles/index.css`, sampled from the supplied logo. Contrast checked and documented.                                                                   |
-| Brand marks      | Icon traced from `safewalkmaps_logo.svg`; wordmark set as live text matching the horizontal lockup.                                                                                           |
-| Homepage         | Hero plus five sections (problem, safety layer, route choice, waitlist, final call to action), all with real copy. The other sections moved to their own routes; see Site architecture below. |
-| Motion           | Scroll-reveal system plus four GSAP ScrollTrigger stories. Reduced-motion alternatives implemented, not just disabled.                                                                        |
-| Product mockups  | Route picker and night navigation screens, built from DOM elements at iPhone proportions.                                                                                                     |
-| Forms            | Waitlist and contact, with validation, loading, success and error states, behind a transport-agnostic service.                                                                                |
-| Supporting pages | `/safety-score`, `/features`, `/about`, `/faq`, `/privacy` and `/terms`, which with `/` make the seven public routes, plus the 404.                                                           |
-| SEO              | Metadata, canonical URLs, OpenGraph and Twitter cards, JSON-LD (Organization, WebSite and MobileApplication in `index.html`; `FAQPage` is injected on `/faq`), robots, sitemap, manifest.     |
-| Assets           | Favicon set, PWA icons, 1200×630 social preview, all generated from the logo.                                                                                                                 |
-| Deployment       | Vercel, Netlify and Cloudflare Pages configuration committed.                                                                                                                                 |
+| Area             | State                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Toolchain        | Vite + React 18 + TypeScript + Tailwind 3, ESLint, Prettier, Vitest. `lint`, `typecheck`, `test` and `build` all pass clean.                                               |
+| Design system    | Tokens as data in `src/theme/tokens.ts`, emitted as CSS custom properties. After dark palette, Red Hat Display and Red Hat Text. Contrast checked and noted in the config. |
+| Brand marks      | Icon traced from `safewalkmaps_logo.svg`; wordmark set as live text matching the horizontal lockup, in a bundled subset of Inter ExtraBold.                                |
+| Homepage         | The opening, the hero, the map key, the two-route comparison, four feature cards and the waitlist. Real copy throughout.                                                   |
+| Motion           | No animation library. A scroll-driven opening written for this site, one reveal observer, CSS transitions. A still alternative under reduced motion.                       |
+| Product mockups  | Route picker and night navigation screens, built from DOM elements at iPhone proportions.                                                                                  |
+| Forms            | Waitlist and contact, with validation, loading, success and error states, behind a transport-agnostic service.                                                             |
+| Supporting pages | `/safety-score`, `/features`, `/about`, `/faq`, `/privacy` and `/terms`, which with `/` make the seven public routes, plus a 404 that answers with a real 404 status.      |
+| SEO              | One HTML file per page with its own title, description, canonical link and share tags. JSON-LD (`FAQPage` is in the `/faq` file itself), robots, sitemap, manifest.        |
+| Assets           | Favicon set, PWA icons, 1200×630 social preview in the new look, all generated from the logo.                                                                              |
+| Deployment       | Vercel and Netlify configuration committed. The Vercel rules are untested on Vercel itself; see `before-launch.md`.                                                        |
 
 ## Mobile pass
 
@@ -313,20 +322,9 @@ From the original build, checked in a real browser at 375, 390, 430, 768, 1440 a
 
 ## Needs your input before production
 
-Five open items, written up in full in [`before-launch.md`](before-launch.md):
-
-1. **Legal details** — the only hard blocker. Visible placeholder panels on `/privacy` and
-   `/terms` until real text replaces them.
-2. **Per-feature status** — which of the six app features are shipped versus planned.
-3. **The encryption claim** — the current site states end-to-end encryption; this rebuild
-   deliberately does not, because it could not be verified.
-4. **Deployment config** — three environment variables, then a go-live checklist.
-5. **Social previews** — links to the four new pages unfurl as the home page, because the
-   metadata is rewritten by JavaScript that unfurlers do not run. Prerendering, static
-   generation or a service would fix it; which one, if any, is your call.
-
-Merging is no longer pending: `feature/website-build` was merged to `main` once the above were
-documented.
+This list has moved on. Feature status and link previews are settled; the legal facts, the
+encryption claim, the host's environment variables and the primary domain are not. The current
+list is [`before-launch.md`](before-launch.md).
 
 ## Theme playground
 
@@ -477,30 +475,95 @@ In Chromium (Playwright, installed outside the repo), against the production bui
 
 ## Refinement before replacing the live site
 
-Branch: `website-refinement-claude`. Started 2026-12-17.
+Branch: `website-refinement-claude`. 2026-12-17 to 2026-12-18. Twenty-two commits, none merged
+or pushed.
 
-**Done: fixes that hold whichever design is chosen**
+### First, fixes that held whichever design was chosen
 
-- A production build with no form key no longer tells visitors they joined the list.
+- A production build with no form key no longer tells visitors they joined the list. It shows an
+  error with the contact address.
 - Focus moves to the first invalid field, and to the confirmation after sending.
-- Caption ink darkened from 3.5:1 to 5.2:1. Faded text in the mockups is readable again.
-- The route buttons in the phone are reachable to assistive technology, and the example walks rail
-  scrolls from the keyboard.
+- Caption ink darkened from 3.5:1 to 5.2:1 (now 5.8:1 in the new palette). Faded text in the
+  mockups is readable again.
+- The route buttons in the phone are reachable to assistive technology.
 - Privacy links no longer reload the page.
 - Non-breaking dependency patches: 19 advisories down to 8.
 
-Checked in Chromium and WebKit at six viewport sizes across all routes: no console errors, no sideways
-overflow. The only axe finding left is the green in the wordmark, which WCAG exempts as a logo.
+### Then, the design decision
 
-**Waiting on a decision: the design direction**
+Three directions were prototyped outside this repo, each with options for the opening, colours,
+type, navigation, buttons, feature cards and the way the score is explained. The choices made on
+2026-12-18:
 
-Three directions were prototyped outside this repo: Refined original, Street atlas and After dark.
-Nothing from them is built here yet. These known problems belong to that work:
+| Part                       | Chosen                                                         |
+| -------------------------- | -------------------------------------------------------------- |
+| Opening and scroll story   | After dark: the town turns from evening to night as you scroll |
+| Colours                    | After dark: deep navy, signal green, a warm lamp colour        |
+| Typeface                   | Red Hat Display and Red Hat Text                               |
+| Navigation                 | A floating capsule that changes colour over dark sections      |
+| Buttons                    | Solid pills with a press state                                 |
+| Feature cards              | Drawings of the feature on a night map, above the words        |
+| How the score is explained | A map with a key                                               |
 
-- The opening shows its routes the wrong way round: green (safer) runs straight and blue (fastest)
-  takes the detour, which contradicts the 21 and 24 minute figures further down the page.
-- Green is already drawn on load, and on a phone the headline is blank for part of the scroll.
-- The home page is 12.8 screens long on desktop and 14.3 on a phone, mostly the pinned safety section.
-- The problem section repeats the opening headline.
+Three answers came with them: the site presents SafeWalkMaps as a standalone product, with no
+company named; every feature is described as under development in the beta; and each page gets
+its own HTML file so shared links preview correctly.
+
+### What was built
+
+- **The opening** (`src/components/sections/hero/journey/`). "Navigation knows the fastest way."
+  sits above the logo on a daylight map with no routes drawn. Scrolling draws two walks out from
+  under the logo, turns the town to night, and swaps the headline for "It does not always know
+  how the walk feels." in the same grid cell, so nothing shifts. The safer walk then carries on
+  into the hero. Every value is a function of the scroll position alone, so it reverses and
+  survives a hard flick. The earlier opening drew the routes the wrong way round (the safer one
+  ran straight); this one agrees with the 21 and 24 minute figures.
+- **The home page** went from 12.8 screens to 7.5 on a desktop and from 14.3 to 10.3 on a
+  phone. The pinned safety-layer section, the problem section that repeated the headline and the
+  final call to action were removed. In their place: a map with a key, a two-route comparison
+  table, and four feature cards.
+- **Navigation, buttons, footer and the phone menu** were redrawn. The menu unfolds from the
+  capsule, its links are 52 px tall or more, and Escape returns focus to the button.
+- **Sub-pages** were restyled to match, without numbered eyebrows or two-tone headings.
+  `/safety-score` gained the map key with what each signal cannot tell you. `/features` says
+  what is being built and tested, and SOS carries "Do not rely on this yet".
+- **Legal pages** no longer name a company, and no longer show amber placeholder panels. The
+  facts that are still missing are left out of the text and listed in `before-launch.md`.
+- **GSAP was removed.** Nothing used it once the opening was rewritten; the home page ships
+  about 45 kB less JavaScript (gzipped).
+- **Per-page HTML.** `scripts/page-html.ts` writes each route its own file and a `404.html`.
+  `vercel.json` no longer sends every unknown address to the home page.
+- **The logo's "a"** now renders as drawn in the supplied artwork on every device: the wordmark
+  uses a bundled subset of Inter, where before it depended on a font feature that some
+  fallbacks lack.
+
+### Verified
+
+On the production build, in Chromium and WebKit (Playwright's builds, on Windows):
+
+- All seven routes and the 404 at 320, 390, 820 and 1440 wide, and on a phone held sideways: no
+  console errors, no sideways scrolling, one `h1` per page.
+- axe: the only finding is the green in the wordmark, which WCAG exempts as a logo.
+- Behaviour: the "Keep scrolling" cue, in-page links, a fast scroll back to the top, the phone
+  menu and its focus handling, form validation and the missing-key error, old `#hash` links
+  forwarding to their new pages, the back button, and rotating the phone mid-story.
+- Reduced motion at phone and desktop sizes.
+- Scrolling with the CPU slowed four times: median and 99th-percentile frame 16.7 ms, no long
+  tasks, no layout shift.
+- A local server applying the `vercel.json` rules: each page answers with its own title, and
+  made-up addresses answer 404.
+
+Not verified, and worth a look by a person: a real iPhone in Safari (the toolbar sliding away,
+momentum scrolling, the notch in landscape), a real form submission with the production key,
+and the hosting rules on an actual Vercel preview.
+
+### Known limits
+
+- Playwright's WebKit build on Windows draws variable fonts lighter than Safari does. Headings
+  looked thin there; that is the test browser, not the site.
+- Three files that this work did not touch still fail `prettier --check`: `Logo.tsx`,
+  `SafetyScoreRing.tsx` and `web3forms.ts`.
+- The theme playground still builds and its lab still works, but its component sketches
+  predate this layout.
 
 Launch blockers and other open decisions are in `docs/before-launch.md`.
