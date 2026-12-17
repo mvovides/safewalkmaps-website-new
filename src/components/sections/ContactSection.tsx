@@ -63,8 +63,8 @@ export function ContactSection() {
         <div data-reveal-stagger>
           <h2 className="text-display-md text-ink-primary">Get in touch.</h2>
           <p className="mt-5 max-w-prose text-body-lg text-ink-secondary">
-            Questions, feedback, a bug, or a city you want us to cover next. We read everything,
-            and a person replies.
+            Questions, feedback, a bug, or a city you want us to cover next. We read everything, and
+            a person replies.
           </p>
           <a
             href={`mailto:${siteConfig.contactEmail}`}
@@ -124,7 +124,10 @@ export function ContactSection() {
               </div>
 
               <div className="mt-4 flex flex-col gap-2">
-                <label htmlFor="contact-message" className="text-body-sm font-medium text-ink-secondary">
+                <label
+                  htmlFor="contact-message"
+                  className="text-body-sm font-medium text-ink-secondary"
+                >
                   Message
                 </label>
                 <textarea
@@ -153,7 +156,6 @@ export function ContactSection() {
                 type="submit"
                 size="lg"
                 variant="primary"
-                routeHover
                 disabled={status === 'submitting'}
                 className="mt-6 w-full sm:w-auto"
               >

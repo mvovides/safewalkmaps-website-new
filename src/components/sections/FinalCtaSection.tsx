@@ -110,12 +110,12 @@ export function FinalCtaSection() {
         </h2>
 
         <p className="mt-7 max-w-prose text-body-xl text-ink-secondary" data-reveal>
-          Three minutes is usually the whole difference. SafeWalkMaps just makes sure you know
-          what those three minutes buy.
+          Three minutes is usually the whole difference. SafeWalkMaps just makes sure you know what
+          those three minutes buy.
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-5" data-reveal>
-          <ButtonLink href="/#waitlist" size="lg" routeHover>
+          <ButtonLink href="/#waitlist" size="lg">
             Join the iOS waitlist
           </ButtonLink>
           <StatusPill>Coming soon on iOS</StatusPill>

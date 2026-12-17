@@ -152,8 +152,9 @@ export function WaitlistSection() {
                     <p className="mt-5 rounded-lg border border-warning/30 bg-warning-soft px-4 py-3 text-body-sm text-warning-ink">
                       <span className="font-semibold">Development mode. </span>
                       No form backend is configured, so this signup was simulated and nothing was
-                      sent. Set <code className="font-mono text-caption">VITE_WEB3FORMS_ACCESS_KEY</code>{' '}
-                      to deliver submissions.
+                      sent. Set{' '}
+                      <code className="font-mono text-caption">VITE_WEB3FORMS_ACCESS_KEY</code> to
+                      deliver submissions.
                     </p>
                   )}
 
@@ -208,7 +209,6 @@ export function WaitlistSection() {
                   <Button
                     type="submit"
                     size="lg"
-                    routeHover
                     disabled={status === 'submitting'}
                     className="mt-6 w-full"
                   >
@@ -219,10 +219,7 @@ export function WaitlistSection() {
                     id={liveRegionId}
                     role="alert"
                     aria-live="polite"
-                    className={cn(
-                      'mt-4 text-body-sm text-danger',
-                      !formError && 'sr-only',
-                    )}
+                    className={cn('mt-4 text-body-sm text-danger', !formError && 'sr-only')}
                   >
                     {formError}
                     {formError && (
@@ -241,7 +238,10 @@ export function WaitlistSection() {
                   <p className="mt-4 text-caption leading-relaxed text-ink-tertiary">
                     We only email you about SafeWalkMaps, and you can unsubscribe at any time. See
                     our{' '}
-                    <Link to="/privacy" className="underline underline-offset-4 hover:text-ink-secondary">
+                    <Link
+                      to="/privacy"
+                      className="underline underline-offset-4 hover:text-ink-secondary"
+                    >
                       privacy policy
                     </Link>
                     .

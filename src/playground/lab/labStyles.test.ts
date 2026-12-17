@@ -21,7 +21,6 @@ describe('labStyles', () => {
     expect(labButtonProps(todayPreset)).toEqual({
       variant: 'primary',
       className: '',
-      routeHover: true,
     });
     const green = {
       ...todayPreset,
@@ -33,7 +32,7 @@ describe('labStyles', () => {
     const props = labButtonProps(green);
     expect(props.variant).toBe('accent');
     expect(props.className).toContain('hover:-translate-y-0.5');
-    expect(props.routeHover).toBe(false);
+    expect(props.className).toContain('before:hidden');
   });
 
   it('builds icon tiles and badge overrides', () => {

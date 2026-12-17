@@ -41,7 +41,6 @@ export function cardClasses(style: CardStyle, extra?: string): string {
 export function labButtonProps(config: ThemeConfig): {
   variant: 'primary' | 'accent' | 'secondary';
   className: string;
-  routeHover: boolean;
 } {
   const { primary, hover } = config.components.button;
   const variant = primary === 'green' ? 'accent' : primary === 'outline' ? 'secondary' : 'primary';
@@ -52,9 +51,10 @@ export function labButtonProps(config: ThemeConfig): {
     hover === 'fill' &&
       variant === 'secondary' &&
       'hover:border-navy-800 hover:bg-navy-800 hover:text-white',
-    hover === 'none' && 'hover:shadow-none',
+    // Any hover but the site's own replaces the sweep of light.
+    hover !== 'route-sheen' && 'before:hidden',
   );
-  return { variant, className, routeHover: hover === 'route-sheen' };
+  return { variant, className };
 }
 
 export function iconTile(

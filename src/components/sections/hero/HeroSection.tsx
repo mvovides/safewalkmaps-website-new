@@ -31,85 +31,90 @@ const CAPTION_TWO = 'It does not always know how the walk feels.';
 function HeroIntro() {
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  useGsapContext(wrapRef, (scope) => {
-    const dash = (selector: string, value: number) =>
-      gsap.set(selector, { strokeDasharray: 1, strokeDashoffset: value });
+  useGsapContext(
+    wrapRef,
+    (scope) => {
+      const dash = (selector: string, value: number) =>
+        gsap.set(selector, { strokeDasharray: 1, strokeDashoffset: value });
 
-    // ---- Starting state: nothing drawn.
-    dash('[data-hero="trunk"], [data-hero="trunk-casing"]', 1);
-    dash('[data-hero="green"], [data-hero="green-casing"]', 1);
-    dash('[data-hero="navy"], [data-hero="navy-casing"]', 1);
-    gsap.set('[data-hero="shield"]', { opacity: 0, scale: 0.8, transformOrigin: '50% 72%' });
-    gsap.set('[data-hero="caption-1"]', { opacity: 0, y: 14 });
-    gsap.set('[data-hero="caption-2"]', { opacity: 0, y: 18 });
+      // ---- Starting state: nothing drawn.
+      dash('[data-hero="trunk"], [data-hero="trunk-casing"]', 1);
+      dash('[data-hero="green"], [data-hero="green-casing"]', 1);
+      dash('[data-hero="navy"], [data-hero="navy-casing"]', 1);
+      gsap.set('[data-hero="shield"]', { opacity: 0, scale: 0.8, transformOrigin: '50% 72%' });
+      gsap.set('[data-hero="caption-1"]', { opacity: 0, y: 14 });
+      gsap.set('[data-hero="caption-2"]', { opacity: 0, y: 18 });
 
-    // ---- Beat 1, on load: one route climbs up into the shield.
-    gsap
-      .timeline({ delay: 0.15 })
-      .to('[data-hero="ambient"]', { opacity: 1, duration: 0.9, ease: 'power1.out' }, 0)
-      .to(
-        '[data-hero="trunk"], [data-hero="trunk-casing"]',
-        { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut' },
-        0,
-      )
-      .to(
-        '[data-hero="green"], [data-hero="green-casing"]',
-        { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out' },
-        0.7,
-      )
-      .to('[data-hero="caption-1"]', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.25)
-      .to(
-        '[data-hero="shield"]',
-        { opacity: 1, scale: 1, duration: 0.75, ease: 'back.out(1.5)' },
-        1.15,
-      );
+      // ---- Beat 1, on load: one route climbs up into the shield.
+      gsap
+        .timeline({ delay: 0.15 })
+        .to('[data-hero="ambient"]', { opacity: 1, duration: 0.9, ease: 'power1.out' }, 0)
+        .to(
+          '[data-hero="trunk"], [data-hero="trunk-casing"]',
+          { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut' },
+          0,
+        )
+        .to(
+          '[data-hero="green"], [data-hero="green-casing"]',
+          { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out' },
+          0.7,
+        )
+        .to(
+          '[data-hero="caption-1"]',
+          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' },
+          0.25,
+        )
+        .to(
+          '[data-hero="shield"]',
+          { opacity: 1, scale: 1, duration: 0.75, ease: 'back.out(1.5)' },
+          1.15,
+        );
 
-    // ---- Beats 2 and 3, on scroll.
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: scope,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: scrubFor(0.8),
-      },
-      defaults: { ease: 'none' },
-    });
+      // ---- Beats 2 and 3, on scroll.
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: scrubFor(0.8),
+        },
+        defaults: { ease: 'none' },
+      });
 
-    timeline
-      .fromTo('[data-hero="scroll-hint"]', { opacity: 1 }, { opacity: 0, duration: 0.1 }, 0)
-      // The fork, and the route that goes another way.
-      .to('[data-hero="fork"]', { opacity: 1, duration: 0.07 }, 0.16)
-      .fromTo(
-        '[data-hero="caption-1"]',
-        { opacity: 1, y: 0 },
-        { opacity: 0, y: -18, duration: 0.11 },
-        0.22,
-      )
-      .to('[data-hero="navy-group"]', { opacity: 1, duration: 0.06 }, 0.3)
-      .to(
-        '[data-hero="navy"], [data-hero="navy-casing"]',
-        { strokeDashoffset: 0, duration: 0.26 },
-        0.3,
-      )
-      .to('[data-hero="caption-2"]', { opacity: 1, y: 0, duration: 0.12 }, 0.42)
-      // Hand over. Only the captions leave — they have said their piece.
-      //
-      // The composition deliberately does not fade. Once the pin releases, the
-      // stage still has a full viewport to travel before the hero fills the
-      // screen; fading it out left that whole screen empty. Letting it scroll
-      // away intact turns the gap into an ordinary, legible transition.
-      .to('[data-hero="caption-2"]', { opacity: 0, y: -18, duration: 0.1 }, 0.8)
-      .to('[data-hero="canvas"]', { scale: 1.03, duration: 0.2, ease: 'power1.in' }, 0.8);
-    // No manual teardown: `gsap.context` reverts these timelines and disposes
-    // the ScrollTrigger it created when the hook unmounts.
-  }, []);
+      timeline
+        .fromTo('[data-hero="scroll-hint"]', { opacity: 1 }, { opacity: 0, duration: 0.1 }, 0)
+        // The fork, and the route that goes another way.
+        .to('[data-hero="fork"]', { opacity: 1, duration: 0.07 }, 0.16)
+        .fromTo(
+          '[data-hero="caption-1"]',
+          { opacity: 1, y: 0 },
+          { opacity: 0, y: -18, duration: 0.11 },
+          0.22,
+        )
+        .to('[data-hero="navy-group"]', { opacity: 1, duration: 0.06 }, 0.3)
+        .to(
+          '[data-hero="navy"], [data-hero="navy-casing"]',
+          { strokeDashoffset: 0, duration: 0.26 },
+          0.3,
+        )
+        .to('[data-hero="caption-2"]', { opacity: 1, y: 0, duration: 0.12 }, 0.42)
+        // Hand over. Only the captions leave — they have said their piece.
+        //
+        // The composition deliberately does not fade. Once the pin releases, the
+        // stage still has a full viewport to travel before the hero fills the
+        // screen; fading it out left that whole screen empty. Letting it scroll
+        // away intact turns the gap into an ordinary, legible transition.
+        .to('[data-hero="caption-2"]', { opacity: 0, y: -18, duration: 0.1 }, 0.8)
+        .to('[data-hero="canvas"]', { scale: 1.03, duration: 0.2, ease: 'power1.in' }, 0.8);
+      // No manual teardown: `gsap.context` reverts these timelines and disposes
+      // the ScrollTrigger it created when the hook unmounts.
+    },
+    [],
+  );
 
   return (
     <div ref={wrapRef} className="relative h-[var(--hero-intro)]">
-      <div
-        data-hero="stage"
-        className="sticky top-0 h-[100svh] overflow-hidden"
-      >
+      <div data-hero="stage" className="sticky top-0 h-[100svh] overflow-hidden">
         <div data-hero="canvas" className="absolute inset-0">
           <HeroIntroCanvas />
         </div>
@@ -187,13 +192,7 @@ function HeroMain() {
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <ButtonLink
-            href="/#waitlist"
-            size="lg"
-            routeHover
-            className="sm:w-auto"
-            {...magnetic}
-          >
+          <ButtonLink href="/#waitlist" size="lg" className="sm:w-auto" {...magnetic}>
             Join the iOS waitlist
           </ButtonLink>
           <ButtonLink href="#how-it-works" variant="secondary" size="lg">
@@ -210,7 +209,7 @@ function HeroMain() {
       <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-[21.5rem]" data-reveal="scale">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 -inset-y-10 -z-10 rounded-[50%] bg-green-500/10 blur-3xl"
+          className="absolute -inset-y-10 inset-x-0 -z-10 rounded-[50%] bg-green-500/10 blur-3xl"
         />
         <PhoneFrame label="The SafeWalkMaps route picker, comparing three walking routes.">
           <RoutePickerScreen activeRoute="safer" />

@@ -54,7 +54,7 @@ export function NotFoundPage() {
           well lit.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/" size="lg" routeHover>
+          <ButtonLink href="/" size="lg">
             Back to SafeWalkMaps
           </ButtonLink>
           <ButtonLink href="/#waitlist" variant="secondary" size="lg">
