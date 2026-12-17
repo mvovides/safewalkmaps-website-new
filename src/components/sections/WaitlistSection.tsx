@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { ShieldMark } from '@/components/brand/ShieldMark';
 import { Eyebrow } from '@/components/layout/Section';
@@ -240,9 +241,9 @@ export function WaitlistSection() {
                   <p className="mt-4 text-caption leading-relaxed text-ink-tertiary">
                     We only email you about SafeWalkMaps, and you can unsubscribe at any time. See
                     our{' '}
-                    <a href="/privacy" className="underline underline-offset-4 hover:text-ink-secondary">
+                    <Link to="/privacy" className="underline underline-offset-4 hover:text-ink-secondary">
                       privacy policy
-                    </a>
+                    </Link>
                     .
                   </p>
                 </form>

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 import { Section, SectionHeading } from '@/components/layout/Section';
 import { cardSurface } from '@/components/ui/cardSurface';
@@ -104,8 +105,8 @@ export function PrivacySection() {
               We do not claim a security certification we do not hold, and no service can promise
               absolute security. What we can do is collect less.
             </p>
-            <a
-              href="/privacy"
+            <Link
+              to="/privacy"
               className="group -my-2 inline-flex shrink-0 items-center gap-1.5 rounded-md py-2 text-body-sm font-semibold text-navy-800 transition-colors duration-base hover:text-navy-600"
             >
               Read the full policy
@@ -113,7 +114,7 @@ export function PrivacySection() {
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform duration-base ease-out-expo group-hover:translate-x-0.5"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
