@@ -49,7 +49,7 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="tappable group flex w-full touch-manipulation items-start justify-between gap-6 py-6 text-left hover:text-navy-700 active:opacity-70 sm:py-7"
+          className="tappable group flex w-full touch-manipulation items-center justify-between gap-6 py-6 text-left hover:text-navy-700 active:opacity-70 sm:py-7"
         >
           <span className="text-body-lg font-semibold text-ink-primary group-hover:text-navy-700">
             {item.question}
@@ -57,7 +57,7 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
           <span
             aria-hidden="true"
             className={cn(
-              'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-navy-700 transition-all duration-spring-snappy ease-spring',
+              'grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-navy-700 transition-all duration-spring-snappy ease-spring',
               open
                 ? 'rotate-[135deg] border-green-500 bg-green-500 text-navy-900'
                 : 'group-hover:border-navy-300 group-hover:bg-navy-50',
@@ -119,7 +119,7 @@ export function Accordion({
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
 
   return (
-    <div className={cn('divide-y divide-line', className)}>
+    <div className={className}>
       {items.map((item) => (
         <AccordionRow
           key={item.id}
