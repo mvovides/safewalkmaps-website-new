@@ -39,7 +39,6 @@ export default defineConfig(({ command, mode }) => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('gsap')) return 'vendor-gsap';
             if (id.includes('react-router') || id.includes('@remix-run')) return 'vendor-router';
             if (id.includes('react-dom') || id.includes('/react/') || id.includes('scheduler')) {
               return 'vendor-react';

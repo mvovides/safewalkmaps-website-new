@@ -2,12 +2,7 @@ import type { Config } from 'tailwindcss';
 import plugin from 'tailwindcss/plugin';
 
 import { tokensToCssVariables } from './src/theme/cssVariables';
-import {
-  defaultTokens,
-  GREEN_STEPS,
-  NAVY_STEPS,
-  TYPE_STEPS,
-} from './src/theme/tokens';
+import { defaultTokens, GREEN_STEPS, NAVY_STEPS, TYPE_STEPS } from './src/theme/tokens';
 
 /**
  * SafeWalkMaps design system.
@@ -183,30 +178,15 @@ const config: Config = {
         'route-dash': {
           to: { strokeDashoffset: '-24' },
         },
-        'sheen-sweep': {
-          '0%': { transform: 'translateX(-130%)' },
-          '100%': { transform: 'translateX(130%)' },
-        },
-        'float-soft': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-7px)' },
-        },
         'fade-rise': {
           from: { opacity: '0', transform: 'translate3d(0, 14px, 0)' },
           to: { opacity: '1', transform: 'translate3d(0, 0, 0)' },
-        },
-        'scroll-hint': {
-          '0%': { transform: 'translateY(0)', opacity: '0' },
-          '28%': { opacity: '1' },
-          '100%': { transform: 'translateY(13px)', opacity: '0' },
         },
       },
       animation: {
         'node-pulse': 'node-pulse 3s cubic-bezier(0.22, 1, 0.36, 1) infinite',
         'route-dash': 'route-dash 1.1s linear infinite',
-        'float-soft': 'float-soft 7s cubic-bezier(0.65, 0, 0.35, 1) infinite',
         'fade-rise': 'fade-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        'scroll-hint': 'scroll-hint 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite',
       },
     },
   },
