@@ -22,6 +22,8 @@ export type RoutePickerScreenProps = {
   /** 0–1, for scroll-driven route drawing. */
   routeProgress?: number;
   networkProgress?: number;
+  /** Draws the map at night, to match a dark surface around the phone. */
+  mapTone?: 'day' | 'night';
   className?: string;
 };
 
@@ -37,6 +39,7 @@ export function RoutePickerScreen({
   onSelect,
   routeProgress = 1,
   networkProgress = 1,
+  mapTone = 'day',
   className,
 }: RoutePickerScreenProps) {
   const route = getRoute(activeRoute);
@@ -54,6 +57,7 @@ export function RoutePickerScreen({
           showAlternatives
           routeProgress={routeProgress}
           networkProgress={networkProgress}
+          tone={mapTone}
         />
       </div>
 
@@ -98,9 +102,7 @@ export function RoutePickerScreen({
             const content = (
               <>
                 <span className="text-[0.72em] font-semibold leading-tight">{option.name}</span>
-                <span className="tabular text-[0.65em] leading-tight">
-                  {option.minutes} min
-                </span>
+                <span className="tabular text-[0.65em] leading-tight">{option.minutes} min</span>
               </>
             );
             const classes = cn(

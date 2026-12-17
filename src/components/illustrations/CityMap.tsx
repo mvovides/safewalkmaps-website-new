@@ -1,13 +1,4 @@
-import { useId } from 'react';
-
-import {
-  destination,
-  origin,
-  parkBlock,
-  routes,
-  streets,
-  type RouteKey,
-} from '@/data/city';
+import { destination, origin, parkBlock, routes, streets, type RouteKey } from '@/data/city';
 import { cn } from '@/lib/cn';
 
 import { RouteEndpoint, RouteLine } from './RouteLine';
@@ -56,9 +47,6 @@ export function CityMap({
   className,
   tone = 'day',
 }: CityMapProps) {
-  const uid = useId().replace(/:/g, '');
-  const gridId = `city-grid-${uid}`;
-
   // Fit the route box into the band, with a comfortable margin.
   const marginX = 30;
   const bandHeight = band.bottom - band.top;
@@ -70,11 +58,11 @@ export function CityMap({
   const translateY = band.top + (bandHeight - ROUTE_BOX.height * scale) / 2 - ROUTE_BOX.y * scale;
 
   const night = tone === 'night';
-  const surfaceFill = night ? '#071F42' : '#EEF2F7';
-  const parkFill = night ? 'rgb(23 245 139 / 0.08)' : 'rgb(23 245 139 / 0.10)';
-  const minorStroke = night ? 'rgb(255 255 255 / 0.11)' : 'rgb(6 42 94 / 0.11)';
-  const majorStroke = night ? 'rgb(255 255 255 / 0.2)' : 'rgb(6 42 94 / 0.17)';
-  const pathStroke = night ? 'rgb(255 255 255 / 0.16)' : 'rgb(6 42 94 / 0.16)';
+  const surfaceFill = night ? '#0D2549' : '#EAF0F6';
+  const parkFill = night ? '#08192F' : '#D8EEDF';
+  const minorStroke = night ? '#1D3A68' : '#FFFFFF';
+  const majorStroke = night ? '#274A80' : '#FFFFFF';
+  const pathStroke = night ? '#3A5378' : '#8DB59C';
 
   const alternatives = routes.filter((route) => route.key !== activeRoute);
   const active = routes.find((route) => route.key === activeRoute) ?? routes[0];
@@ -87,19 +75,7 @@ export function CityMap({
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      <defs>
-        <pattern id={gridId} width="26" height="26" patternUnits="userSpaceOnUse">
-          <path
-            d="M 26 0 L 0 0 0 26"
-            fill="none"
-            stroke={night ? 'rgb(255 255 255 / 0.04)' : 'rgb(6 42 94 / 0.04)'}
-            strokeWidth="1"
-          />
-        </pattern>
-      </defs>
-
       <rect width={width} height={height} fill={surfaceFill} />
-      <rect width={width} height={height} fill={`url(#${gridId})`} />
 
       <g transform={`translate(${translateX} ${translateY}) scale(${scale})`}>
         {/* Park */}
@@ -107,7 +83,7 @@ export function CityMap({
 
         {/* Street network */}
         <g fill="none" strokeLinecap="round">
-          <g stroke={minorStroke} strokeWidth={2.6}>
+          <g stroke={minorStroke} strokeWidth={5}>
             {streets
               .filter((street) => !street.major && !street.path)
               .map((street) => (
@@ -120,7 +96,7 @@ export function CityMap({
                 />
               ))}
           </g>
-          <g stroke={majorStroke} strokeWidth={6.5}>
+          <g stroke={majorStroke} strokeWidth={10}>
             {streets
               .filter((street) => street.major)
               .map((street) => (
@@ -154,14 +130,16 @@ export function CityMap({
               casing={false}
               progress={routeProgress}
               dataRoute={route.key}
+              night={night}
             />
           ))}
 
-        {/* The chosen route. */}
+        {/* The chosen route, in the colour its line has everywhere on the site. */}
         {active && (
           <RouteLine
             d={active.d}
-            tone="brand"
+            tone={active.key === 'fastest' ? 'alt' : 'brand'}
+            night={night}
             width={7}
             progress={routeProgress}
             glow

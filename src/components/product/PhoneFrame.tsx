@@ -11,6 +11,8 @@ export type PhoneFrameProps = {
   elevation?: 'full' | 'soft';
   /** Accessible description of what the mockup depicts. */
   label?: string;
+  /** Light status bar, for a screen with a dark map behind it. */
+  darkScreen?: boolean;
   /** Set when the screen holds working controls, so they stay reachable to assistive tech. */
   interactive?: boolean;
 };
@@ -49,11 +51,7 @@ function StatusGlyphs() {
           strokeWidth="1.2"
         />
         <rect x="2.3" y="2.3" width="14" height="7.4" rx="1.8" fill="currentColor" />
-        <path
-          d="M24.2 4.2v3.6a2 2 0 0 0 0-3.6Z"
-          fill="currentColor"
-          fillOpacity="0.4"
-        />
+        <path d="M24.2 4.2v3.6a2 2 0 0 0 0-3.6Z" fill="currentColor" fillOpacity="0.4" />
       </svg>
     </div>
   );
@@ -72,6 +70,7 @@ export function PhoneFrame({
   time = '23:41',
   elevation = 'full',
   label,
+  darkScreen = false,
   interactive = false,
 }: PhoneFrameProps) {
   // An image hides everything inside it, which is right for a picture of a screen only.
@@ -100,7 +99,12 @@ export function PhoneFrame({
       <div className="phone-screen relative h-full w-full overflow-hidden rounded-[2.45rem] bg-surface-secondary">
         <div className="phone-ui absolute inset-0">
           {/* Status bar */}
-          <div className="absolute inset-x-0 top-0 z-30 flex h-[2.9em] items-center justify-between px-[1.4em] text-navy-900">
+          <div
+            className={cn(
+              'absolute inset-x-0 top-0 z-30 flex h-[2.9em] items-center justify-between px-[1.4em]',
+              darkScreen ? 'text-white' : 'text-navy-900',
+            )}
+          >
             <span className="tabular text-[0.72em] font-semibold tracking-tight">{time}</span>
             <StatusGlyphs />
           </div>

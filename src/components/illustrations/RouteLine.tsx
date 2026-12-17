@@ -16,23 +16,22 @@ export type RouteLineProps = {
   /** Soft glow beneath the line. Used sparingly, for the chosen route. */
   glow?: boolean;
   className?: string;
-  /** Hook for GSAP to target this specific line. */
+  /** Names the line in the DOM. */
   dataRoute?: string;
+  /** Colours for a map drawn at night. */
+  night?: boolean;
 };
 
-const strokes: Record<RouteTone, string> = {
-  brand: 'var(--brand-green)',
-  alt: '#5B7FB5',
-  muted: 'rgb(6 42 94 / 0.22)',
+const strokes: Record<'day' | 'night', Record<RouteTone, string>> = {
+  day: { brand: 'var(--brand-green)', alt: '#5E86C2', muted: 'rgb(6 42 94 / 0.22)' },
+  night: { brand: 'var(--brand-green-mid)', alt: '#7FA6E0', muted: 'rgb(111 139 180 / 0.55)' },
 };
 
 /**
  * The route line — the site's central motif.
  *
  * `pathLength={1}` normalises the geometry so a dash offset of `1 - progress`
- * draws the line regardless of how long the path actually is. That keeps the
- * draw-on animation identical across every route on the page and means GSAP
- * only ever has to tween a single number between 0 and 1.
+ * draws the line regardless of how long the path actually is.
  */
 export function RouteLine({
   d,
@@ -44,7 +43,9 @@ export function RouteLine({
   glow = false,
   className,
   dataRoute,
+  night = false,
 }: RouteLineProps) {
+  const stroke = strokes[night ? 'night' : 'day'][tone];
   const clamped = Math.min(1, Math.max(0, progress));
   const offset = 1 - clamped;
 
@@ -67,7 +68,7 @@ export function RouteLine({
           <path
             {...shared}
             d={d}
-            stroke={strokes[tone]}
+            stroke={stroke}
             strokeWidth={width * 2.6}
             strokeOpacity={0.07}
             strokeDasharray="1"
@@ -77,7 +78,7 @@ export function RouteLine({
           <path
             {...shared}
             d={d}
-            stroke={strokes[tone]}
+            stroke={stroke}
             strokeWidth={width * 1.8}
             strokeOpacity={0.11}
             strokeDasharray="1"
@@ -91,7 +92,7 @@ export function RouteLine({
         <path
           {...shared}
           d={d}
-          stroke={tone === 'brand' ? '#FFFFFF' : '#FFFFFF'}
+          stroke={night ? '#0B2146' : '#FFFFFF'}
           strokeWidth={width + 5}
           strokeOpacity={0.9}
           strokeDasharray="1"
@@ -103,7 +104,7 @@ export function RouteLine({
       <path
         {...shared}
         d={d}
-        stroke={strokes[tone]}
+        stroke={stroke}
         strokeWidth={width}
         strokeDasharray="1"
         strokeDashoffset={offset}
@@ -157,6 +158,8 @@ export function RouteEndpoint({ x, y, kind, scale = 1, pulse = false }: RouteEnd
       <path
         d="M 0 10 C -7.2 1.4 -11 -3.6 -11 -8.4 C -11 -15.1 -6.1 -20 0 -20 C 6.1 -20 11 -15.1 11 -8.4 C 11 -3.6 7.2 1.4 0 10 Z"
         fill="var(--brand-navy-deep)"
+        stroke="#FFFFFF"
+        strokeWidth={1.75}
       />
       <circle cy={-8.6} r={4.1} fill="var(--brand-green)" />
     </g>
