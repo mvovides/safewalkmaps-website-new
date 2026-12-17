@@ -88,8 +88,9 @@ single most damaging thing to be caught on.
 
 **Status:** ready to deploy; needs configuration.
 
-The site builds and runs with no environment variables at all, but the forms will simulate
-submissions and say so on screen until a key is set.
+The site builds and runs with no environment variables at all, but **the forms do not work in
+production without the access key**. Both then show an error that points visitors at the contact
+address. Only the dev server simulates a submission.
 
 ```bash
 VITE_WEB3FORMS_ACCESS_KEY=   # waitlist + contact delivery

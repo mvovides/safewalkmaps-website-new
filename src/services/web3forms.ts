@@ -10,21 +10,24 @@ export type SubmitResult =
 /** Message shown when something goes wrong, pointing at the mailto fallback. */
 const GENERIC_ERROR = 'That did not go through. Please try again, or email us directly.';
 
+/** Retrying cannot help when the site has no key, so this one does not suggest it. */
+const NOT_CONFIGURED_ERROR = 'This form is not working right now. Please email us instead:';
+
 /**
  * Post a form payload to Web3Forms.
  *
  * The access key is a public, submission-only key — it cannot read anything —
  * but it is still read from the environment so it can be rotated per deploy.
  *
- * When no key is configured (local development, or a preview deploy without
- * environment variables) the submission is *simulated* rather than failing.
- * Callers are told which happened via `simulated`, so the UI can be honest
- * about it instead of showing a success state that did not happen.
+ * Without a key, the dev server *simulates* the submission and says so through
+ * `simulated`. A production build reports an error instead: a visitor must never
+ * be told they are on a list that nothing was added to.
  */
 export async function submitToWeb3Forms(
   fields: Record<string, string>,
 ): Promise<SubmitResult> {
   if (!isFormBackendConfigured) {
+    if (import.meta.env.PROD) return { status: 'error', message: NOT_CONFIGURED_ERROR };
     await new Promise((resolve) => setTimeout(resolve, 700));
     return { status: 'ok', simulated: true };
   }

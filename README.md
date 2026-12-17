@@ -38,12 +38,12 @@ The theme playground is served in dev at `/playground.html`; see
 
 ## Environment variables
 
-Every variable is optional — the site builds and renders without any of them. Copy
+The site builds and renders without any of these, but the forms only work in production once the access key is set. Copy
 `.env.example` to `.env` and fill in what you need.
 
 | Variable                    | Purpose                                                                                         | Without it                                                                                                               |
 | --------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `VITE_WEB3FORMS_ACCESS_KEY` | Delivers waitlist and contact submissions to your inbox via [Web3Forms](https://web3forms.com). | Forms run in **development mode**: submissions are simulated and the success screen says so explicitly. Nothing is sent. |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Delivers waitlist and contact submissions to your inbox via [Web3Forms](https://web3forms.com). | The dev server simulates submissions and says so. **A production build shows an error with the contact address**, so set this before launch. |
 | `VITE_SITE_URL`             | Canonical origin for canonical links and OpenGraph URLs. No trailing slash.                     | Falls back to `https://safewalkmaps.com`.                                                                                |
 | `VITE_CONTACT_EMAIL`        | Public contact address and `mailto:` fallback if a submission fails.                            | Falls back to `safewalkmaps@gmail.com`.                                                                                  |
 

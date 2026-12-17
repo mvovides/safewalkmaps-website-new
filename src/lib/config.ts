@@ -31,7 +31,8 @@ export const siteConfig = {
 /**
  * Web3Forms access key. Public by design (it only permits submissions to the
  * configured inbox) but read from the environment so it can be rotated.
- * When absent, the form services run in development mode instead of failing.
+ * When absent, the dev server simulates submissions and a production build shows
+ * an error with the contact address.
  */
 export const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
 
