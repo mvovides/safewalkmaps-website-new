@@ -1,6 +1,6 @@
 # Before launch — open items
 
-Five things need a decision from you before this site replaces safewalkmaps.com. None of them
+Six things need a decision from you before this site replaces safewalkmaps.com. None of them
 block deploying to a staging URL; all of them block going live.
 
 Each one exists because the rebuild refused to invent an answer. Where a fact was not
@@ -161,7 +161,26 @@ page but the home page.
 
 ---
 
+## 6. Which address is the main one: safewalkmaps.com or www.safewalkmaps.com
+
+**Status:** the site and the host disagree.
+
+Every canonical link, OpenGraph URL, the sitemap and `robots.txt` name `https://safewalkmaps.com`.
+The live Vercel project redirects that address to `https://www.safewalkmaps.com` (checked on
+2026-12-17), so each canonical would point at a URL that redirects away from itself.
+
+**Recommendation:** make `safewalkmaps.com` the primary domain in Vercel and redirect `www` to
+it. No code changes. The alternative is to keep `www` and change the address in `index.html`,
+`public/sitemap.xml`, `public/robots.txt`, `src/data/sitemap.test.ts` and `VITE_SITE_URL`.
+
+---
+
 ## Not blocking, but worth knowing
+
+- **Eight npm advisories are left**, all needing a major upgrade. `react-router` 6 is the only one
+  that ships to visitors. Its advisories concern links built from untrusted input and server
+  rendering, and this site has neither. The others are in `vite` and `vitest`, which run only on a
+  developer's machine.
 
 - **Illustrative data is labelled.** The three demo routes carry a visible disclaimer wherever
   their figures appear. Their times and distances are internally consistent — derived from the

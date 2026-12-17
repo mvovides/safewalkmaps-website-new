@@ -474,3 +474,33 @@ In Chromium (Playwright, installed outside the repo), against the production bui
   headings, so the 700 heading token does not reach them.
 - **Your playground draft.** The Today draft saved in your browser now matches the built-in,
   except that it names the font `'Instrument Sans'`. Reset it to pick up the bundled stack.
+
+## Refinement before replacing the live site
+
+Branch: `website-refinement-claude`. Started 2026-12-17.
+
+**Done: fixes that hold whichever design is chosen**
+
+- A production build with no form key no longer tells visitors they joined the list.
+- Focus moves to the first invalid field, and to the confirmation after sending.
+- Caption ink darkened from 3.5:1 to 5.2:1. Faded text in the mockups is readable again.
+- The route buttons in the phone are reachable to assistive technology, and the example walks rail
+  scrolls from the keyboard.
+- Privacy links no longer reload the page.
+- Non-breaking dependency patches: 19 advisories down to 8.
+
+Checked in Chromium and WebKit at six viewport sizes across all routes: no console errors, no sideways
+overflow. The only axe finding left is the green in the wordmark, which WCAG exempts as a logo.
+
+**Waiting on a decision: the design direction**
+
+Three directions were prototyped outside this repo: Refined original, Street atlas and After dark.
+Nothing from them is built here yet. These known problems belong to that work:
+
+- The opening shows its routes the wrong way round: green (safer) runs straight and blue (fastest)
+  takes the detour, which contradicts the 21 and 24 minute figures further down the page.
+- Green is already drawn on load, and on a phone the headline is blank for part of the scroll.
+- The home page is 12.8 screens long on desktop and 14.3 on a phone, mostly the pinned safety section.
+- The problem section repeats the opening headline.
+
+Launch blockers and other open decisions are in `docs/before-launch.md`.
