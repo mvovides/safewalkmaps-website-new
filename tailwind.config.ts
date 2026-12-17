@@ -25,7 +25,7 @@ import {
  * Contrast notes for the default palette (against #FFFFFF, WCAG 2.1):
  *   ink.primary    #06162D  18.1:1  AAA body text
  *   ink.secondary  #4A5F7D   6.5:1  AA  body text
- *   ink.tertiary   #768BA7   3.5:1  large text / labels only
+ *   ink.tertiary   #5A6F8B   5.2:1  AA  captions, on every light surface
  *   green.800      #175638   8.7:1  AAA green text on white
  *   green.500      #34C57F   2.2:1  graphics only on white
  *   navy.800       #244E8A   8.3:1  white on the primary button
@@ -36,10 +36,10 @@ import {
  * it carries graphics and display-size words; small green text uses
  * green.300 (5.3:1).
  *
- * `ink.tertiary` clears AA for large text (3:1) but not for body copy, which
- * is why it stays on labels and captions. Under `prefers-contrast: more` both
- * secondary and tertiary are darkened to 9.2:1 and 6.0:1 — see the
- * increased-contrast block in src/styles/index.css.
+ * `ink.tertiary` is 4.5:1 on surface.tertiary, its tightest pairing, so it has no
+ * room to get lighter. Under `prefers-contrast: more` both secondary and tertiary
+ * are darkened to 9.2:1 and 6.0:1 — see the increased-contrast block in
+ * src/styles/index.css.
  */
 
 /**

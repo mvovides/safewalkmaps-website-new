@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { contrastRatio } from './color';
 import { hexToChannels, kebab, tokensToCssVariables } from './cssVariables';
 import { defaultTokens } from './tokens';
 
@@ -66,6 +67,15 @@ describe('defaultTokens', () => {
     expect(defaultTokens.motion.revealScale).toBe(1.4);
   });
 
+  it('keeps every ink readable at caption size on every light surface', () => {
+    const { ink, surface } = defaultTokens.colors;
+    for (const text of [ink.primary, ink.secondary, ink.tertiary]) {
+      for (const behind of [surface.base, surface.secondary, surface.tertiary]) {
+        expect(contrastRatio(text, behind)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it('names the bundled family the way its package registers it', () => {
     expect(defaultTokens.typography.sans).toMatch(/^'Instrument Sans Variable', /);
   });
@@ -120,7 +130,7 @@ describe('tokensToCssVariables', () => {
     expect(vars['--brand-green-ink']).toBe('#175638');
     expect(vars['--surface']).toBe('#ffffff');
     expect(vars['--surface-navy']).toBe('#09479c');
-    expect(vars['--text-tertiary']).toBe('#768ba7');
+    expect(vars['--text-tertiary']).toBe('#5a6f8b');
     expect(vars['--border']).toBe('rgb(31 92 178 / 0.17)');
     expect(vars['--danger']).toBe('#d92d20');
     expect(vars['--warning']).toBe('#f79009');

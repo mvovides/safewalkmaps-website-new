@@ -646,7 +646,7 @@
    * every `text-ink-*`, `border-line*` and `bg-line*` on the page, plus the
    * legacy hex names the illustrations use. Measured against #FFFFFF:
    *   ink.secondary  #4A5F7D  6.51:1  ->  #354964  9.18:1
-   *   ink.tertiary   #768BA7  3.49:1  ->  #4F6485  6.01:1  (AA at any size)
+   *   ink.tertiary   #5A6F8B  5.15:1  ->  #4F6485  6.01:1
    *
    * Hairlines take the ink hue rather than the palette's lighter blue, which
    * at the same alpha would fall short of 3:1: the strong line is 5.1:1.

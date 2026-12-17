@@ -167,7 +167,8 @@ export const defaultTokens: ThemeTokens = {
       '800': '#175638', // green text on white
       '900': '#0F3A25',
     },
-    ink: { primary: '#06162D', secondary: '#4A5F7D', tertiary: '#768BA7', inverse: '#FFFFFF' },
+    // tertiary is the preset's #768BA7 taken down until captions clear 4.5:1 on every light surface
+    ink: { primary: '#06162D', secondary: '#4A5F7D', tertiary: '#5A6F8B', inverse: '#FFFFFF' },
     surface: {
       base: '#FFFFFF',
       secondary: '#F6F8FB',
