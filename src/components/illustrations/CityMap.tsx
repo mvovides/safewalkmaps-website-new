@@ -1,6 +1,7 @@
 import { destination, origin, parkBlock, routes, streets, type RouteKey } from '@/data/city';
 import { cn } from '@/lib/cn';
 
+import { mapPalette } from './mapPalette';
 import { RouteEndpoint, RouteLine } from './RouteLine';
 
 /** Bounding box of every route, used to fit the map into a viewport band. */
@@ -58,11 +59,7 @@ export function CityMap({
   const translateY = band.top + (bandHeight - ROUTE_BOX.height * scale) / 2 - ROUTE_BOX.y * scale;
 
   const night = tone === 'night';
-  const surfaceFill = night ? '#0D2549' : '#EAF0F6';
-  const parkFill = night ? '#08192F' : '#D8EEDF';
-  const minorStroke = night ? '#1D3A68' : '#FFFFFF';
-  const majorStroke = night ? '#274A80' : '#FFFFFF';
-  const pathStroke = night ? '#3A5378' : '#8DB59C';
+  const ink = mapPalette[tone];
 
   const alternatives = routes.filter((route) => route.key !== activeRoute);
   const active = routes.find((route) => route.key === activeRoute) ?? routes[0];
@@ -75,15 +72,15 @@ export function CityMap({
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      <rect width={width} height={height} fill={surfaceFill} />
+      <rect width={width} height={height} fill={ink.ground} />
 
       <g transform={`translate(${translateX} ${translateY}) scale(${scale})`}>
         {/* Park */}
-        <path d={parkBlock} fill={parkFill} />
+        <path d={parkBlock} fill={ink.park} />
 
         {/* Street network */}
         <g fill="none" strokeLinecap="round">
-          <g stroke={minorStroke} strokeWidth={5}>
+          <g stroke={ink.minor} strokeWidth={5}>
             {streets
               .filter((street) => !street.major && !street.path)
               .map((street) => (
@@ -96,7 +93,7 @@ export function CityMap({
                 />
               ))}
           </g>
-          <g stroke={majorStroke} strokeWidth={10}>
+          <g stroke={ink.major} strokeWidth={10}>
             {streets
               .filter((street) => street.major)
               .map((street) => (
@@ -110,7 +107,7 @@ export function CityMap({
               ))}
           </g>
           {/* Unlit footpaths read as dashed lines. */}
-          <g stroke={pathStroke} strokeWidth={2.4} strokeDasharray="5 6">
+          <g stroke={ink.footpath} strokeWidth={2.4} strokeDasharray="5 6">
             {streets
               .filter((street) => street.path)
               .map((street) => (
