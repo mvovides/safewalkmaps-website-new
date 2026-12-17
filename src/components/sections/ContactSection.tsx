@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
@@ -18,6 +18,12 @@ export function ContactSection() {
   const [formError, setFormError] = useState<string | undefined>();
   const [simulated, setSimulated] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form, and the button that had focus, are gone once this panel replaces them.
+  useEffect(() => {
+    if (status === 'success') successRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,7 +37,12 @@ export function ContactSection() {
     setEmailError(invalidEmail);
     setMessageError(invalidMessage);
     setFormError(undefined);
-    if (invalidEmail || invalidMessage) return;
+    if (invalidEmail || invalidMessage) {
+      formRef.current
+        ?.querySelector<HTMLElement>(invalidEmail ? '[name="email"]' : '[name="message"]')
+        ?.focus();
+      return;
+    }
 
     setStatus('submitting');
     const result = await sendContactMessage({ email, name, message });
@@ -67,8 +78,10 @@ export function ContactSection() {
         <div>
           {status === 'success' ? (
             <div
+              ref={successRef}
+              tabIndex={-1}
               role="status"
-              className="rounded-2xl border border-green-200 bg-green-50 p-7 sm:p-8"
+              className="rounded-2xl border border-green-200 bg-green-50 p-7 outline-none sm:p-8"
             >
               <h3 className="text-body-lg text-green-900">Message sent.</h3>
               <p className="mt-2.5 text-green-900/80">

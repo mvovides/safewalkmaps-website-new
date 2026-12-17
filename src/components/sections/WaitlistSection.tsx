@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { ShieldMark } from '@/components/brand/ShieldMark';
 import { Eyebrow } from '@/components/layout/Section';
@@ -35,8 +35,14 @@ export function WaitlistSection() {
   const [formError, setFormError] = useState<string | undefined>();
   const [simulated, setSimulated] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const liveRegionId = useId();
   const reduced = useReducedMotion();
+
+  // The form, and the button that had focus, are gone once this panel replaces them.
+  useEffect(() => {
+    if (status === 'success') successRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,7 +54,10 @@ export function WaitlistSection() {
     const invalid = validateEmail(email);
     setEmailError(invalid);
     setFormError(undefined);
-    if (invalid) return;
+    if (invalid) {
+      formRef.current?.querySelector<HTMLInputElement>('[name="email"]')?.focus();
+      return;
+    }
 
     setStatus('submitting');
     const result = await joinWaitlist({ email, name, city });
@@ -125,7 +134,12 @@ export function WaitlistSection() {
 
             <div>
               {status === 'success' ? (
-                <div className={cn(cardSurface, 'border-green-200 p-7 sm:p-8')} role="status">
+                <div
+                  ref={successRef}
+                  tabIndex={-1}
+                  className={cn(cardSurface, 'border-green-200 p-7 outline-none sm:p-8')}
+                  role="status"
+                >
                   <SuccessMark animate={!reduced} />
                   <h3 className="mt-6 text-display-sm text-ink-primary">You are on the list.</h3>
                   <p className="mt-3 text-ink-secondary">
