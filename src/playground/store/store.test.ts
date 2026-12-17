@@ -35,7 +35,7 @@ describe('reducer', () => {
     const state = reduce(initialState, { type: 'update', updater: setNav('dark'), now: NOW });
     expect(hasDraft(state)).toBe(true);
     expect(activeConfig(state, builtIns).components.nav.style).toBe('dark');
-    expect(todayPreset.components.nav.style).toBe('glass');
+    expect(todayPreset.components.nav.style).toBe('floating-pill');
     expect(state.drafts.today?.meta.updatedAt).toBe(NOW);
   });
 
@@ -144,7 +144,7 @@ describe('reducer', () => {
     };
     const state: PlaygroundState = { ...initialState, customs: [orphan], activeId: 'custom-9' };
     const next = reduce(state, { type: 'resetToBase', id: 'custom-9', now: NOW });
-    expect(next.customs[0]?.components.nav.style).toBe('glass');
+    expect(next.customs[0]?.components.nav.style).toBe('floating-pill');
   });
 
   it('import adds a custom with a fresh id and selects it', () => {

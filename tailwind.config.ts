@@ -4,7 +4,6 @@ import plugin from 'tailwindcss/plugin';
 import { tokensToCssVariables } from './src/theme/cssVariables';
 import {
   defaultTokens,
-  FONT_STACKS,
   GREEN_STEPS,
   NAVY_STEPS,
   TYPE_STEPS,
@@ -23,23 +22,18 @@ import {
  * The line colours carry their alpha inside the value and have no modifiers.
  *
  * Contrast notes for the default palette (against #FFFFFF, WCAG 2.1):
- *   ink.primary    #06162D  18.1:1  AAA body text
- *   ink.secondary  #4A5F7D   6.5:1  AA  body text
- *   ink.tertiary   #5A6F8B   5.2:1  AA  captions, on every light surface
- *   green.800      #175638   8.7:1  AAA green text on white
- *   green.500      #34C57F   2.2:1  graphics only on white
- *   navy.800       #244E8A   8.3:1  white on the primary button
+ *   ink.primary    #08203F  16.3:1  AAA body text
+ *   ink.secondary  #44597A   7.1:1  AAA body text
+ *   ink.tertiary   #536786   5.8:1  AA  captions, 4.9:1 on the darkest light surface
+ *   green.800      #0B7746   5.6:1  AA  green text on white
+ *   green.500      #18B56C   2.7:1  graphics only on white
+ *   navy.400       #5E86C2   3.7:1  the fastest route: graphics only
  *
- * On surface.navy (#09479C) white is 8.8:1, but translucent white has less
- * headroom than it had on the old near-black navy: body copy needs at least
- * 70% (5.1:1), and anything under 45% falls below 3:1. green.500 is 3.9:1, so
- * it carries graphics and display-size words; small green text uses
- * green.300 (5.3:1).
+ * On surface.navy (#071C3B) white is 17:1, navy.300 8.6:1, and green.400 9.6:1, so
+ * the bright green may carry small text there. Never set green.800 on it.
  *
- * `ink.tertiary` is 4.5:1 on surface.tertiary, its tightest pairing, so it has no
- * room to get lighter. Under `prefers-contrast: more` both secondary and tertiary
- * are darkened to 9.2:1 and 6.0:1 — see the increased-contrast block in
- * src/styles/index.css.
+ * Under `prefers-contrast: more` secondary and tertiary ink are darkened — see the
+ * increased-contrast block in src/styles/index.css.
  */
 
 /**
@@ -107,8 +101,8 @@ const config: Config = {
         display: 'var(--font-display)',
         mono: 'var(--font-mono)',
         // The logo's wordmark. Part of the brand mark, so it is fixed rather
-        // than a theme token: it stays Inter whatever the body family is.
-        wordmark: FONT_STACKS.inter,
+        // than a theme token: Inter, cut down to the letters in the name.
+        wordmark: "'SafeWalkMaps Wordmark', Inter, system-ui, sans-serif",
       },
       fontSize: Object.fromEntries(
         TYPE_STEPS.map((step) => [

@@ -3,7 +3,7 @@ import { defaultTokens } from '../tokens';
 
 const AUTHORED = '2026-10-11T00:00:00.000Z';
 /** When the site adopted the direction chosen in the playground. */
-const ADOPTED = '2026-10-17T00:00:00.000Z';
+const ADOPTED = '2026-12-18T00:00:00.000Z';
 
 /** The site exactly as it ships today. Every other preset is measured against this. */
 export const todayPreset: ThemeConfig = {
@@ -12,7 +12,7 @@ export const todayPreset: ThemeConfig = {
     id: 'today',
     name: 'SafeWalkMaps Today',
     description:
-      'The current site: white surfaces, bright navy and calm green, Instrument Sans, pill buttons, glass navigation and cards, no shadows.',
+      'The current site: daylight surfaces that give way to a deep navy night, route green and lamp light, Red Hat, pill buttons, a floating glass navigation, no shadows.',
     builtIn: true,
     basedOn: null,
     favourite: false,
@@ -22,12 +22,12 @@ export const todayPreset: ThemeConfig = {
   tokens: defaultTokens,
   components: {
     button: { shape: 'pill', primary: 'navy', hover: 'route-sheen' },
-    card: { style: 'glass' },
-    nav: { style: 'glass' },
+    card: { style: 'flat' },
+    nav: { style: 'floating-pill' },
     hero: { layout: 'split-phone' },
     cta: { style: 'shield-arrival' },
     footer: { style: 'navy-columns' },
-    features: { layout: 'alternating' },
+    features: { layout: 'bento' },
     stats: { style: 'inline' },
     badge: { style: 'soft' },
     routeOptions: { style: 'segmented' },

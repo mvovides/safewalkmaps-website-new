@@ -26,14 +26,14 @@ describe('toCss', () => {
 
   it('emits a :root block with every variable', () => {
     expect(css).toContain(':root {');
-    expect(css).toContain('  --color-navy-800: 36 78 138;');
+    expect(css).toContain('  --color-navy-800: 7 43 95;');
     expect(css).toContain('  --radius-control: 999px;');
-    expect(css).toContain('  --brand-green: #34c57f;');
+    expect(css).toContain('  --brand-green: #18b56c;');
   });
 
   it('names the preset and lists the component choices', () => {
     expect(css).toContain('SafeWalkMaps Today');
-    expect(css).toContain('components.nav.style: glass');
+    expect(css).toContain('components.nav.style: floating-pill');
     expect(css).toContain('layout.density: comfortable');
   });
 
@@ -95,8 +95,9 @@ describe('helpers', () => {
   it('compares families without the suffix @fontsource registers them under', () => {
     expect(familyKey('Inter Variable')).toBe('inter');
     expect(familyKey('Inter')).toBe('inter');
-    expect(isBundledFamily('Inter')).toBe(true);
-    expect(isBundledFamily('Inter Variable')).toBe(true);
+    expect(isBundledFamily('Red Hat Text')).toBe(true);
+    expect(isBundledFamily('Red Hat Text Variable')).toBe(true);
+    expect(isBundledFamily('Inter')).toBe(false);
     expect(isBundledFamily('Manrope')).toBe(false);
   });
 

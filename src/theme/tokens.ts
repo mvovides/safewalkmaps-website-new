@@ -1,8 +1,8 @@
 /**
  * The SafeWalkMaps design tokens, as data.
  *
- * `defaultTokens` holds the site's values: the "SafeWalkMaps Today" preset as
- * chosen in the theme playground on 2026-10-17. The Tailwind config imports
+ * `defaultTokens` holds the site's values: the "After dark" direction chosen on
+ * 2026-12-18. The Tailwind config imports
  * this file and emits the values as CSS custom properties, so this module must
  * stay free of DOM types and `import.meta` (it is type-checked under
  * tsconfig.node.json too).
@@ -80,15 +80,14 @@ export type ShadowKey = (typeof SHADOW_KEYS)[number];
 
 /**
  * Stacks for the families the site bundles through @fontsource. Each package
- * registers its family with a " Variable" suffix — "Inter Variable", not
- * "Inter" — and a stack that leaves it out silently falls through to the
+ * registers its family with a " Variable" suffix — "Red Hat Text Variable", not
+ * "Red Hat Text" — and a stack that leaves it out silently falls through to the
  * system font.
  */
 export const FONT_STACKS = {
-  instrumentSans:
-    "'Instrument Sans Variable', 'Instrument Sans', 'Inter Variable', Inter, system-ui, sans-serif",
-  inter:
-    "'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif",
+  redHatText: "'Red Hat Text Variable', 'Red Hat Text', system-ui, -apple-system, sans-serif",
+  redHatDisplay:
+    "'Red Hat Display Variable', 'Red Hat Display', system-ui, -apple-system, sans-serif",
 } as const;
 
 export type TypeStyle = { size: string; lineHeight: string; letterSpacing: string };
@@ -134,102 +133,101 @@ export type ThemeTokens = {
 };
 
 /*
- * The palette is the playground's calmer take on the logo: a brighter, bluer
- * navy and a softer green than the logo's own gradients. The logo itself does
- * not follow it — ShieldMark and the wordmark in Logo keep the supplied
- * artwork's colours.
+ * Daylight for reading, night for the moments that matter. The navy runs from a
+ * pale morning blue to the ground the opening ends on (900); the green is the
+ * route's, with a brighter step (400) for dark ground. The logo does not follow
+ * the palette: ShieldMark and the wordmark keep the supplied artwork's colours.
  */
 export const defaultTokens: ThemeTokens = {
   colors: {
     scheme: 'light',
     navy: {
-      '50': '#F8FAFC',
-      '100': '#F8FAFC',
-      '200': '#E1E9F4',
-      '300': '#A6C1E8',
-      '400': '#5D8FD5',
-      '500': '#3169BA',
-      '600': '#25508E',
-      '700': '#20457A',
-      '800': '#244E8A', // primary buttons, navigation labels, focus ring
-      '900': '#152E51',
-      '950': '#0F2039',
+      '50': '#F3F7FB',
+      '100': '#E7EEF7',
+      '200': '#D3E0F0',
+      '300': '#A3BCE0',
+      '400': '#5E86C2', // the fastest route
+      '500': '#4470B3',
+      '600': '#2A5596',
+      '700': '#0F3B7A',
+      '800': '#072B5F', // buttons, focus ring
+      '900': '#071C3B', // the night ground
+      '950': '#051529',
     },
     green: {
-      '50': '#EAF7F1',
-      '100': '#D7F1E4',
-      '200': '#ACE9CC',
-      '300': '#7CDCAE', // green text on the navy surface
-      '400': '#4FD192',
-      '500': '#34C57F', // signature accent: graphics, routes, accent buttons
-      '600': '#2A9F67',
-      '700': '#1E734A',
-      '800': '#175638', // green text on white
-      '900': '#0F3A25',
+      '50': '#E9F8F0',
+      '100': '#D0F1E0',
+      '200': '#A6E6C6',
+      '300': '#6FE8B0', // green text on the night ground
+      '400': '#35DD93', // the safer route and buttons at night
+      '500': '#18B56C', // the safer route by day: graphics only on white
+      '600': '#109A5B',
+      '700': '#0E8450',
+      '800': '#0B7746', // green text on white
+      '900': '#084E2F',
     },
-    // tertiary is the preset's #768BA7 taken down until captions clear 4.5:1 on every light surface
-    ink: { primary: '#06162D', secondary: '#4A5F7D', tertiary: '#5A6F8B', inverse: '#FFFFFF' },
+    ink: { primary: '#08203F', secondary: '#44597A', tertiary: '#536786', inverse: '#FFFFFF' },
     surface: {
       base: '#FFFFFF',
-      secondary: '#F6F8FB',
-      tertiary: '#EDF1F7',
-      navy: '#09479C',
-      navySoft: '#06234B',
+      secondary: '#EFF4FA',
+      tertiary: '#E6EDF6',
+      navy: '#071C3B',
+      navySoft: '#0D2A52',
     },
     line: {
-      base: 'rgb(31 92 178 / 0.17)',
-      strong: 'rgb(31 92 178 / 0.31)',
-      inverse: 'rgb(255 255 255 / 0.12)',
-      inverseStrong: 'rgb(255 255 255 / 0.22)',
+      base: 'rgb(8 32 63 / 0.14)',
+      strong: 'rgb(8 32 63 / 0.28)',
+      inverse: 'rgb(255 255 255 / 0.15)',
+      inverseStrong: 'rgb(255 255 255 / 0.28)',
     },
     danger: { base: '#D92D20', soft: '#FEF3F2' },
     warning: { base: '#F79009', ink: '#B54708', soft: '#FFFAEB' },
   },
   typography: {
-    sans: FONT_STACKS.instrumentSans,
-    display: null,
+    sans: FONT_STACKS.redHatText,
+    display: FONT_STACKS.redHatDisplay,
     mono: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace",
-    headingWeight: 700,
+    headingWeight: 800,
     scale: {
       'display-2xl': {
-        size: 'clamp(2.875rem, 9.4vw, 8rem)',
-        lineHeight: '0.94',
-        letterSpacing: '-0.045em',
+        size: 'clamp(2.75rem, 7vw, 6rem)',
+        lineHeight: '0.98',
+        letterSpacing: '-0.035em',
       },
       'display-xl': {
-        size: 'clamp(2.5rem, 6.6vw, 5.25rem)',
-        lineHeight: '0.98',
-        letterSpacing: '-0.04em',
+        size: 'clamp(2.5rem, 5.4vw, 4.875rem)',
+        lineHeight: '1',
+        letterSpacing: '-0.035em',
       },
       'display-lg': {
-        size: 'clamp(2.125rem, 5.4vw, 4.25rem)',
-        lineHeight: '1.02',
+        size: 'clamp(2rem, 4.2vw, 3.5rem)',
+        lineHeight: '1.05',
         letterSpacing: '-0.035em',
       },
       'display-md': {
-        size: 'clamp(1.75rem, 3.9vw, 3rem)',
-        lineHeight: '1.06',
+        size: 'clamp(1.75rem, 3.2vw, 2.625rem)',
+        lineHeight: '1.1',
         letterSpacing: '-0.03em',
       },
       'display-sm': {
-        size: 'clamp(1.4375rem, 2.6vw, 2.125rem)',
-        lineHeight: '1.14',
-        letterSpacing: '-0.022em',
+        size: 'clamp(1.375rem, 2.1vw, 1.75rem)',
+        lineHeight: '1.2',
+        letterSpacing: '-0.02em',
       },
       'body-xl': {
-        size: 'clamp(1.125rem, 1.5vw, 1.4375rem)',
+        size: 'clamp(1.125rem, 1.4vw, 1.3125rem)',
         lineHeight: '1.5',
-        letterSpacing: '-0.012em',
+        letterSpacing: '-0.005em',
       },
       'body-lg': {
-        size: 'clamp(1.0625rem, 1.1vw, 1.1875rem)',
-        lineHeight: '1.6',
-        letterSpacing: '-0.008em',
+        size: 'clamp(1.0625rem, 1.3vw, 1.1875rem)',
+        lineHeight: '1.55',
+        letterSpacing: '0',
       },
-      body: { size: '1.0625rem', lineHeight: '1.62', letterSpacing: '-0.006em' },
-      'body-sm': { size: '0.9375rem', lineHeight: '1.6', letterSpacing: '-0.004em' },
+      body: { size: '1.0625rem', lineHeight: '1.6', letterSpacing: '0' },
+      'body-sm': { size: '0.9375rem', lineHeight: '1.55', letterSpacing: '0' },
       caption: { size: '0.8125rem', lineHeight: '1.5', letterSpacing: '0' },
-      label: { size: '0.6875rem', lineHeight: '1.4', letterSpacing: '0.12em' },
+      label: { size: '0.75rem', lineHeight: '1.4', letterSpacing: '0' },
     },
   },
   radius: {
@@ -245,7 +243,7 @@ export const defaultTokens: ThemeTokens = {
     control: '999px',
     card: '1.75rem',
   },
-  // Flat: depth comes from hairlines and translucent material, not elevation.
+  // Flat: depth comes from the ground changing colour, not from elevation.
   shadows: {
     xs: 'none',
     sm: 'none',

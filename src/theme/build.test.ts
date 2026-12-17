@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildTokens, deepMerge } from './build';
+import { BUILDER_SANS, buildTokens, deepMerge } from './build';
 import { hexToRgb, rgbToHsl } from './color';
 import { intensityMotion } from './derive';
-import { defaultTokens, FONT_STACKS } from './tokens';
+import { defaultTokens } from './tokens';
 
 describe('buildTokens', () => {
   it('anchors the ramps on the given brand colours, with the builder defaults', () => {
@@ -17,7 +17,7 @@ describe('buildTokens', () => {
     expect(tokens.shadows.green).toMatch(/^0 12px 32px -10px rgb\(/);
     expect(tokens.spacing).toEqual(defaultTokens.spacing);
     expect(tokens.motion).toEqual(intensityMotion('standard'));
-    expect(tokens.typography.sans).toBe(FONT_STACKS.inter);
+    expect(tokens.typography.sans).toBe(BUILDER_SANS);
   });
 
   it('builds a dark scheme', () => {
