@@ -1,7 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 
 import { Section, SectionHeading } from '@/components/layout/Section';
+import { cardSurface } from '@/components/ui/cardSurface';
 import { privacyPoints } from '@/data/features';
+import { cn } from '@/lib/cn';
 
 /**
  * A route that is drawn, walked, and then gone — the privacy model as a
@@ -74,7 +76,7 @@ export function PrivacySection() {
           />
 
           <div
-            className="mt-10 hidden aspect-[420/220] w-full rounded-2xl border border-line bg-white p-4 lg:block"
+            className={cn(cardSurface, 'mt-10 hidden aspect-[420/220] w-full p-4 lg:block')}
             data-reveal="scale"
           >
             <VanishingRoute />
@@ -85,7 +87,7 @@ export function PrivacySection() {
           <ul className="divide-y divide-line border-y border-line" data-reveal-stagger>
             {privacyPoints.map((point) => (
               <li key={point.title} className="py-7">
-                <h3 className="flex items-start gap-3 text-body-lg font-semibold text-ink-primary">
+                <h3 className="flex items-start gap-3 text-body-lg text-ink-primary">
                   <span
                     aria-hidden="true"
                     className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-green-500"
