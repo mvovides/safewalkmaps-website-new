@@ -90,7 +90,7 @@ export function RoutePickerScreen({
         {/* Route segmented control */}
         <div
           className="mx-[0.9em] grid grid-cols-3 gap-[0.2em] rounded-[0.9em] bg-surface-tertiary p-[0.22em]"
-          role={interactive ? 'tablist' : undefined}
+          role={interactive ? 'group' : undefined}
           aria-label={interactive ? 'Route options' : undefined}
         >
           {routes.map((option) => {
@@ -114,8 +114,7 @@ export function RoutePickerScreen({
               <button
                 key={option.key}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => onSelect?.(option.key)}
                 // The segment is drawn at iOS proportions, which is roughly
                 // 30px tall at phone scale. The pseudo-element extends the

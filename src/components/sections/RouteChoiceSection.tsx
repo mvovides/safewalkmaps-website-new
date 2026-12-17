@@ -148,6 +148,7 @@ export function RouteChoiceSection() {
         {/* Live phone */}
         <div className="order-1 mx-auto w-full max-w-[19rem] lg:order-2 sm:max-w-[20.5rem]" data-reveal="scale">
           <PhoneFrame
+            interactive
             elevation="soft"
             label={`SafeWalkMaps showing the ${route.name.toLowerCase()} route: ${route.minutes} minutes, safety score ${route.safetyScore}.`}
           >

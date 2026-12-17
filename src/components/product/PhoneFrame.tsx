@@ -11,6 +11,8 @@ export type PhoneFrameProps = {
   elevation?: 'full' | 'soft';
   /** Accessible description of what the mockup depicts. */
   label?: string;
+  /** Set when the screen holds working controls, so they stay reachable to assistive tech. */
+  interactive?: boolean;
 };
 
 /** iOS status-bar glyphs, drawn rather than imported so they stay crisp. */
@@ -70,7 +72,11 @@ export function PhoneFrame({
   time = '23:41',
   elevation = 'full',
   label,
+  interactive = false,
 }: PhoneFrameProps) {
+  // An image hides everything inside it, which is right for a picture of a screen only.
+  const labelledRole = interactive ? 'group' : 'img';
+
   return (
     <div
       className={cn(
@@ -79,7 +85,7 @@ export function PhoneFrame({
         elevation === 'full' ? 'shadow-phone' : 'shadow-phone-sm',
         className,
       )}
-      role={label ? 'img' : undefined}
+      role={label ? labelledRole : undefined}
       aria-label={label}
     >
       {/* Bezel highlight — a single hairline, not a gradient sheen. */}
