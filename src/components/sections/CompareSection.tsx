@@ -29,17 +29,17 @@ export function CompareSection() {
                 <th scope="col" className="py-4 pr-3 font-semibold text-ink-secondary">
                   The same walk
                 </th>
-                <th scope="col" className="w-[26%] py-4 font-semibold">
+                <th scope="col" className="w-[28%] whitespace-nowrap py-4 pr-2 font-semibold">
                   <span
                     aria-hidden="true"
-                    className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-navy-400"
+                    className="mr-1.5 inline-block h-2 w-2 rounded-full bg-navy-400 sm:mr-2 sm:h-2.5 sm:w-2.5"
                   />
                   Fastest
                 </th>
-                <th scope="col" className="w-[26%] py-4 font-semibold">
+                <th scope="col" className="w-[28%] whitespace-nowrap py-4 pr-2 font-semibold">
                   <span
                     aria-hidden="true"
-                    className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-green-500"
+                    className="mr-1.5 inline-block h-2 w-2 rounded-full bg-green-500 sm:mr-2 sm:h-2.5 sm:w-2.5"
                   />
                   Safer
                 </th>

@@ -13,7 +13,6 @@ export type MapKeySectionProps = {
   lede: string;
   /** Also say what each signal cannot tell you. */
   withLimits?: boolean;
-  className?: string;
 };
 
 /**
@@ -23,17 +22,12 @@ export type MapKeySectionProps = {
  * Pointing at a line of the key picks it out on the map. That is a shortcut for
  * a mouse and adds nothing that the words do not already say.
  */
-export function MapKeySection({
-  id,
-  title,
-  lede,
-  withLimits = false,
-  className,
-}: MapKeySectionProps) {
+export function MapKeySection({ id, title, lede, withLimits = false }: MapKeySectionProps) {
   const [active, setActive] = useState<SignalId | null>(null);
 
   return (
-    <Section id={id} className={className}>
+    // The section's own top padding clears the navigation.
+    <Section id={id} className="scroll-mt-0">
       <SectionHeading title={title} lede={lede} />
 
       <div className="mt-10 grid gap-6 min-[1000px]:mt-14 min-[1000px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] min-[1000px]:gap-14">

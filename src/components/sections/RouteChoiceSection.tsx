@@ -44,7 +44,7 @@ export function RouteChoiceSection() {
             aria-labelledby={`route-tab-${selected}`}
             className="mt-8"
           >
-            <div className="flex flex-wrap items-end gap-x-9 gap-y-5">
+            <div className="flex flex-wrap items-end gap-x-5 gap-y-5 sm:gap-x-9">
               <div>
                 <p className="text-body-sm font-medium text-ink-secondary">Time</p>
                 <p className="mt-1.5 flex items-baseline gap-1.5">
@@ -100,7 +100,7 @@ export function RouteChoiceSection() {
               ))}
             </ul>
 
-            <dl className="mt-9 grid grid-cols-3 gap-4 border-t border-line pt-6">
+            <dl className="mt-9 grid grid-cols-3 items-end gap-4 border-t border-line pt-6">
               <div>
                 <dt className="text-caption text-ink-tertiary">Lowest stretch</dt>
                 <dd className="tabular mt-1 text-body-lg font-semibold text-ink-primary">

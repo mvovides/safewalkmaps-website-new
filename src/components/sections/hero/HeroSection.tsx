@@ -49,7 +49,7 @@ export function HeroSection() {
         id="hero"
         aria-labelledby="hero-title"
         data-nav-theme="dark"
-        className="on-navy relative text-white"
+        className="on-navy relative scroll-mt-0 text-white"
       >
         <div className="shell relative z-[2] grid items-center gap-14 pb-28 pt-[6.5rem] min-[1000px]:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)] min-[1000px]:pb-40 min-[1000px]:pt-20">
           <div data-hero="copy">
