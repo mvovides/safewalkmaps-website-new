@@ -58,6 +58,9 @@
     --duration-spring-snappy: 441ms;
     --duration-spring-sheet: 405ms;
 
+    /* Street lamps: the one warm colour, used only as light. */
+    --lamp: #ffc873;
+
     /* Layout */
     --nav-height: 4.5rem;
 
@@ -76,7 +79,6 @@
      * Roughly one thumb flick, and one comfortable wheel turn, respectively.
      */
     --signal-step: 58svh;
-    --hero-intro: 165svh;
 
     color-scheme: var(--color-scheme);
     -webkit-tap-highlight-color: transparent;
@@ -163,7 +165,6 @@
   @media (min-width: 1024px) {
     :root {
       --signal-step: 72svh;
-      --hero-intro: 205svh;
     }
   }
 

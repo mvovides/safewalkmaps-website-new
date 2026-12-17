@@ -1,0 +1,395 @@
+/*
+ * The opening. Positions come from scene.ts; this file only says what things
+ * look like and how much room they get.
+ */
+
+/* The section is taller than the screen: the surplus is the length of the story. */
+.journey {
+  position: relative;
+  height: 195svh;
+}
+
+.journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 22rem;
+  --town-height: calc(100svh + 240px);
+}
+
+/* Two paintings of one town, the night one faded in over the day one. Each carries
+   its own ground and fades into it at the foot, so the streets never end on an edge.
+   They reach past the stage on purpose: when a phone's toolbar slides away there is
+   more screen than 100svh, and this is what fills it. */
+.journey-town {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--town-height);
+  overflow: hidden;
+  background: var(--town-ground);
+  pointer-events: none;
+}
+
+.journey-town svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A clearing in the streets behind the words, and the fade at the foot. */
+.journey-town::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 74%, var(--town-ground) 97%),
+    radial-gradient(
+      56rem 20rem at 50% min(26svh, 15rem),
+      var(--town-ground) 42%,
+      var(--town-ground-clear) 100%
+    );
+}
+
+.journey-town-day {
+  --town-ground: #f6f9fc;
+  --town-ground-clear: rgb(246 249 252 / 0);
+  --town-block: #eaf0f6;
+  --town-window: #eaf0f6;
+  --town-street: #fff;
+  --town-main: #fff;
+  --town-water: #d4e5f3;
+  --town-park: #d8eedf;
+  --town-tree: #bfe1cb;
+  --town-path: #8db59c;
+}
+
+.journey-town-night {
+  --town-ground: rgb(var(--color-surface-navy));
+  --town-ground-clear: rgb(var(--color-surface-navy) / 0);
+  --town-block: #0b2449;
+  --town-window: #7e7a63;
+  --town-street: #15305a;
+  --town-main: #1d3d6e;
+  --town-water: #0a2f5c;
+  --town-park: #06182f;
+  --town-tree: #0a2239;
+  --town-path: #2a4468;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.town-blocks {
+  fill: var(--town-block);
+}
+.town-windows {
+  fill: var(--town-window);
+}
+.town-river {
+  fill: none;
+  stroke: var(--town-water);
+  stroke-width: var(--river);
+}
+.town-park {
+  fill: var(--town-park);
+}
+.town-trees {
+  fill: var(--town-tree);
+}
+.town-streets {
+  fill: none;
+  stroke: var(--town-street);
+  stroke-width: 7;
+}
+.town-main {
+  stroke: var(--town-main);
+  stroke-width: 13;
+}
+.town-footpath {
+  fill: none;
+  stroke: var(--town-path);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+/* The two walks. They run on below the stage, into the hero. */
+.journey-routes {
+  --route: #18b56c;
+  --alt: #5e86c2;
+  --casing: #fff;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.walk-casing,
+.walk-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.walk-casing {
+  stroke: var(--casing);
+  stroke-width: 10;
+}
+.walk-line {
+  stroke-width: 5;
+}
+.walk-line.walk-safer {
+  stroke: var(--route);
+}
+.walk-line.walk-fastest {
+  stroke: var(--alt);
+}
+.walker {
+  stroke: var(--casing);
+  stroke-width: 3;
+  opacity: 0;
+}
+.walker.walk-safer {
+  fill: var(--route);
+}
+.walker.walk-fastest {
+  fill: var(--alt);
+}
+.journey-lamp {
+  fill: var(--lamp);
+}
+.journey-fork {
+  fill: var(--casing);
+  stroke: var(--route);
+  stroke-width: 2.5;
+  opacity: 0;
+}
+.journey-stop {
+  opacity: 0;
+}
+.stop-ring {
+  fill: var(--casing);
+  stroke: var(--route);
+  stroke-width: 3.5;
+}
+.stop-halo {
+  fill: var(--route);
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.has-arrived .stop-halo {
+  animation: journey-arrive 1.1s var(--ease-out-expo);
+}
+@keyframes journey-arrive {
+  from {
+    opacity: 0.6;
+    transform: scale(0.4);
+  }
+}
+
+/* The words, the logo and the cue. */
+.journey-opening {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-top: clamp(5.5rem, 17svh, 11rem);
+  pointer-events: none;
+}
+.journey-clock {
+  position: absolute;
+  top: clamp(4.75rem, 11svh, 7rem);
+  font: 600 1.0625rem/1 var(--font-display);
+  color: #3c5173;
+}
+.journey-lines {
+  display: grid;
+  width: min(100% - 2.5rem, 74rem);
+  margin-top: clamp(0.75rem, 2svh, 1.5rem);
+  text-align: center;
+}
+/* Both lines share one cell, so swapping them moves nothing else. */
+.journey-line {
+  grid-area: 1 / 1;
+  align-self: end;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4.125rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  will-change: opacity, transform;
+}
+.journey-line-one {
+  color: rgb(var(--color-ink-primary));
+}
+.journey-line-two {
+  color: #f3f7fd;
+  opacity: 0;
+}
+.journey-shield {
+  position: relative;
+  margin-top: clamp(1.25rem, 4svh, 2.75rem);
+}
+.journey-shield svg {
+  display: block;
+  width: auto;
+  height: clamp(5.5rem, 17svh, 9.75rem);
+}
+.journey-shield svg + svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  opacity: 0;
+}
+.journey-shield svg + svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.journey-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: clamp(1rem, 4.5svh, 3rem);
+  padding: 0.35rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--color-ink-primary));
+  pointer-events: auto;
+}
+.journey-cue svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: rgb(var(--color-green-800));
+  animation: journey-cue 2.2s var(--ease-in-out-soft) infinite;
+}
+@keyframes journey-cue {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+/* Labels beside the lines, hung from a point that scene.ts places. */
+.journey-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  --label: #3c5173;
+  --label-strong: rgb(var(--color-ink-primary));
+  --halo: #fff;
+}
+.journey-tag p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 8.5rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--label);
+  text-wrap: balance;
+  text-shadow:
+    0 0 4px var(--halo),
+    0 0 10px var(--halo);
+  transform: translateY(-50%);
+  transition: color var(--duration-base);
+}
+.journey-tag[data-side='left'] p {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+.journey-tag b {
+  display: block;
+  font-weight: 600;
+  color: var(--label-strong);
+}
+.is-night .journey-tag {
+  --label: #bfcfe6;
+  --label-strong: #fff;
+  --halo: rgb(var(--color-surface-navy));
+}
+.journey-clock {
+  transition: color var(--duration-base);
+}
+.is-night .journey-clock {
+  color: #bfcfe6;
+}
+
+@media (min-width: 1000px) {
+  .journey {
+    height: 215svh;
+  }
+  .journey-tag p {
+    max-width: 11.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* A phone on its side: everything gets smaller so the routes still have room. */
+@media (max-height: 520px) {
+  .journey-opening {
+    padding-top: 5rem;
+  }
+  .journey-clock {
+    display: none;
+  }
+  .journey-lines {
+    margin-top: 0;
+  }
+  .journey-line {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+  }
+  .journey-shield {
+    margin-top: 0.75rem;
+  }
+  .journey-shield svg {
+    height: 5rem;
+  }
+  .journey-cue {
+    margin-top: 0.5rem;
+    flex-direction: row;
+  }
+}
+
+/* Motion off: one still picture, already at night, with both lines readable. */
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    height: 100svh;
+    min-height: 22rem;
+  }
+  .journey-cue {
+    display: none;
+  }
+  .journey-lines {
+    gap: 0.25rem;
+  }
+  .journey-line {
+    grid-area: auto;
+    font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+    opacity: 1;
+  }
+  .journey-line-one {
+    color: #bfcfe6;
+  }
+  .journey-town-night {
+    opacity: 1;
+  }
+}
