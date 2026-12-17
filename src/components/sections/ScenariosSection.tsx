@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from '@/components/layout/Section';
 import { cardSurface } from '@/components/ui/cardSurface';
 import { scenarios } from '@/data/features';
+import { useIsDesktop } from '@/hooks/useMediaQuery';
 import { cn } from '@/lib/cn';
 
 /**
@@ -11,6 +12,8 @@ import { cn } from '@/lib/cn';
  * is the thing that actually changes the answer.
  */
 export function ScenariosSection() {
+  const isDesktop = useIsDesktop();
+
   return (
     <Section id="scenarios" tone="secondary">
       <SectionHeading
@@ -27,7 +30,10 @@ export function ScenariosSection() {
 
       {/* Mobile: a scroll rail. Desktop: a staggered grid. */}
       <ul
-        className="fade-edges-x -mx-gutter mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-2 lg:mx-0 lg:mt-16 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 lg:[mask-image:none]"
+        // The rail scrolls but holds nothing focusable, so it needs a tab stop of its own.
+        tabIndex={isDesktop ? undefined : 0}
+        aria-label="Example walks"
+        className="fade-edges-x -outline-offset-2 -mx-gutter mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-2 lg:mx-0 lg:mt-16 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 lg:[mask-image:none]"
         data-reveal-stagger
       >
         {scenarios.map((scenario, index) => (
