@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { pageHtml } from './scripts/page-html';
+
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig(({ command, mode }) => {
@@ -16,7 +18,7 @@ export default defineConfig(({ command, mode }) => {
   process.env.PLAYGROUND = command === 'serve' || playgroundBuild ? '1' : '';
 
   return {
-    plugins: [react()],
+    plugins: [react(), pageHtml()],
     resolve: {
       alias: {
         '@': here('./src'),

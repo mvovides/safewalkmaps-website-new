@@ -1,15 +1,11 @@
 import { ContactSection } from '@/components/sections/ContactSection';
 import { MissionSection } from '@/components/sections/MissionSection';
 import { PrivacySection } from '@/components/sections/PrivacySection';
+import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export function AboutPage() {
-  useDocumentMeta({
-    title: 'About — SafeWalkMaps',
-    description:
-      'Why SafeWalkMaps exists, how it treats your data, and how to get in touch. In beta in London and Sheffield.',
-    path: '/about',
-  });
+  useDocumentMeta({ ...pageMeta['/about'], path: '/about' });
 
   return (
     <>

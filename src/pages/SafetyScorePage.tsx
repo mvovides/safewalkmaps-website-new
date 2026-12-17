@@ -2,15 +2,11 @@ import { ClosingSection } from '@/components/sections/ClosingSection';
 import { MapKeySection } from '@/components/sections/MapKeySection';
 import { RouteChoiceSection } from '@/components/sections/RouteChoiceSection';
 import { SafetyScoreSection } from '@/components/sections/SafetyScoreSection';
+import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export function SafetyScorePage() {
-  useDocumentMeta({
-    title: 'The safety score — SafeWalkMaps',
-    description:
-      'How SafeWalkMaps scores a walking route: the worst stretch on the way, how much of the walk sits below par, and how confident the underlying data is.',
-    path: '/safety-score',
-  });
+  useDocumentMeta({ ...pageMeta['/safety-score'], path: '/safety-score' });
 
   return (
     <>

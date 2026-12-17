@@ -3,9 +3,9 @@ import { FeatureCardsSection } from '@/components/sections/FeatureCardsSection';
 import { HeroSection } from '@/components/sections/hero/HeroSection';
 import { MapKeySection } from '@/components/sections/MapKeySection';
 import { WaitlistSection } from '@/components/sections/WaitlistSection';
+import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useStaleHashRedirect } from '@/hooks/useStaleHashRedirect';
-import { siteConfig } from '@/lib/config';
 
 /**
  * The home page is the argument, and nothing else: the claim, what it rests on,
@@ -13,11 +13,7 @@ import { siteConfig } from '@/lib/config';
  * lives on its own page.
  */
 export function HomePage() {
-  useDocumentMeta({
-    title: 'SafeWalkMaps — Safety-Aware Walking Navigation',
-    description: `${siteConfig.description} Coming soon on iOS.`,
-    path: '/',
-  });
+  useDocumentMeta({ ...pageMeta['/'], path: '/' });
   useStaleHashRedirect();
 
   return (

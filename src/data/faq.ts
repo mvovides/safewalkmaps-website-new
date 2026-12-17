@@ -92,3 +92,16 @@ export const faqItems: FaqItem[] = [
     ],
   },
 ];
+
+/** The questions as FAQPage structured data, which search engines can read. */
+export function faqSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
+    })),
+  };
+}

@@ -1,11 +1,11 @@
 import { mapPalette } from '@/components/illustrations/mapPalette';
 import { ButtonLink } from '@/components/ui/Button';
+import { notFoundMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export function NotFoundPage() {
   useDocumentMeta({
-    title: 'Page not found — SafeWalkMaps',
-    description: 'That page does not exist. Head back to SafeWalkMaps.',
+    ...notFoundMeta,
     path: '/404',
     noindex: true,
   });
