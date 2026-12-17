@@ -98,7 +98,7 @@ export function RoutePickerScreen({
             const content = (
               <>
                 <span className="text-[0.72em] font-semibold leading-tight">{option.name}</span>
-                <span className="tabular text-[0.65em] leading-tight opacity-70">
+                <span className="tabular text-[0.65em] leading-tight">
                   {option.minutes} min
                 </span>
               </>

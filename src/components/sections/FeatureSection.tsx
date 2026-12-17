@@ -48,23 +48,30 @@ function ShareIllustration() {
   );
 }
 
-/** Three anonymous reports fading as they age. */
+/** Three anonymous reports losing weight as they age. The bar fades; the words stay readable. */
 function ReportsIllustration() {
   const items = [
-    { label: 'Street light out', age: '2 days', opacity: 1 },
-    { label: 'Pavement closed', age: '9 days', opacity: 0.6 },
-    { label: 'Underpass dark', age: '24 days', opacity: 0.3 },
+    { label: 'Street light out', age: '2 days', weight: 1 },
+    { label: 'Pavement closed', age: '9 days', weight: 0.6 },
+    { label: 'Underpass dark', age: '24 days', weight: 0.3 },
   ];
   return (
     <ul className="w-full space-y-2">
       {items.map((item) => (
         <li
           key={item.label}
-          style={{ opacity: item.opacity }}
           className="flex items-center justify-between rounded-lg border border-line bg-surface px-3.5 py-2.5"
         >
           <span className="flex items-center gap-2.5 text-body-sm text-ink-secondary">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green-500" />
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-6 overflow-hidden rounded-full bg-surface-tertiary"
+            >
+              <span
+                className="block h-full rounded-full bg-green-500"
+                style={{ width: `${item.weight * 100}%`, opacity: item.weight }}
+              />
+            </span>
             {item.label}
           </span>
           <span className="text-caption text-ink-tertiary">{item.age}</span>
