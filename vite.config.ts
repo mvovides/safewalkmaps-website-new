@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { pageHtml } from './scripts/page-html';
+
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig(({ command, mode }) => {
@@ -16,7 +18,7 @@ export default defineConfig(({ command, mode }) => {
   process.env.PLAYGROUND = command === 'serve' || playgroundBuild ? '1' : '';
 
   return {
-    plugins: [react()],
+    plugins: [react(), pageHtml()],
     resolve: {
       alias: {
         '@': here('./src'),
@@ -39,7 +41,6 @@ export default defineConfig(({ command, mode }) => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('gsap')) return 'vendor-gsap';
             if (id.includes('react-router') || id.includes('@remix-run')) return 'vendor-router';
             if (id.includes('react-dom') || id.includes('/react/') || id.includes('scheduler')) {
               return 'vendor-react';

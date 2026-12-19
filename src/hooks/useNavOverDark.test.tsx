@@ -200,15 +200,15 @@ describe('useNavOverDark', () => {
         </SiteLayout>,
         { initialEntries: ['/about'] },
       );
-      const glass = () => screen.getByRole('banner').querySelector('.nav-glass');
+      const capsule = () => screen.getByRole('banner').querySelector('.nav-capsule');
       expect(screen.queryByTestId('navy')).toBeNull();
-      expect(glass()).toHaveClass('nav-glass-light');
+      expect(capsule()).toHaveAttribute('data-tone', 'light');
 
       await arrive();
       await flush();
       report(screen.getByTestId('navy'), true);
 
-      expect(glass()).toHaveClass('nav-glass-dark');
+      expect(capsule()).toHaveAttribute('data-tone', 'dark');
     });
 
     it('notices a section whose theme is switched on after it has rendered', async () => {
@@ -342,7 +342,7 @@ describe('useNavOverDark', () => {
       );
       const navy = screen.getByTestId('navy');
       const [before] = watching(navy);
-      expect(before?.rootMargin).toBe('0px 0px -728px 0px');
+      expect(before?.rootMargin).toBe('-40px 0px -759px 0px');
 
       Object.defineProperty(window, 'innerHeight', { configurable: true, value: 600 });
       window.dispatchEvent(new Event('resize'));
@@ -353,7 +353,7 @@ describe('useNavOverDark', () => {
       const [after] = watching(navy);
       expect(after).not.toBe(before);
       expect(before?.disconnected).toBe(true);
-      expect(after?.rootMargin).toBe('0px 0px -528px 0px');
+      expect(after?.rootMargin).toBe('-40px 0px -559px 0px');
       expect(liveObservers()).toHaveLength(1);
 
       // The rebuilt observer is wired to the hook, not just constructed.

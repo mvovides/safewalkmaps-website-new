@@ -108,7 +108,7 @@ export function SegmentedTabs<T extends string>({
               selected
                 ? 'text-navy-800'
                 : inverse
-                  ? 'text-white/60 hover:text-white/85'
+                  ? 'text-navy-200 hover:text-white'
                   : 'text-ink-secondary hover:text-navy-700',
             )}
           >
@@ -117,7 +117,7 @@ export function SegmentedTabs<T extends string>({
               <span
                 className={cn(
                   'tabular mt-0.5 text-caption leading-tight',
-                  selected ? 'text-ink-tertiary' : inverse ? 'text-white/40' : 'text-ink-tertiary',
+                  selected ? 'text-ink-tertiary' : inverse ? 'text-navy-300' : 'text-ink-tertiary',
                 )}
               >
                 {option.meta}

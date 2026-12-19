@@ -1,12 +1,12 @@
 {
   "name": "SafeWalkMaps",
   "short_name": "SafeWalkMaps",
-  "description": "Safety-aware walking navigation. Compare walking routes on street lighting, incident data, foot traffic and community reports.",
+  "description": "Walking directions that show you how each route compares, and why.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#031b3d",
+  "theme_color": "#071c3b",
   "lang": "en-GB",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

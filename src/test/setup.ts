@@ -17,6 +17,13 @@ class NoopObserver {
 vi.stubGlobal('IntersectionObserver', NoopObserver);
 vi.stubGlobal('ResizeObserver', NoopObserver);
 
+// jsdom has no SVG geometry. The opening measures its routes with these; what it
+// does with real lengths is covered by its own tests and by a browser.
+Object.assign(SVGElement.prototype, {
+  getTotalLength: () => 0,
+  getPointAtLength: () => ({ x: 0, y: 0 }),
+});
+
 // Configurable as well as writable, so a test can swap it out with
 // Object.defineProperty and not only assign to it.
 Object.defineProperty(window, 'matchMedia', {

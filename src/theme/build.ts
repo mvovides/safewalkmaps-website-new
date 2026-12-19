@@ -10,13 +10,14 @@ import {
   type ShadowLevel,
   type TypeScaleName,
 } from './derive';
-import {
-  defaultTokens,
-  FONT_STACKS,
-  TYPE_STEPS,
-  type HeadingWeight,
-  type ThemeTokens,
-} from './tokens';
+import { defaultTokens, TYPE_STEPS, type HeadingWeight, type ThemeTokens } from './tokens';
+
+/**
+ * The family a preset gets when it does not name one. It is not bundled with the
+ * site: the playground loads it, like every other family offered there.
+ */
+export const BUILDER_SANS =
+  "'Inter', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif";
 
 export type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
 
@@ -83,7 +84,7 @@ export function buildTokens(options: BuildOptions): ThemeTokens {
       warning: defaultTokens.colors.warning,
     },
     typography: {
-      sans: options.sans ?? FONT_STACKS.inter,
+      sans: options.sans ?? BUILDER_SANS,
       display: options.display ?? null,
       mono: options.mono ?? defaultTokens.typography.mono,
       headingWeight: options.headingWeight ?? 600,

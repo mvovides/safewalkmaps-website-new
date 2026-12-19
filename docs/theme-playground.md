@@ -112,23 +112,25 @@ smuggle CSS or code into an export.
 1. **Tokens.** Export JSON. Either save the TypeScript export as `src/theme/presets/<id>.ts`
    and point `src/theme/tokens.ts`'s `defaultTokens` at its `tokens`, or copy the token values
    into `defaultTokens` directly. The Tailwind plugin emits the new values on `:root` and every
-   utility, inline SVG and GSAP timeline follows. Build, run the suite, check in a browser.
+   utility and inline SVG follows. Build, run the suite, check in a browser.
    The preset builder's baselines (the "standard" motion set, the Inter stack) are fixed in
    `derive.ts` and `build.ts`, so changing `defaultTokens` changes the site and the Today
    preset, never the other built-ins.
-2. **Fonts.** If the body or heading family is not one the site bundles (Instrument Sans or
-   Inter), add its `@fontsource-variable/*` package and import it at the top of
+2. **Fonts.** If the body or heading family is not one the site bundles (Red Hat Display and
+   Red Hat Text), add its `@fontsource-variable/*` package and import it at the top of
    `src/styles/index.css`. The package registers the family with a " Variable" suffix, while
    an exported stack names it as Google serves it, so put the registered name first:
-   `'Instrument Sans Variable', 'Instrument Sans', …`. A stack without it falls through to
+   `'Red Hat Text Variable', 'Red Hat Text', …`. A stack without it falls through to
    the next family without any warning. `FONT_STACKS` in `src/theme/tokens.ts` holds the
    bundled stacks.
 3. **Component variants.** Read the `components` block of the export. For each entry that
    differs from Today, port the lab composition into the production component it stands in
-   for: navigation → `SiteHeader`; hero → `HeroMain` in `HeroSection`; route options →
+   for: navigation → `SiteHeader`; hero → `HeroSection`; route options →
    `RouteChoiceSection`; safety score panel → `SafetyScoreSection`; features and their icons
-   → `FeatureSection`; the card material → `cardSurface` in `src/components/ui/`; call to
-   action → `FinalCtaSection`; footer → `SiteFooter`; badges → `Chip`; buttons → `Button`.
+   → `FeatureCardsSection` and `FeatureSection`; the dark card and call to action →
+   `LampCard` and `ClosingSection`; footer → `SiteFooter`; badges → `Chip`; buttons →
+   `Button`. The lab's compositions predate the current site's layout, so treat them as
+   sketches of a material or a shape, not as drop-in replacements.
    One commit per component.
 4. **Dark schemes only.** The real sections use literal `white` and `navy-950` utilities in
    places (button labels on navy, glass tints, phone bezels). Live site mode shows where.
@@ -149,7 +151,7 @@ smuggle CSS or code into an export.
   carry an explicit weight utility keep it until the port removes it. Heading family does
   reach them.
 - The reduced-motion toggle emulates the preference for the lab's CSS only. The real site's
-  GSAP stories read the OS setting.
+  opening reads the OS setting.
 - Hosted fonts come from Google Fonts by URL, in the playground only. Offline, those families
   fall back to the system stack.
 

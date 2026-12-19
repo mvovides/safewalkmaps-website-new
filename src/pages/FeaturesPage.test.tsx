@@ -27,9 +27,15 @@ describe('FeaturesPage', () => {
     expect(container.querySelector('#scenarios')).toBeInTheDocument();
   });
 
-  it('alternates surface tone so the two sections read as separate', () => {
-    const { container } = renderPage();
-    expect(container.querySelector('#scenarios')).toHaveClass('bg-surface-secondary');
+  it('says that everything on it is still in development', () => {
+    renderPage();
+    expect(screen.getByText(/still building all of this/i)).toBeVisible();
+  });
+
+  it('tells people not to rely on SOS', () => {
+    renderPage();
+    const note = screen.getByText(/do not rely on this yet/i).parentElement;
+    expect(note).toHaveTextContent(/call your local emergency number/i);
   });
 
   it('sets the document title', () => {
@@ -59,7 +65,7 @@ describe('FeatureSection', () => {
     expect(screen.getByRole('heading', { level: 2, name: /keeps telling you why/i })).toBeVisible();
     expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: /Turn-by-turn, with the score in view/i }),
+      screen.getByRole('heading', { level: 3, name: /Directions that keep the score in view/i }),
     ).toBeVisible();
     expect(
       screen.getByRole('heading', { level: 3, name: /Works without a signal/i }),

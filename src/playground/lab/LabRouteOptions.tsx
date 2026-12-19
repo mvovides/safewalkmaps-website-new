@@ -158,6 +158,7 @@ export function LabRouteOptions({ config }: { config: ThemeConfig }) {
         </div>
         <div className="mx-auto w-full max-w-[19rem]">
           <PhoneFrame
+            interactive
             elevation="soft"
             label={`SafeWalkMaps showing the ${route.name.toLowerCase()} route.`}
           >

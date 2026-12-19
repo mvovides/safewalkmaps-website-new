@@ -1,3 +1,4 @@
+import { BUILDER_SANS } from '@/theme/build';
 import { BUNDLED_FAMILIES, familyKey, primaryFamily } from '@/theme/export';
 import { defaultTokens, FONT_STACKS, type ThemeTokens } from '@/theme/tokens';
 
@@ -20,10 +21,24 @@ const mono = (name: string) => `'${name}', ui-monospace, SFMono-Regular, Menlo, 
 /** Curated families for comparison. Choosing one for production means adding its @fontsource package. */
 export const fontOptions: FontOption[] = [
   {
-    id: 'inter',
-    label: 'Inter (bundled)',
-    stack: FONT_STACKS.inter,
+    id: 'red-hat-text',
+    label: 'Red Hat Text (bundled)',
+    stack: FONT_STACKS.redHatText,
     googleCss: null,
+    roles: ['sans'],
+  },
+  {
+    id: 'red-hat-display',
+    label: 'Red Hat Display (bundled)',
+    stack: FONT_STACKS.redHatDisplay,
+    googleCss: null,
+    roles: ['sans', 'display'],
+  },
+  {
+    id: 'inter',
+    label: 'Inter',
+    stack: BUILDER_SANS,
+    googleCss: google('Inter', 'wght@300..800'),
     roles: ['sans', 'display'],
   },
   {
@@ -64,10 +79,8 @@ export const fontOptions: FontOption[] = [
   },
   {
     id: 'instrument-sans',
-    label: 'Instrument Sans (bundled)',
-    stack: FONT_STACKS.instrumentSans,
-    // Only fetched for a stack that names it plainly, as presets saved before
-    // the family was bundled do; the bundled stack never reaches Google.
+    label: 'Instrument Sans',
+    stack: sans('Instrument Sans'),
     googleCss: google('Instrument+Sans', 'wght@400..700'),
     roles: ['sans', 'display'],
   },

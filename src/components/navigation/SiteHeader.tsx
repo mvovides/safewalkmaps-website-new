@@ -4,45 +4,52 @@ import { Link, useLocation } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
 import { ButtonLink } from '@/components/ui/Button';
 import { navLinks } from '@/data/navigation';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useNavOverDark } from '@/hooks/useNavOverDark';
 import { cn } from '@/lib/cn';
 
 import { MobileMenu } from './MobileMenu';
 
-/** Pixels scrolled before the header takes on its glass surface. */
-const CONDENSE_AT = 24;
+/** Pixels scrolled before the capsule takes on its glass surface. */
+const CONDENSE_AT = 12;
+
+type Box = { left: number; width: number };
 
 /**
- * Base width of the active-section indicator, in pixels.
+ * The floating navigation.
  *
- * The indicator is drawn at this width once and then transformed, so moving it
- * between nav items costs a compositor transform rather than a layout pass per
- * frame. Animating `left`/`width` — which this used to do — reflows the header
- * on every one of the ~26 frames the transition runs for.
- *
- * Keeping the base close to a real nav item's width keeps the X scale factor
- * near 1, so the 1px radius on a 2px-tall bar stays visually round.
+ * One capsule on every page. At the top of a page it has no surface of its own;
+ * once content moves under it, it turns to glass, light or dark to match what
+ * is behind it. A soft marker (the glider) follows the pointer or the keyboard
+ * between links and comes back to rest on the current page.
  */
-const INDICATOR_BASE_WIDTH = 100;
-
 export function SiteHeader() {
   const { pathname } = useLocation();
   const [condensed, setCondensed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  // The indicator tracks the route now, not scroll position. One rule for
-  // every item, and nothing to measure while scrolling.
-  const activePath = navLinks.some((link) => link.path === pathname) ? pathname : null;
-  // Invert over the navy surfaces so the glass never reads as a grey band.
-  const overDark = useNavOverDark();
-  const inverted = overDark && !menuOpen;
+  const headerRef = useRef<HTMLElement>(null);
+
+  // "/features/" and "/features" are the same page to the router and to us.
+  const current = pathname.replace(/\/+$/, '') || '/';
+  const activePath = navLinks.some((link) => link.path === current) ? current : null;
+  const inverted = useNavOverDark();
+
+  // The link under the pointer or holding focus; the current page otherwise.
+  const [pointedPath, setPointedPath] = useState<string | null>(null);
+  const gliderPath = pointedPath ?? activePath;
 
   const listRef = useRef<HTMLUListElement>(null);
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
-  // Held so the indicator can fade out where it last sat, rather than sliding
-  // to the left edge on its way out — things should leave from where they are.
-  const lastIndicator = useRef<{ left: number; width: number } | null>(null);
-  if (indicator) lastIndicator.current = indicator;
-  const indicatorBox = indicator ?? lastIndicator.current;
+  const [glider, setGlider] = useState<Box | null>(null);
+  // Held so the glider fades out where it last sat, and so it can tell arriving
+  // (appear in place) from moving (slide there).
+  const lastGlider = useRef<Box | null>(null);
+  const wasShown = useRef(false);
+  const gliderBox = glider ?? lastGlider.current;
+  const slides = wasShown.current;
+  useEffect(() => {
+    if (glider) lastGlider.current = glider;
+    wasShown.current = glider !== null;
+  }, [glider]);
 
   // One passive scroll listener, coalesced into a single rAF, flipping one
   // boolean — cheap enough to leave running for the whole session.
@@ -63,34 +70,25 @@ export function SiteHeader() {
     };
   }, []);
 
-  const measureIndicator = useCallback(() => {
-    const list = listRef.current;
-    if (!list || !activePath) {
-      setIndicator(null);
-      return;
-    }
-    const item = list.querySelector<HTMLElement>(`[data-path="${activePath}"]`);
-    if (!item) {
-      setIndicator(null);
-      return;
-    }
-    setIndicator({ left: item.offsetLeft, width: item.offsetWidth });
-  }, [activePath]);
+  const measureGlider = useCallback(() => {
+    const item = gliderPath
+      ? listRef.current?.querySelector<HTMLElement>(`[data-path="${gliderPath}"]`)
+      : null;
+    setGlider(item ? { left: item.offsetLeft, width: item.offsetWidth } : null);
+  }, [gliderPath]);
 
   useLayoutEffect(() => {
-    measureIndicator();
-  }, [measureIndicator]);
+    measureGlider();
+  }, [measureGlider]);
 
   useEffect(() => {
-    window.addEventListener('resize', measureIndicator);
-    return () => window.removeEventListener('resize', measureIndicator);
-  }, [measureIndicator]);
+    window.addEventListener('resize', measureGlider);
+    return () => window.removeEventListener('resize', measureGlider);
+  }, [measureGlider]);
 
   // Measure again once the web font has loaded. The layout effect above runs
-  // before Inter arrives, so it records fallback-font widths, which are narrower
-  // (111px against a 119px item), and nothing else would correct them: the
-  // indicator no longer tracks scroll, so no scroll or resize follows on its own.
-  // Not redundant — do not remove it.
+  // before it arrives, so it records fallback-font widths, and nothing else
+  // would correct them. Not redundant — do not remove it.
   useEffect(() => {
     // Absent in older engines, and optional in the type lib.
     const fonts: FontFaceSet | undefined = document.fonts;
@@ -98,90 +96,96 @@ export function SiteHeader() {
 
     let cancelled = false;
     void fonts.ready.then(() => {
-      if (!cancelled) measureIndicator();
+      if (!cancelled) measureGlider();
     });
     return () => {
       cancelled = true;
     };
-  }, [measureIndicator]);
+  }, [measureGlider]);
 
-  // Close the menu on navigation.
+  // Close the menu on navigation, and when the screen grows wide enough for the
+  // full navigation: turning a phone on its side would otherwise leave the page
+  // locked behind a menu that is no longer shown.
+  const showsLinks = useMediaQuery('(min-width: 768px)');
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname, showsLinks]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      {/* The glass material, as its own layer so it can extend past the bar
-          and fade out rather than ending on a hard line. */}
+    <header
+      ref={headerRef}
+      className="site-header"
+      onBlur={(event) => {
+        // Tabbing out of the open menu closes it, so focus is never behind it.
+        const next = event.relatedTarget;
+        if (menuOpen && next && !headerRef.current?.contains(next)) setMenuOpen(false);
+      }}
+    >
+      {/* Behind the open menu: dims the page, and closes the menu when tapped. */}
       <div
         aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
         className={cn(
-          'nav-glass',
-          inverted ? 'nav-glass-dark' : 'nav-glass-light',
-          // No fade when the sheet is attached underneath: there is no
-          // content/chrome boundary to soften, only a seam to avoid drawing.
-          menuOpen && 'nav-glass-flush',
-          condensed || menuOpen ? 'opacity-100' : 'opacity-0',
+          'fixed inset-0 -z-10 bg-navy-950/30 transition-opacity duration-base md:hidden',
+          menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       />
 
-      <div className="shell relative flex h-[var(--nav-height)] items-center justify-between gap-6">
+      <div
+        className={cn('nav-capsule', inverted && 'on-navy')}
+        data-tone={inverted ? 'dark' : 'light'}
+        data-surface={menuOpen ? 'menu' : condensed ? 'glass' : 'none'}
+      >
         <Link
           to="/"
-          className="-my-1 shrink-0 rounded-lg py-1"
+          className="flex min-h-11 shrink-0 items-center rounded-pill"
           aria-label="SafeWalkMaps — home"
           onClick={() => setMenuOpen(false)}
         >
           <Logo
             variant={inverted ? 'mono-light' : 'brand'}
-            className="text-[0.95rem]"
+            className="gap-2 text-[0.9375rem]"
             markClassName="h-[1.85rem]"
           />
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul ref={listRef} className="relative flex items-center gap-1">
-            {/* Sliding active indicator — transform only, never layout. */}
+        <nav aria-label="Primary" className="ml-1 hidden md:block lg:ml-3">
+          <ul
+            ref={listRef}
+            className="relative flex items-center"
+            onPointerLeave={() => setPointedPath(null)}
+            onBlur={() => setPointedPath(null)}
+          >
             <span
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute -bottom-0.5 left-0 h-[2px] origin-left rounded-full bg-green-500',
-                'transition-[transform,opacity] duration-spring-snappy ease-spring',
-                indicator ? 'opacity-100' : 'opacity-0',
+                'pointer-events-none absolute inset-y-0.5 left-0 rounded-pill duration-spring-snappy ease-spring',
+                slides ? 'transition-[transform,width,opacity]' : 'transition-opacity',
+                glider ? 'opacity-100' : 'opacity-0',
+                inverted ? 'bg-white/13' : 'bg-navy-800/8',
               )}
               style={{
-                width: INDICATOR_BASE_WIDTH,
-                transform: indicatorBox
-                  ? `translate3d(${indicatorBox.left}px, 0, 0) scaleX(${
-                      indicatorBox.width / INDICATOR_BASE_WIDTH
-                    })`
-                  : 'translate3d(0, 0, 0) scaleX(0)',
+                width: gliderBox?.width ?? 0,
+                transform: `translate3d(${gliderBox?.left ?? 0}px, 0, 0)`,
               }}
             />
             {navLinks.map((link) => (
-              <li key={link.path} data-path={link.path}>
+              <li
+                key={link.path}
+                data-path={link.path}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== 'touch') setPointedPath(link.path);
+                }}
+                onFocus={() => setPointedPath(link.path)}
+              >
                 <Link
                   to={link.path}
                   aria-current={activePath === link.path ? 'page' : undefined}
                   className={cn(
-                    'inline-flex h-10 items-center rounded-lg px-3.5 text-body-sm font-medium transition-colors duration-base',
-                    // Vibrancy: over a translucent surface the label is brand
-                    // navy at reduced alpha, so it picks up what is behind it,
-                    // rather than a flat grey that sits dead on the glass. At
-                    // 75% it still clears the old #4A5F7D on contrast (7.7:1
-                    // against white, up from 7.2:1). The tracking bump is the
-                    // small positive adjustment small text wants when it is
-                    // read through a blur.
-                    'tracking-[0.005em]',
-                    activePath === link.path
-                      ? inverted
-                        ? 'text-white'
-                        : 'text-navy-900'
-                      : inverted
-                        ? 'text-white/70 hover:text-white'
-                        : 'text-navy-900/75 hover:text-navy-900',
+                    'relative inline-flex h-10 items-center rounded-pill px-3 text-body-sm font-medium transition-colors duration-base lg:px-3.5',
+                    inverted
+                      ? 'text-white/80 hover:text-white aria-[current]:text-white'
+                      : 'text-ink-secondary hover:text-ink-primary aria-[current]:text-ink-primary',
                   )}
                 >
                   {link.label}
@@ -191,13 +195,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <ButtonLink
             href="/#waitlist"
             variant={inverted ? 'accent' : 'primary'}
             size="sm"
-            routeHover
-            className="hidden sm:inline-flex"
+            className={cn('hidden sm:inline-flex', menuOpen && 'sm:hidden')}
           >
             Join waitlist
           </ButtonLink>

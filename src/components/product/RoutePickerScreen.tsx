@@ -22,6 +22,8 @@ export type RoutePickerScreenProps = {
   /** 0–1, for scroll-driven route drawing. */
   routeProgress?: number;
   networkProgress?: number;
+  /** Draws the map at night, to match a dark surface around the phone. */
+  mapTone?: 'day' | 'night';
   className?: string;
 };
 
@@ -37,6 +39,7 @@ export function RoutePickerScreen({
   onSelect,
   routeProgress = 1,
   networkProgress = 1,
+  mapTone = 'day',
   className,
 }: RoutePickerScreenProps) {
   const route = getRoute(activeRoute);
@@ -54,6 +57,7 @@ export function RoutePickerScreen({
           showAlternatives
           routeProgress={routeProgress}
           networkProgress={networkProgress}
+          tone={mapTone}
         />
       </div>
 
@@ -90,7 +94,7 @@ export function RoutePickerScreen({
         {/* Route segmented control */}
         <div
           className="mx-[0.9em] grid grid-cols-3 gap-[0.2em] rounded-[0.9em] bg-surface-tertiary p-[0.22em]"
-          role={interactive ? 'tablist' : undefined}
+          role={interactive ? 'group' : undefined}
           aria-label={interactive ? 'Route options' : undefined}
         >
           {routes.map((option) => {
@@ -98,9 +102,7 @@ export function RoutePickerScreen({
             const content = (
               <>
                 <span className="text-[0.72em] font-semibold leading-tight">{option.name}</span>
-                <span className="tabular text-[0.65em] leading-tight opacity-70">
-                  {option.minutes} min
-                </span>
+                <span className="tabular text-[0.65em] leading-tight">{option.minutes} min</span>
               </>
             );
             const classes = cn(
@@ -114,8 +116,7 @@ export function RoutePickerScreen({
               <button
                 key={option.key}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => onSelect?.(option.key)}
                 // The segment is drawn at iOS proportions, which is roughly
                 // 30px tall at phone scale. The pseudo-element extends the

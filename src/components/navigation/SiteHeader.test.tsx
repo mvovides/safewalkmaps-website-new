@@ -27,6 +27,39 @@ describe('SiteHeader', () => {
     );
   });
 
+  it('treats an address with a trailing slash as the same page', () => {
+    renderWithRouter(<SiteHeader />, { initialEntries: ['/features/'] });
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(nav).getByRole('link', { name: 'Features' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('opens the phone menu, and closes it with Escape or by tabbing out of it', () => {
+    renderWithRouter(
+      <>
+        <SiteHeader />
+        <button type="button">After</button>
+      </>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Open menu' });
+    const menu = document.getElementById('mobile-menu') as HTMLElement;
+    expect(menu).toHaveAttribute('inert');
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(menu).not.toHaveAttribute('inert');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(trigger);
+    act(() => screen.getByRole('button', { name: 'After' }).focus());
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveAttribute('inert');
+  });
+
   it('marks nothing current on the home page', () => {
     renderWithRouter(<SiteHeader />);
     const nav = screen.getByRole('navigation', { name: 'Primary' });
@@ -51,12 +84,11 @@ describe('SiteHeader', () => {
 
 /**
  * jsdom has no layout engine and does not load fonts, so these tests cannot say
- * how wide the indicator really is. What they can pin down is the trigger: that
+ * how wide the glider really is. What they can pin down is the trigger: that
  * the header measures again once `document.fonts.ready` resolves, using whatever
- * the nav items measure at that moment. The real widths — the bug was an
- * indicator 111px wide under a 119px item — need a browser to check.
+ * the nav items measure at that moment. The real widths need a browser to check.
  */
-describe('SiteHeader indicator and web fonts', () => {
+describe('SiteHeader glider', () => {
   type Box = { left: number; width: number };
 
   /** Stands in for the layout engine: what each nav item "measures" right now. */
@@ -90,18 +122,14 @@ describe('SiteHeader indicator and web fonts', () => {
     return { load: () => act(async () => loaded()) };
   }
 
-  /** Reads the box the indicator is currently drawn at back out of its transform. */
-  function drawnIndicator(): Box {
-    const nav = screen.getByRole('navigation', { name: 'Primary' });
-    const bar = nav.querySelector<HTMLElement>('span[aria-hidden="true"]');
-    const drawn = /translate3d\(([\d.]+)px, 0, 0\) scaleX\(([\d.]+)\)/.exec(
-      bar?.style.transform ?? '',
-    );
-    if (!bar || !drawn) throw new Error('the indicator has no box to read');
-    // Dividing by the base width and multiplying back leaves float dust (110 comes
-    // out as 110.00000000000001), so round it away.
-    const width = Number(drawn[2]) * parseFloat(bar.style.width);
-    return { left: Number(drawn[1]), width: Math.round(width * 1000) / 1000 };
+  const primary = () => screen.getByRole('navigation', { name: 'Primary' });
+
+  /** Reads the box the glider is currently drawn at back out of its styles. */
+  function drawnGlider(): Box {
+    const glider = primary().querySelector<HTMLElement>('span[aria-hidden="true"]');
+    const left = /translate3d\(([\d.]+)px, 0, 0\)/.exec(glider?.style.transform ?? '');
+    if (!glider || !left) throw new Error('the glider has no box to read');
+    return { left: Number(left[1]), width: parseFloat(glider.style.width) };
   }
 
   afterEach(() => {
@@ -115,12 +143,12 @@ describe('SiteHeader indicator and web fonts', () => {
     const fonts = stubFonts();
 
     renderWithRouter(<SiteHeader />, { initialEntries: ['/features'] });
-    expect(drawnIndicator()).toEqual({ left: 40, width: 110 });
+    expect(drawnGlider()).toEqual({ left: 40, width: 110 });
 
     boxes['/features'] = { left: 52, width: 120 };
     await fonts.load();
 
-    expect(drawnIndicator()).toEqual({ left: 52, width: 120 });
+    expect(drawnGlider()).toEqual({ left: 52, width: 120 });
   });
 
   it('still renders and measures where the browser has no document.fonts', () => {
@@ -128,7 +156,7 @@ describe('SiteHeader indicator and web fonts', () => {
     Object.defineProperty(document, 'fonts', { configurable: true, value: undefined });
 
     expect(() => renderWithRouter(<SiteHeader />, { initialEntries: ['/features'] })).not.toThrow();
-    expect(drawnIndicator()).toEqual({ left: 40, width: 110 });
+    expect(drawnGlider()).toEqual({ left: 40, width: 110 });
   });
 
   it('does not measure a route the visitor left while the font was loading', async () => {
@@ -152,5 +180,20 @@ describe('SiteHeader indicator and web fonts', () => {
     // replaced. Only the current route's item should be read.
     expect(reads).toContain('/about');
     expect(reads).not.toContain('/features');
+  });
+  it('follows the pointer and the keyboard, and comes back to the current page', () => {
+    stubLayout({ '/features': { left: 40, width: 110 }, '/about': { left: 160, width: 70 } });
+    renderWithRouter(<SiteHeader />, { initialEntries: ['/features'] });
+    const about = within(primary()).getByRole('link', { name: 'About' });
+
+    fireEvent.pointerEnter(about.closest('li') as HTMLElement, { pointerType: 'mouse' });
+    expect(drawnGlider()).toEqual({ left: 160, width: 70 });
+    fireEvent.pointerLeave(about.closest('ul') as HTMLElement);
+    expect(drawnGlider()).toEqual({ left: 40, width: 110 });
+
+    act(() => about.focus());
+    expect(drawnGlider()).toEqual({ left: 160, width: 70 });
+    act(() => about.blur());
+    expect(drawnGlider()).toEqual({ left: 40, width: 110 });
   });
 });

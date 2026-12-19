@@ -5,12 +5,9 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Client-side routes fall back to the SPA shell. `public/_redirects` covers
-# Cloudflare Pages, which does not read this file.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Every page is built as its own HTML file, and unknown addresses get 404.html,
+# which Netlify serves by itself. No catch-all redirect: it would answer a
+# mistyped address with the home page and a 200.
 
 [[headers]]
   for = "/assets/*"

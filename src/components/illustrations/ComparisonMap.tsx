@@ -12,8 +12,7 @@ import { cn } from '@/lib/cn';
  * at 5.0 km/h — so "+3 minutes" is a measured consequence of the geometry
  * rather than a number picked to look good.
  *
- * Rendered as static markup with `data-*` hooks; the section's GSAP timeline
- * drives the transformation.
+ * Static markup. Used by the theme playground.
  */
 
 export const FAST_ROUTE = 'M 80 360 H 120 L 320 160 H 560 V 80 H 680';
@@ -145,10 +144,20 @@ export function ComparisonMap({ className }: { className?: string }) {
       </g>
 
       {/* Labels */}
-      <text x="80" y="392" textAnchor="middle" className="fill-ink-secondary text-[13px] font-medium">
+      <text
+        x="80"
+        y="392"
+        textAnchor="middle"
+        className="fill-ink-secondary text-[13px] font-medium"
+      >
         Library
       </text>
-      <text x="680" y="48" textAnchor="middle" className="fill-ink-secondary text-[13px] font-medium">
+      <text
+        x="680"
+        y="48"
+        textAnchor="middle"
+        className="fill-ink-secondary text-[13px] font-medium"
+      >
         Home
       </text>
     </svg>

@@ -51,7 +51,6 @@ export function LabHero({ config }: { config: ThemeConfig }) {
         size="lg"
         variant={inverse ? 'accent' : button.variant}
         className={button.className}
-        routeHover={button.routeHover}
       >
         {config.content.ctaLabel}
       </ButtonLink>

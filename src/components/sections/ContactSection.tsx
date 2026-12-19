@@ -1,9 +1,8 @@
 import { Mail } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
-import { cardSurface } from '@/components/ui/cardSurface';
 import { TextField } from '@/components/ui/TextField';
 import { cn } from '@/lib/cn';
 import { siteConfig } from '@/lib/config';
@@ -18,6 +17,12 @@ export function ContactSection() {
   const [formError, setFormError] = useState<string | undefined>();
   const [simulated, setSimulated] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form, and the button that had focus, are gone once this panel replaces them.
+  useEffect(() => {
+    if (status === 'success') successRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,7 +36,12 @@ export function ContactSection() {
     setEmailError(invalidEmail);
     setMessageError(invalidMessage);
     setFormError(undefined);
-    if (invalidEmail || invalidMessage) return;
+    if (invalidEmail || invalidMessage) {
+      formRef.current
+        ?.querySelector<HTMLElement>(invalidEmail ? '[name="email"]' : '[name="message"]')
+        ?.focus();
+      return;
+    }
 
     setStatus('submitting');
     const result = await sendContactMessage({ email, name, message });
@@ -47,17 +57,17 @@ export function ContactSection() {
   }
 
   return (
-    <Section id="contact">
+    <Section id="contact" className="pt-0">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-        <div data-reveal-stagger>
+        <div>
           <h2 className="text-display-md text-ink-primary">Get in touch.</h2>
           <p className="mt-5 max-w-prose text-body-lg text-ink-secondary">
-            Questions, feedback, a bug, or a city you want us to cover next. We read everything,
-            and a person replies.
+            A question, a bug, or a city you want us to cover next. We read everything, and a person
+            replies.
           </p>
           <a
             href={`mailto:${siteConfig.contactEmail}`}
-            className="mt-7 inline-flex items-center gap-2.5 rounded-pill border border-line-strong bg-white px-4 py-2.5 text-body-sm font-medium text-ink-primary shadow-xs transition-colors duration-base hover:border-navy-300 hover:bg-navy-50"
+            className="mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-line-strong bg-surface px-5 py-2.5 font-medium text-ink-primary transition-colors duration-base hover:border-navy-300 hover:bg-navy-50"
           >
             <Mail aria-hidden="true" className="h-4 w-4 text-navy-700" />
             {siteConfig.contactEmail}
@@ -67,12 +77,14 @@ export function ContactSection() {
         <div>
           {status === 'success' ? (
             <div
+              ref={successRef}
+              tabIndex={-1}
               role="status"
-              className="rounded-2xl border border-green-200 bg-green-50 p-7 sm:p-8"
+              className="rounded-3xl bg-green-50 px-6 py-8 outline-none sm:p-10"
             >
-              <h3 className="text-body-lg text-green-900">Message sent.</h3>
+              <h3 className="text-display-sm text-green-900">Message sent.</h3>
               <p className="mt-2.5 text-green-900/80">
-                Thanks — we will get back to you within a day or two.
+                Thanks. A person will read it and write back.
               </p>
               {simulated && (
                 <p className="mt-5 rounded-lg border border-warning/30 bg-warning-soft px-4 py-3 text-body-sm text-warning-ink">
@@ -83,7 +95,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={() => setStatus('idle')}
-                className="mt-6 text-body-sm font-semibold text-green-900 underline-offset-4 hover:underline"
+                className="mt-4 min-h-11 font-semibold text-green-900 underline-offset-4 hover:underline"
               >
                 Send another
               </button>
@@ -93,7 +105,7 @@ export function ContactSection() {
               ref={formRef}
               onSubmit={onSubmit}
               noValidate
-              className={cn(cardSurface, 'p-7 sm:p-8')}
+              className="rounded-3xl bg-surface-secondary px-6 py-8 sm:p-10"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField label="Name" name="name" autoComplete="name" placeholder="Alex" />
@@ -111,7 +123,10 @@ export function ContactSection() {
               </div>
 
               <div className="mt-4 flex flex-col gap-2">
-                <label htmlFor="contact-message" className="text-body-sm font-medium text-ink-secondary">
+                <label
+                  htmlFor="contact-message"
+                  className="text-body-sm font-medium text-ink-secondary"
+                >
                   Message
                 </label>
                 <textarea
@@ -140,7 +155,6 @@ export function ContactSection() {
                 type="submit"
                 size="lg"
                 variant="primary"
-                routeHover
                 disabled={status === 'submitting'}
                 className="mt-6 w-full sm:w-auto"
               >

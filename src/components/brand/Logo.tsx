@@ -7,7 +7,7 @@ import { ShieldMark } from './ShieldMark';
  *
  * The wordmark is live text in Inter 800 at -0.04em tracking, with "Walk" in
  * the brand green — matching the supplied horizontal logo rather than shipping
- * a second raster of it. Live text keeps the lockup crisp at every size and
+ * a second raster of it. The font file holds only these letters. Live text keeps the lockup crisp at every size and
  * readable to screen readers.
  *
  * Like the mark, the wordmark is pinned to the logo: its family, its

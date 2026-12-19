@@ -6,33 +6,30 @@ import { siteConfig } from '@/lib/config';
 export type FaqSectionProps = {
   /** `h1` when this section leads its own route. */
   headingAs?: 'h1' | 'h2';
-  className?: string;
 };
 
-export function FaqSection({ headingAs = 'h2', className }: FaqSectionProps = {}) {
+export function FaqSection({ headingAs = 'h2' }: FaqSectionProps = {}) {
   // One level below the section heading, so a lead `h1` is followed by `h2`s.
   const questionLevel = headingAs === 'h1' ? 'h2' : 'h3';
 
   return (
-    <Section id="faq" tone="secondary" className={className}>
+    <Section id="faq" lead={headingAs === 'h1'}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             as={headingAs}
-            eyebrow="Questions"
             title="The questions worth asking."
-            size="md"
-            lede="Including the one about whether a score means a route is safe. It does not, and the answer explains why we will not say otherwise."
+            lede="Including whether a high score means a route is safe. It does not, and the answer explains why we will not say otherwise."
           />
-          <p className="mt-8 text-body-sm text-ink-tertiary">
+          <p className="mt-6 text-ink-secondary">
             Something we have not covered?{' '}
             <a
               href={`mailto:${siteConfig.contactEmail}`}
               className="font-semibold text-navy-800 underline underline-offset-4 hover:text-navy-600"
             >
               Email us
-            </a>{' '}
-            — a person reads every message.
+            </a>
+            . A person reads every message.
           </p>
         </div>
 

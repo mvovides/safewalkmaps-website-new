@@ -28,9 +28,7 @@ export function LabNav({ config }: { config: ThemeConfig }) {
         >
           <ComparisonMap />
         </div>
-        {style === 'glass' && (
-          <div aria-hidden="true" className="nav-glass nav-glass-light opacity-100" />
-        )}
+        {style === 'glass' && <div aria-hidden="true" className="nav-glass" />}
         <div className={cn('relative', style === 'floating-pill' && 'px-gutter pb-16 pt-3')}>
           <div
             className={cn(
@@ -70,7 +68,6 @@ export function LabNav({ config }: { config: ThemeConfig }) {
                 size="sm"
                 variant={dark ? 'accent' : button.variant}
                 className={button.className}
-                routeHover={button.routeHover}
               >
                 Join waitlist
               </ButtonLink>

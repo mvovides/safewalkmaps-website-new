@@ -7,8 +7,8 @@ import { ensureFontLoaded, findFontOption, fontOptions } from './fonts';
 describe('fonts', () => {
   it('matches a stack to its option by first family', () => {
     expect(findFontOption("'Manrope', sans-serif")?.id).toBe('manrope');
-    expect(findFontOption(defaultTokens.typography.sans)?.id).toBe('instrument-sans');
-    expect(findFontOption(FONT_STACKS.inter)?.id).toBe('inter');
+    expect(findFontOption(defaultTokens.typography.sans)?.id).toBe('red-hat-text');
+    expect(findFontOption(FONT_STACKS.redHatDisplay)?.id).toBe('red-hat-display');
     expect(findFontOption("'Inter', sans-serif")?.id).toBe('inter');
     expect(findFontOption("'Comic Neue', cursive")).toBeUndefined();
   });
@@ -26,12 +26,12 @@ describe('fonts', () => {
     const doc = document.implementation.createHTMLDocument('x');
     ensureFontLoaded(doc, "'Comic Neue', cursive");
     ensureFontLoaded(doc, defaultTokens.typography.sans);
-    ensureFontLoaded(doc, FONT_STACKS.inter);
+    ensureFontLoaded(doc, FONT_STACKS.redHatDisplay);
     ensureFontLoaded(doc, null);
     expect(doc.querySelectorAll('link')).toHaveLength(0);
   });
 
-  it('still fetches a bundled family for a stack that names it plainly', () => {
+  it('fetches a family the site used to bundle', () => {
     const doc = document.implementation.createHTMLDocument('x');
     ensureFontLoaded(doc, "'Instrument Sans', 'Inter Variable', Inter, system-ui, sans-serif");
     expect(doc.querySelector('link')?.getAttribute('href')).toMatch(/family=Instrument\+Sans/);

@@ -10,9 +10,8 @@ export type SectionProps = {
   tone?: 'white' | 'secondary' | 'navy';
   /** Vertical rhythm. */
   spacing?: 'normal' | 'large' | 'none';
-  /** Remove the content shell so the section can run full-bleed. */
-  bleed?: boolean;
-  'aria-labelledby'?: string;
+  /** Clears the floating navigation. For the section that opens a page. */
+  lead?: boolean;
 };
 
 const tones: Record<NonNullable<SectionProps['tone']>, string> = {
@@ -33,60 +32,32 @@ export function Section({
   className,
   tone = 'white',
   spacing = 'normal',
-  bleed = false,
-  ...rest
+  lead = false,
 }: SectionProps) {
   return (
     <section
       id={id}
       // Tells the fixed header to invert while this surface is behind it.
       data-nav-theme={tone === 'navy' ? 'dark' : undefined}
-      className={cn('relative', tones[tone], spacings[spacing], className)}
-      {...rest}
+      className={cn(
+        'relative',
+        tones[tone],
+        spacings[spacing],
+        lead && 'pt-32 sm:pt-36 lg:pt-44',
+        className,
+      )}
     >
-      {bleed ? children : <div className="shell">{children}</div>}
+      <div className="shell">{children}</div>
     </section>
   );
 }
 
-export type EyebrowProps = {
-  /** Section index, e.g. "02". */
-  index?: string;
-  children: ReactNode;
-  className?: string;
-  tone?: 'default' | 'inverse';
-};
-
-/** The small all-caps section label: `02 — The problem`. */
-export function Eyebrow({ index, children, className, tone = 'default' }: EyebrowProps) {
-  return (
-    <p className={cn('eyebrow', tone === 'inverse' && 'text-white/75', className)}>
-      {index && (
-        <>
-          <span className={cn('tabular', tone === 'inverse' ? 'text-green-300' : 'text-green-800')}>
-            {index}
-          </span>
-          <span
-            aria-hidden="true"
-            className={cn('eyebrow-rule', tone === 'inverse' && 'bg-white/25')}
-          />
-        </>
-      )}
-      <span>{children}</span>
-    </p>
-  );
-}
-
 export type SectionHeadingProps = {
-  index?: string;
-  eyebrow?: string;
-  title: ReactNode;
-  lede?: ReactNode;
+  title: string;
+  lede?: string;
   className?: string;
-  align?: 'left' | 'center';
   tone?: 'default' | 'inverse';
   size?: 'md' | 'lg';
-  id?: string;
   /**
    * Heading level. A section inside a page is an `h2`; the section that leads
    * a route renders its heading as that route's `h1`, so the page needs no
@@ -95,56 +66,35 @@ export type SectionHeadingProps = {
   as?: 'h1' | 'h2';
 };
 
-/**
- * The standard section opener. Left-aligned by default — centred headings are
- * reserved for the few deliberate focal moments on the page.
- */
+/** The standard section opener: a heading, and a sentence or two under it. */
 export function SectionHeading({
-  index,
-  eyebrow,
   title,
   lede,
   className,
-  align = 'left',
   tone = 'default',
   size = 'lg',
-  id,
   as: Heading = 'h2',
 }: SectionHeadingProps) {
   const inverse = tone === 'inverse';
   return (
-    <header
-      className={cn('flex flex-col', align === 'center' && 'items-center text-center', className)}
-      data-reveal-stagger
-    >
-      {eyebrow && (
-        <Eyebrow index={index} tone={tone} className="mb-5">
-          {eyebrow}
-        </Eyebrow>
-      )}
+    <header className={cn('max-w-[46rem]', className)}>
       <Heading
-        id={id}
         className={cn(
           size === 'lg' ? 'text-display-lg' : 'text-display-md',
-          // Weight comes from the heading token via the base rule, so the
-          // playground's heading-weight control reaches every section opener.
-          'max-w-[20ch]',
-          align === 'center' && 'max-w-[26ch]',
           inverse && 'text-white',
         )}
       >
         {title}
       </Heading>
       {lede && (
-        <div
+        <p
           className={cn(
-            'mt-6 max-w-prose text-body-lg',
-            inverse ? 'text-white/70' : 'text-ink-secondary',
-            align === 'center' && 'mx-auto',
+            'mt-5 max-w-prose text-body-lg',
+            inverse ? 'text-navy-200' : 'text-ink-secondary',
           )}
         >
           {lede}
-        </div>
+        </p>
       )}
     </header>
   );

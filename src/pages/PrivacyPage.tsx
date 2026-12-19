@@ -1,14 +1,10 @@
 import { LegalPage } from '@/components/layout/LegalPage';
 import { privacySections, PRIVACY_UPDATED } from '@/data/legal';
+import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export function PrivacyPage() {
-  useDocumentMeta({
-    title: 'Privacy policy — SafeWalkMaps',
-    description:
-      'How SafeWalkMaps handles location, reports and account data. Your live location is not stored, shared links expire, and reports are anonymised.',
-    path: '/privacy',
-  });
+  useDocumentMeta({ ...pageMeta['/privacy'], path: '/privacy' });
 
   return (
     <LegalPage

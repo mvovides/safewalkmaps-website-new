@@ -20,7 +20,6 @@ export function LabButtons({ config }: { config: ThemeConfig }) {
               size={size}
               variant={preset.variant}
               className={preset.className}
-              routeHover={preset.routeHover}
             >
               {config.content.ctaLabel}
             </ButtonLink>
@@ -30,20 +29,14 @@ export function LabButtons({ config }: { config: ThemeConfig }) {
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="primary" routeHover>
-            Primary
-          </Button>
-          <Button variant="accent" routeHover>
-            Accent
-          </Button>
+          <Button variant="primary">Primary</Button>
+          <Button variant="accent">Accent</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
         </div>
         <div className="on-navy flex flex-wrap items-center gap-3 rounded-card bg-surface-navy p-6">
           <Button variant="inverse">Inverse</Button>
-          <Button variant="accent" routeHover>
-            Accent on navy
-          </Button>
+          <Button variant="accent">Accent on navy</Button>
         </div>
       </div>
     </LabSection>

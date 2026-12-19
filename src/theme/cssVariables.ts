@@ -93,7 +93,7 @@ export function tokensToCssVariables(tokens: ThemeTokens): Record<string, string
   vars['--ease-out-back'] = motion.ease.outBack;
   vars['--reveal-scale'] = String(motion.revealScale);
 
-  // Legacy names read by inline SVG and the GSAP timelines.
+  // Legacy names, read by inline SVG.
   vars['--brand-navy'] = hex(colors.navy['800']);
   vars['--brand-navy-bright'] = hex(colors.navy['700']);
   vars['--brand-navy-deep'] = hex(colors.navy['900']);

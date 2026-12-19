@@ -18,8 +18,3 @@ export function useMediaQuery(query: string): boolean {
 
   return matches;
 }
-
-/** Matches the Tailwind `lg` breakpoint — the desktop/mobile motion split. */
-export function useIsDesktop(): boolean {
-  return useMediaQuery('(min-width: 1024px)');
-}

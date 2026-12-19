@@ -7,8 +7,8 @@ describe('applyTheme', () => {
   it('writes every variable and the data hooks, and the cleanup removes them', () => {
     const root = document.createElement('div');
     const cleanup = applyTheme(root, todayPreset);
-    expect(root.style.getPropertyValue('--color-navy-800')).toBe('36 78 138');
-    expect(root.style.getPropertyValue('--font-display')).toBe('var(--font-sans)');
+    expect(root.style.getPropertyValue('--color-navy-800')).toBe('7 43 95');
+    expect(root.style.getPropertyValue('--font-display')).toContain('Red Hat Display');
     expect(root.dataset.swmDensity).toBe('comfortable');
     expect(root.dataset.swmDividers).toBe('none');
     expect(root.dataset.swmReveal).toBe('rise');

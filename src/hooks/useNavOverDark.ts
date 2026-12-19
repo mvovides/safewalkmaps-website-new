@@ -9,14 +9,14 @@ const DARK_SURFACE = '[data-nav-theme="dark"]';
  * Reports whether a dark surface is currently sitting under the fixed header.
  *
  * Sections opt in with `data-nav-theme="dark"`. The observer's root margin
- * collapses the viewport to a thin band the height of the header, so a section
- * "intersects" only while it is actually behind the navigation — no scroll
- * listener, and no per-frame geometry reads.
+ * collapses the viewport to a single line through the middle of the navigation
+ * capsule, so a section "intersects" only while it is behind at least half of
+ * it — no scroll listener, and no per-frame geometry reads.
  *
  * The set of watched sections follows the page: sections that render after the
  * hook mounts are picked up, and sections that leave are let go.
  */
-export function useNavOverDark(navHeightPx = 72): boolean {
+export function useNavOverDark(centreLinePx = 40): boolean {
   const [overDark, setOverDark] = useState(false);
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export function useNavOverDark(navHeightPx = 72): boolean {
       watched.clear();
       active.clear();
 
-      const bottomInset = Math.max(0, window.innerHeight - navHeightPx);
+      const bottomInset = Math.max(0, window.innerHeight - centreLinePx - 1);
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -76,7 +76,7 @@ export function useNavOverDark(navHeightPx = 72): boolean {
           }
           setOverDark(active.size > 0);
         },
-        { rootMargin: `0px 0px -${bottomInset}px 0px`, threshold: 0 },
+        { rootMargin: `-${centreLinePx}px 0px -${bottomInset}px 0px`, threshold: 0 },
       );
 
       sync();
@@ -115,7 +115,7 @@ export function useNavOverDark(navHeightPx = 72): boolean {
       window.removeEventListener('resize', onResize);
       observer?.disconnect();
     };
-  }, [navHeightPx]);
+  }, [centreLinePx]);
 
   return overDark;
 }

@@ -17,14 +17,7 @@ export function NavigationScreen() {
   return (
     <div className="absolute inset-0">
       <div className="absolute inset-0">
-        <CityMap
-          width={393}
-          height={852}
-          band={MAP_BAND}
-          activeRoute="safer"
-          tone="night"
-          flow
-        />
+        <CityMap width={393} height={852} band={MAP_BAND} activeRoute="safer" tone="night" flow />
       </div>
 
       {/* Turn instruction */}
@@ -35,7 +28,7 @@ export function NavigationScreen() {
           </span>
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="tabular text-[1.05em] font-semibold">120 m</span>
-            <span className="truncate text-[0.76em] text-white/65">
+            <span className="truncate text-[0.76em] text-navy-200">
               Turn right onto Chapel Street
             </span>
           </span>
@@ -69,9 +62,9 @@ export function NavigationScreen() {
           <div>
             <p className="flex items-baseline gap-[0.3em] leading-none">
               <span className="tabular text-[1.65em] font-semibold tracking-[-0.03em]">18</span>
-              <span className="text-[0.8em] font-medium text-white/60">min left</span>
+              <span className="text-[0.8em] font-medium text-navy-200">min left</span>
             </p>
-            <p className="tabular mt-[0.35em] text-[0.74em] text-white/50">
+            <p className="tabular mt-[0.35em] text-[0.74em] text-navy-200">
               Arrive 23:59 · 1.4 km to go
             </p>
           </div>
@@ -80,9 +73,7 @@ export function NavigationScreen() {
             <span className="tabular text-[0.95em] font-semibold text-green-300">
               {route.safetyScore}
             </span>
-            <span className="text-[0.6em] font-semibold uppercase tracking-[0.1em] text-green-300/70">
-              Safety
-            </span>
+            <span className="text-[0.6em] font-semibold text-green-300">Safety</span>
           </div>
         </div>
 

@@ -1,22 +1,23 @@
 import { describe, expect, it } from 'vitest';
 
+import { contrastRatio } from './color';
 import { hexToChannels, kebab, tokensToCssVariables } from './cssVariables';
 import { defaultTokens } from './tokens';
 
-/** Values from the preset chosen in the playground on 2026-10-17. */
+/** Values of the "After dark" direction chosen on 2026-12-18. */
 const CHOSEN = {
-  navy800: '#244E8A',
-  green500: '#34C57F',
-  inkSecondary: '#4A5F7D',
-  surfaceSecondary: '#F6F8FB',
-  surfaceNavy: '#09479C',
-  lineStrong: 'rgb(31 92 178 / 0.31)',
+  navy800: '#072B5F',
+  green500: '#18B56C',
+  inkSecondary: '#44597A',
+  surfaceSecondary: '#EFF4FA',
+  surfaceNavy: '#071C3B',
+  lineStrong: 'rgb(8 32 63 / 0.28)',
   radiusLg: '1rem',
   shadowMd: 'none',
   displayXl: {
-    size: 'clamp(2.5rem, 6.6vw, 5.25rem)',
-    lineHeight: '0.98',
-    letterSpacing: '-0.04em',
+    size: 'clamp(2.5rem, 5.4vw, 4.875rem)',
+    lineHeight: '1',
+    letterSpacing: '-0.035em',
   },
   section: 'clamp(5rem, 11vh, 9.5rem)',
   durationBase: '320ms',
@@ -47,7 +48,7 @@ describe('kebab', () => {
 });
 
 describe('defaultTokens', () => {
-  it('pins the values chosen in the playground', () => {
+  it('pins the values chosen for the site', () => {
     expect(defaultTokens.colors.navy['800']).toBe(CHOSEN.navy800);
     expect(defaultTokens.colors.green['500']).toBe(CHOSEN.green500);
     expect(defaultTokens.colors.ink.secondary).toBe(CHOSEN.inkSecondary);
@@ -62,12 +63,22 @@ describe('defaultTokens', () => {
     expect(defaultTokens.motion.ease.outExpo).toBe(CHOSEN.easeOutExpo);
     expect(defaultTokens.radius.control).toBe('999px');
     expect(defaultTokens.radius.card).toBe('1.75rem');
-    expect(defaultTokens.typography.headingWeight).toBe(700);
+    expect(defaultTokens.typography.headingWeight).toBe(800);
     expect(defaultTokens.motion.revealScale).toBe(1.4);
   });
 
-  it('names the bundled family the way its package registers it', () => {
-    expect(defaultTokens.typography.sans).toMatch(/^'Instrument Sans Variable', /);
+  it('keeps every ink readable at caption size on every light surface', () => {
+    const { ink, surface } = defaultTokens.colors;
+    for (const text of [ink.primary, ink.secondary, ink.tertiary]) {
+      for (const behind of [surface.base, surface.secondary, surface.tertiary]) {
+        expect(contrastRatio(text, behind)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('names the bundled families the way their packages register them', () => {
+    expect(defaultTokens.typography.sans).toMatch(/^'Red Hat Text Variable', /);
+    expect(defaultTokens.typography.display).toMatch(/^'Red Hat Display Variable', /);
   });
 });
 
@@ -75,27 +86,27 @@ describe('tokensToCssVariables', () => {
   const vars = tokensToCssVariables(defaultTokens);
 
   it('emits channel triplets for alpha-capable families', () => {
-    expect(vars['--color-navy-800']).toBe('36 78 138');
-    expect(vars['--color-green-500']).toBe('52 197 127');
-    expect(vars['--color-ink-primary']).toBe('6 22 45');
+    expect(vars['--color-navy-800']).toBe('7 43 95');
+    expect(vars['--color-green-500']).toBe('24 181 108');
+    expect(vars['--color-ink-primary']).toBe('8 32 63');
     expect(vars['--color-surface']).toBe('255 255 255');
-    expect(vars['--color-surface-navy-soft']).toBe('6 35 75');
+    expect(vars['--color-surface-navy-soft']).toBe('13 42 82');
     expect(vars['--color-warning-ink']).toBe('181 71 8');
     expect(vars['--color-danger-soft']).toBe('254 243 242');
   });
 
   it('emits line colours verbatim because their alpha is part of the value', () => {
-    expect(vars['--color-line']).toBe('rgb(31 92 178 / 0.17)');
-    expect(vars['--color-line-inverse-strong']).toBe('rgb(255 255 255 / 0.22)');
+    expect(vars['--color-line']).toBe('rgb(8 32 63 / 0.14)');
+    expect(vars['--color-line-inverse-strong']).toBe('rgb(255 255 255 / 0.28)');
   });
 
   it('emits typography, radius, shadow, spacing and motion variables', () => {
-    expect(vars['--font-sans']).toContain("'Instrument Sans Variable'");
-    expect(vars['--font-display']).toBe('var(--font-sans)');
-    expect(vars['--heading-weight']).toBe('700');
-    expect(vars['--text-display-xl']).toBe('clamp(2.5rem, 6.6vw, 5.25rem)');
-    expect(vars['--leading-display-xl']).toBe('0.98');
-    expect(vars['--tracking-display-xl']).toBe('-0.04em');
+    expect(vars['--font-sans']).toContain("'Red Hat Text Variable'");
+    expect(vars['--font-display']).toContain("'Red Hat Display Variable'");
+    expect(vars['--heading-weight']).toBe('800');
+    expect(vars['--text-display-xl']).toBe('clamp(2.5rem, 5.4vw, 4.875rem)');
+    expect(vars['--leading-display-xl']).toBe('1');
+    expect(vars['--tracking-display-xl']).toBe('-0.035em');
     expect(vars['--radius-2xl']).toBe('1.75rem');
     expect(vars['--radius-control']).toBe('999px');
     expect(vars['--shadow-phone-sm']).toBe('none');
@@ -109,21 +120,29 @@ describe('tokensToCssVariables', () => {
   });
 
   it('derives the legacy hex variables the SVG illustrations read', () => {
-    expect(vars['--brand-navy']).toBe('#244e8a');
-    expect(vars['--brand-navy-bright']).toBe('#20457a');
-    expect(vars['--brand-navy-deep']).toBe('#152e51');
-    expect(vars['--brand-navy-darkest']).toBe('#0f2039');
-    expect(vars['--brand-green']).toBe('#34c57f');
-    expect(vars['--brand-green-light']).toBe('#7cdcae');
-    expect(vars['--brand-green-mid']).toBe('#4fd192');
-    expect(vars['--brand-green-muted']).toBe('#1e734a');
-    expect(vars['--brand-green-ink']).toBe('#175638');
+    expect(vars['--brand-navy']).toBe('#072b5f');
+    expect(vars['--brand-navy-bright']).toBe('#0f3b7a');
+    expect(vars['--brand-navy-deep']).toBe('#071c3b');
+    expect(vars['--brand-navy-darkest']).toBe('#051529');
+    expect(vars['--brand-green']).toBe('#18b56c');
+    expect(vars['--brand-green-light']).toBe('#6fe8b0');
+    expect(vars['--brand-green-mid']).toBe('#35dd93');
+    expect(vars['--brand-green-muted']).toBe('#0e8450');
+    expect(vars['--brand-green-ink']).toBe('#0b7746');
     expect(vars['--surface']).toBe('#ffffff');
-    expect(vars['--surface-navy']).toBe('#09479c');
-    expect(vars['--text-tertiary']).toBe('#768ba7');
-    expect(vars['--border']).toBe('rgb(31 92 178 / 0.17)');
+    expect(vars['--surface-navy']).toBe('#071c3b');
+    expect(vars['--text-tertiary']).toBe('#536786');
+    expect(vars['--border']).toBe('rgb(8 32 63 / 0.14)');
     expect(vars['--danger']).toBe('#d92d20');
     expect(vars['--warning']).toBe('#f79009');
+  });
+
+  it('falls back to the body family when no display family is set', () => {
+    const plain = {
+      ...defaultTokens,
+      typography: { ...defaultTokens.typography, display: null },
+    };
+    expect(tokensToCssVariables(plain)['--font-display']).toBe('var(--font-sans)');
   });
 
   it('emits a display family verbatim when one is set', () => {

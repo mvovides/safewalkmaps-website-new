@@ -3,9 +3,9 @@
 The marketing site for [SafeWalkMaps](https://safewalkmaps.com), a safety-aware walking
 navigation app coming to iOS.
 
-Built with React, Vite, TypeScript, Tailwind CSS and GSAP ScrollTrigger. It is a static
-single-page app — no server, no database, no build-time data fetching — so it deploys to any
-CDN host.
+Built with React, Vite, TypeScript and Tailwind CSS. It is a static site: no server, no
+database and no animation library. The build writes one HTML file per page, so it deploys to
+any CDN host.
 
 ---
 
@@ -38,14 +38,14 @@ The theme playground is served in dev at `/playground.html`; see
 
 ## Environment variables
 
-Every variable is optional — the site builds and renders without any of them. Copy
+The site builds and renders without any of these, but the forms only work in production once the access key is set. Copy
 `.env.example` to `.env` and fill in what you need.
 
-| Variable                    | Purpose                                                                                         | Without it                                                                                                               |
-| --------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `VITE_WEB3FORMS_ACCESS_KEY` | Delivers waitlist and contact submissions to your inbox via [Web3Forms](https://web3forms.com). | Forms run in **development mode**: submissions are simulated and the success screen says so explicitly. Nothing is sent. |
-| `VITE_SITE_URL`             | Canonical origin for canonical links and OpenGraph URLs. No trailing slash.                     | Falls back to `https://safewalkmaps.com`.                                                                                |
-| `VITE_CONTACT_EMAIL`        | Public contact address and `mailto:` fallback if a submission fails.                            | Falls back to `safewalkmaps@gmail.com`.                                                                                  |
+| Variable                    | Purpose                                                                                         | Without it                                                                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Delivers waitlist and contact submissions to your inbox via [Web3Forms](https://web3forms.com). | The dev server simulates submissions and says so. **A production build shows an error with the contact address**, so set this before launch. |
+| `VITE_SITE_URL`             | The site's address, written into every page's HTML, the sitemap and `robots.txt` at build time. | Falls back to `https://safewalkmaps.com`.                                                                                                    |
+| `VITE_CONTACT_EMAIL`        | Public contact address and `mailto:` fallback if a submission fails.                            | Falls back to `safewalkmaps@gmail.com`.                                                                                                      |
 
 The Web3Forms access key is a public, submission-only credential — it is safe in a client
 bundle and cannot read anything back. It is read from the environment so it can be rotated per
@@ -58,15 +58,25 @@ deployment rather than committed.
 
 ## Deployment
 
-The build output is a static `dist/` directory. Because `/privacy` and `/terms` are
-client-side routes, the host must serve `index.html` for unknown paths.
+`npm run build` writes a static `dist/` directory with one HTML file per page:
+`index.html`, `features/index.html`, `faq/index.html` and so on, plus `404.html`. Each file
+carries its own title, description, canonical link and share-preview tags, because apps that
+preview a pasted link never run the site's JavaScript. `scripts/page-html.ts` does this from
+`src/data/pageMeta.ts`; after loading, the site behaves as a single-page app.
 
-| Host                 | Configuration                   | Notes                                                                                    |
-| -------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Vercel**           | `vercel.json` (committed)       | Build `npm run build`, output `dist`. Rewrites and cache headers are already configured. |
-| **Netlify**          | `netlify.toml` (committed)      | Build command and publish directory are set.                                             |
-| **Cloudflare Pages** | `public/_redirects` (committed) | Build `npm run build`, output `dist`.                                                    |
-| **Any static host**  | —                               | Serve `dist/`, and rewrite unmatched paths to `/index.html`.                             |
+A host therefore has two jobs: serve `/features` from `features/index.html`, and answer
+unknown addresses with `404.html` and a 404 status. No catch-all rewrite to `index.html` is
+wanted: it would turn every mistyped address into a page that says "200 OK".
+
+| Host                | Configuration              | Notes                                                                                        |
+| ------------------- | -------------------------- | -------------------------------------------------------------------------------------------- |
+| **Vercel**          | `vercel.json` (committed)  | Build `npm run build`, output `dist`. Page rewrites, cache and security headers are set.     |
+| **Netlify**         | `netlify.toml` (committed) | Build command, publish directory and headers are set. Netlify serves `404.html` on its own.  |
+| **Any static host** | —                          | Serve `dist/`. Most hosts resolve a folder's `index.html` and use `404.html` without set-up. |
+
+The Vercel rules were checked against a local server that applies them, not on Vercel itself.
+Open a preview deployment and try `/features`, `/features/` and a made-up address before
+pointing the domain at it.
 
 After deploying, set the environment variables above and redeploy once so the forms go live.
 
@@ -77,21 +87,23 @@ After deploying, set the environment variables above and redeploy once so the fo
 ```
 src/
   components/
-    animations/     scroll-reveal counter and motion helpers
+    animations/     the number that counts up
     brand/          logo marks traced from the supplied asset
-    illustrations/  route lines, street networks, safety data layers, score ring
+    illustrations/  the city map, the map key, route lines, feature drawings, score ring
     layout/         page shell, sections, footer, legal page template
-    navigation/     header and mobile menu
+    navigation/     header and phone menu
     product/        iPhone frame and the app screens inside it
-    sections/       one file per homepage section
-    ui/             buttons, chips, accordion, fields, segmented tabs
-  data/             all site copy and the illustrative route geometry
-  hooks/            reveal, media query, reduced motion, GSAP context
-  lib/              design tokens bridge, config, motion setup
-  pages/            home, privacy, terms, 404
+    sections/       one file per page section; `hero/journey/` is the opening
+    ui/             buttons, chips, accordion, fields, segmented tabs, the dark card
+  data/             all site copy, page titles and the illustrative route geometry
+  hooks/            scroll reveals, navigation colour, page metadata, reduced motion
+  lib/              config, small DOM helpers
+  pages/            one file per route, and the 404
+  playground/       the theme playground (never part of the site build)
   services/         waitlist and contact transport
-  styles/           design tokens and global CSS
-scripts/            one-off brand asset generation
+  styles/           global CSS
+  theme/            design tokens, as data
+scripts/            per-page HTML at build time; one-off brand asset generation
 public/             icons, social preview, robots, sitemap, manifest
 ```
 
@@ -100,80 +112,68 @@ public/             icons, social preview, robots, sitemap, manifest
 All copy is in `src/data/`, separate from the components that render it:
 
 - `city.ts` — the three illustrative routes and the street geometry behind every phone mockup
-- `signals.ts` — the five safety data layers and their weights in the routing model
+- `signals.ts` — the five things a score reads, their weights, and what each cannot tell you
 - `features.ts`, `faq.ts`, `legal.ts`, `navigation.ts` — section copy
+- `pageMeta.ts` — every page's title and description, read by the page and by the build
+- `routes.ts` — the list of public paths that the router, links and sitemap must agree on
 
 ---
 
 ## Design system
 
-The tokens live as data in `src/theme/tokens.ts`. They are the "SafeWalkMaps Today"
-direction chosen in the theme playground: a bright navy (`#244E8A` at 800, `#09479C` as the
-navy surface), a calm green (`#34C57F` at 500), Instrument Sans with headings at 700, flat
-surfaces with no shadows, glass cards, and expressive motion. `tailwind.config.ts` maps every
-utility onto a CSS custom property and emits the values on `:root`, so utilities, inline SVG
-and GSAP timelines all read the same numbers. To try a different look, use the theme
-playground ([`docs/theme-playground.md`](docs/theme-playground.md)).
+The tokens live as data in `src/theme/tokens.ts`. They are the "After dark" direction chosen
+on 2026-12-18: a deep navy (`#071C3B` as the navy surface, `#08203F` for text), a signal green
+(`#18B56C` at 500), a warm lamp colour used only where the map shows light, and Red Hat
+Display for headings over Red Hat Text for reading. Pages are white; the opening, the closing
+cards and the footer are night. `tailwind.config.ts` maps every utility onto a CSS custom
+property and emits the values on `:root`, so utilities and inline SVG read the same numbers.
+To try a different look, use the theme playground
+([`docs/theme-playground.md`](docs/theme-playground.md)).
 
-The logo does not follow the theme. The shield (`ShieldMark`) and the wordmark (`Logo`, in
-Inter ExtraBold) keep the supplied artwork's own colours: the shield gradient
+The logo does not follow the theme. The shield (`ShieldMark`) and the wordmark (`Logo`, set in
+a small subset of Inter ExtraBold bundled for these letters only) keep the supplied artwork's own colours: the shield gradient
 (`#062E6F → #05295F → #031B3D`) and the route gradient (`#6AF5A4 → #43E68D → #17F58B`).
 
-Contrast is checked and noted in the config. In short: `green.500` is a graphics colour on
-white (2.2:1) and is for large text or graphics only on the navy surface (3.9:1). Use
-`green.800` for green text on white and `green.300` for small green text on navy. Translucent
-white text on navy needs at least 70% for body copy.
+Contrast is checked and noted at the top of `tailwind.config.ts`. In short: `green.500` is a
+graphics colour on white (2.7:1). Use `green.800` for green text on white (5.6:1) and
+`green.400` for green text on navy (9.6:1). The blue of the fastest route (`navy.400`) is for
+lines only, never text.
 
 ---
 
 ## Motion
 
-Two systems, deliberately:
+There is no animation library. Three small things do all of it:
 
-1. **Scroll reveals** — a single `IntersectionObserver` (`useScrollReveal`) toggles
+1. **The opening** (`src/components/sections/hero/journey/`). Two walks leave the logo and are
+   drawn as you scroll, while the town turns from evening to night and the headline changes.
+   `timeline.ts` says what is on screen at each scroll position, as a pure function of that
+   position and nothing else. That is why the story runs backwards correctly and why a hard
+   flick lands on the right frame. `scene.ts` writes the result straight to the DOM, so
+   scrolling re-renders nothing in React. `geometry.ts` and `town.ts` lay the streets out for
+   the screen in front of them, so a phone gets its own composition, not a scaled desktop one.
+2. **Scroll reveals.** A single `IntersectionObserver` (`useScrollReveal`) toggles
    `data-visible` on every `[data-reveal]` element. Nothing is hidden until JavaScript marks
-   the document `motion-ready`, so the page is fully readable if JS fails or is slow.
-2. **Scroll stories** — GSAP ScrollTrigger drives the hero, the pinned safety-layer section,
-   the route comparison and the final CTA. Timelines are built inside `gsap.context` via
-   `useGsapContext`, which reverts tweens and disposes ScrollTriggers on unmount.
+   the document `motion-ready`, so the page is fully readable if JavaScript fails or is slow.
+3. **CSS transitions** for everything that answers a tap, hover or focus.
 
-GSAP writes to DOM nodes directly rather than through React state, so scrubbing a scroll story
-costs no re-renders. The pinned section re-renders only when its step index changes — six times
-across the whole section.
+**Reduced motion.** The opening becomes one still picture, already at night, with both lines
+of the headline readable and no pinned scrolling. Reveals are forced visible and looping
+decorations stop.
 
-**Reduced motion** is handled at both levels: the CSS forces every reveal visible, and the
-components that own scroll stories render an alternative static layout rather than a blank
-screen. The safety-layer section, for example, becomes a readable list beside a map showing all
-five layers at once.
+Rules worth keeping if you extend this:
 
-### Motion on touch
-
-Mobile is not the desktop timeline scaled down. Four things differ, each for a reason:
-
-|                          | Phone                    | Desktop      |
-| ------------------------ | ------------------------ | ------------ |
-| Scroll per pinned beat   | ~41svh (`--signal-step`) | ~55svh       |
-| Scrub lag (`scrubFor`)   | 0.35                     | 0.6 – 0.8    |
-| Reveal duration / travel | 460ms / 12px             | 700ms / 20px |
-| Decorative map pulses    | static halo              | animating    |
-
-A thumb covers far more of the page per gesture than a wheel does, so a long scrub reads as
-the animation being detached from your hand, and a 700ms reveal is still running as the
-element leaves the screen. The pinned stories get less distance — but not so little that a
-beat ends before it can be read.
-
-Two rules worth keeping if you extend this:
-
-- **Never put an SVG filter on a path that animates.** The route halo is two stacked
-  translucent strokes, not a Gaussian blur, because the dash offset animates and the filter
-  would re-run every frame. That one change removed most of the dropped frames on mobile.
+- **Never put an SVG filter on a path that animates.** Street-lamp glows are gradients, and
+  the route's casing is a second stroke, because a filter would re-run on every frame.
 - **Hover does not exist on touch.** Every control has an `:active` state and
   `touch-action: manipulation`, or a tap gives no acknowledgement at all.
+- **Size the opening in `svh`.** A phone's toolbar slides away mid-scroll; `vh` would make the
+  stage jump when it does. The town is painted taller than the stage to fill the extra screen.
 
-Measured on the production build, 4× CPU throttle, 390×844, scrolling the full page: p99
-frame time 17ms, five frames over 32ms, worst frame 33ms, no long tasks. The probes used are
-throwaway scripts, not part of the repo — see "Regenerating brand assets" for how Playwright
-is used here.
+Measured on the production build in headless Chromium with the CPU slowed four times,
+scrolling the whole home page: median and 99th-percentile frame 16.7 ms at 390×844 and at
+1440×900, no long tasks, no layout shift. The home page is 10.3 screens long on a phone and
+7.5 on a desktop. The JavaScript for the home page is about 89 kB gzipped.
 
 ---
 
@@ -203,6 +203,8 @@ This is a personal-safety product, so the copy has rules. They are not stylistic
   street is inherently dangerous.
 - SafeWalkMaps is **not** an emergency service and does not replace one.
 - Demo figures carry the `ILLUSTRATIVE_NOTE` disclaimer wherever they appear.
+- Every feature is described as being built and tested in the beta, and SOS carries a plain
+  warning not to rely on it yet.
 - No invented testimonials, user counts, waitlist numbers, press logos, certifications or
   security claims. The privacy page says plainly that no security certification is held.
 
@@ -214,12 +216,10 @@ path geometry at a constant walking pace. See the comment at the top of `src/dat
 
 ## Before going live
 
-**See [`docs/before-launch.md`](docs/before-launch.md)** — four open items, what each one
-blocks, and how to close it.
+**See [`docs/before-launch.md`](docs/before-launch.md)** for what is still open and how to
+close each item.
 
-The short version: `src/data/legal.ts` contains visible **“needs confirmation”** blocks
-marking legal details that must be supplied rather than invented. They render as amber warning
-panels on `/privacy` and `/terms`, so the site cannot quietly ship with made-up legal text.
-Alongside that, three product decisions need your call: which features are shipped versus
-planned, whether the end-to-end encryption claim from the current site is accurate, and the
-environment variables for the host.
+The short version: the forms need `VITE_WEB3FORMS_ACCESS_KEY` on the host, the domain needs one
+primary address, the new hosting rules want a look on a preview deployment, and the privacy
+policy and terms leave out the facts nobody has supplied yet (who operates the service, the
+governing law, the processors used). Nothing on the site is invented to fill those gaps.

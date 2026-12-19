@@ -1,14 +1,10 @@
 import { LegalPage } from '@/components/layout/LegalPage';
 import { termsSections, TERMS_UPDATED } from '@/data/legal';
+import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export function TermsPage() {
-  useDocumentMeta({
-    title: 'Terms of service — SafeWalkMaps',
-    description:
-      'The terms covering use of SafeWalkMaps, including what a Safety Score is and what it is not.',
-    path: '/terms',
-  });
+  useDocumentMeta({ ...pageMeta['/terms'], path: '/terms' });
 
   return (
     <LegalPage

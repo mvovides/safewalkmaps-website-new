@@ -1,3 +1,0 @@
-# Netlify and Cloudflare Pages: serve the SPA shell for client-side routes
-# and let React Router render the 404 for anything else.
-/*    /index.html   200

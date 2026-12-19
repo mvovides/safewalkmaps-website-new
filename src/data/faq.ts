@@ -44,6 +44,14 @@ export const faqItems: FaqItem[] = [
     ],
   },
   {
+    id: 'ready',
+    question: 'Which features can I use today?',
+    answer: [
+      'All of it is still in development. Live directions, re-routing, sharing your walk, community reports, offline areas and SOS are being built and tried out in the beta, so expect rough edges and changes.',
+      'Please do not count on SOS yet. If you are in danger, call your local emergency number.',
+    ],
+  },
+  {
     id: 'launch',
     question: 'When does the iOS app launch?',
     answer: [
@@ -84,3 +92,16 @@ export const faqItems: FaqItem[] = [
     ],
   },
 ];
+
+/** The questions as FAQPage structured data, which search engines can read. */
+export function faqSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
+    })),
+  };
+}

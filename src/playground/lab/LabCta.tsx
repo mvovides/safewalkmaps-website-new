@@ -41,7 +41,6 @@ export function LabCta({ config }: { config: ThemeConfig }) {
           size="lg"
           variant={dark ? 'accent' : style === 'minimal' ? 'secondary' : button.variant}
           className={button.className}
-          routeHover={button.routeHover}
         >
           {config.content.ctaLabel}
         </ButtonLink>

@@ -15,7 +15,7 @@ import type { RouteTarget } from '@/data/routes';
  * already is the mission.
  *
  * Hashes for sections still on the home page are deliberately absent —
- * `#routes`, `#waitlist`, `#how-it-works`, `#problem` must not be redirected.
+ * `#routes`, `#waitlist` and `#how-it-works` must not be redirected.
  *
  * Every target is a `RouteTarget`, so a path that `data/routes.ts` does not list
  * does not compile. A renamed route cannot leave a real-world deep link
