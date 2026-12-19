@@ -180,7 +180,9 @@ scrolling the whole home page: median and 99th-percentile frame 16.7 ms at 390×
 ## Regenerating brand assets
 
 `public/og-image.png`, `favicon.ico`, `apple-touch-icon.png` and the PWA icons are generated
-from `public/icon.svg` and `scripts/og-template.html`. The outputs are committed, so this only
+from `public/icon.svg` (the full mark), `public/favicon.svg` (the simplified tab and
+search-result icon, which `favicon.ico` is drawn from) and `scripts/og-template.html`. The
+outputs are committed, so this only
 needs running when the brand or the social-preview layout changes.
 
 Playwright is used purely as a renderer and is deliberately **not** a project dependency:
