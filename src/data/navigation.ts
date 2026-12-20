@@ -1,15 +1,37 @@
+/** The navigation's icons, drawn by components/navigation/navIcons.ts. */
+export type NavIcon = 'home' | 'score' | 'features' | 'about' | 'faq';
+
 export type NavLink = {
   label: string;
   /** Absolute path to the page this links to. */
   path: string;
+  /** The phone menu's second line: what is on the page, in a few words. */
+  hint: string;
+  icon: NavIcon;
+};
+
+/**
+ * The landing page, which leads both navigations.
+ *
+ * Kept out of `navLinks`, which is the four detail pages: the header puts the
+ * two together in `primaryLinks`.
+ */
+export const homeLink: NavLink = {
+  label: 'Home',
+  path: '/',
+  hint: 'Compare walking routes',
+  icon: 'home',
 };
 
 export const navLinks: NavLink[] = [
-  { label: 'Safety score', path: '/safety-score' },
-  { label: 'Features', path: '/features' },
-  { label: 'About', path: '/about' },
-  { label: 'FAQ', path: '/faq' },
+  { label: 'Safety score', path: '/safety-score', hint: 'What goes into a score', icon: 'score' },
+  { label: 'Features', path: '/features', hint: 'What we are building', icon: 'features' },
+  { label: 'About', path: '/about', hint: 'Why SafeWalkMaps exists', icon: 'about' },
+  { label: 'FAQ', path: '/faq', hint: 'Data, privacy and availability', icon: 'faq' },
 ];
+
+/** Everything the header links to, in the order it shows them. */
+export const primaryLinks: NavLink[] = [homeLink, ...navLinks];
 
 export const footerColumns = [
   {

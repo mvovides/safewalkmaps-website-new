@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { navLinks } from '@/data/navigation';
+import { navLinks, primaryLinks } from '@/data/navigation';
 import { renderWithRouter } from '@/test/renderWithRouter';
 
 import { SiteHeader } from './SiteHeader';
@@ -10,7 +10,7 @@ describe('SiteHeader', () => {
   it('renders every nav link as a real path', () => {
     renderWithRouter(<SiteHeader />);
     const nav = screen.getByRole('navigation', { name: 'Primary' });
-    for (const link of navLinks) {
+    for (const link of primaryLinks) {
       expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute(
         'href',
         link.path,
@@ -60,10 +60,32 @@ describe('SiteHeader', () => {
     expect(menu).toHaveAttribute('inert');
   });
 
-  it('marks nothing current on the home page', () => {
-    renderWithRouter(<SiteHeader />);
+  it('leads with a Home link to the landing page, drawn with an icon', () => {
+    renderWithRouter(<SiteHeader />, { initialEntries: ['/faq'] });
+    const [home, next] = within(screen.getByRole('navigation', { name: 'Primary' })).getAllByRole(
+      'link',
+    );
+    expect(home).toHaveAccessibleName('Home');
+    expect(home).toHaveAttribute('href', '/');
+    expect(home?.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(next).toHaveAccessibleName(navLinks[0]?.label);
+  });
+
+  it.each(primaryLinks.map((link) => link.path))(
+    'marks only %s current on its own page',
+    (path) => {
+      renderWithRouter(<SiteHeader />, { initialEntries: [path] });
+      const current = within(screen.getByRole('navigation', { name: 'Primary' }))
+        .getAllByRole('link')
+        .filter((link) => link.getAttribute('aria-current') === 'page');
+      expect(current.map((link) => link.getAttribute('href'))).toEqual([path]);
+    },
+  );
+
+  it('marks nothing current on a page the navigation does not list', () => {
+    renderWithRouter(<SiteHeader />, { initialEntries: ['/privacy'] });
     const nav = screen.getByRole('navigation', { name: 'Primary' });
-    for (const link of navLinks) {
+    for (const link of primaryLinks) {
       expect(within(nav).getByRole('link', { name: link.label })).not.toHaveAttribute(
         'aria-current',
       );

@@ -3,15 +3,19 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { Logo } from '@/components/brand/Logo';
 import { ButtonLink } from '@/components/ui/Button';
-import { navLinks } from '@/data/navigation';
+import { homeLink, primaryLinks } from '@/data/navigation';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useNavOverDark } from '@/hooks/useNavOverDark';
 import { cn } from '@/lib/cn';
 
 import { MobileMenu } from './MobileMenu';
+import { navIcons } from './navIcons';
 
 /** Pixels scrolled before the capsule takes on its glass surface. */
 const CONDENSE_AT = 12;
+
+/** Home leads the links with its icon; the other links are words alone. */
+const HomeIcon = navIcons[homeLink.icon];
 
 type Box = { left: number; width: number };
 
@@ -31,7 +35,7 @@ export function SiteHeader() {
 
   // "/features/" and "/features" are the same page to the router and to us.
   const current = pathname.replace(/\/+$/, '') || '/';
-  const activePath = navLinks.some((link) => link.path === current) ? current : null;
+  const activePath = primaryLinks.some((link) => link.path === current) ? current : null;
   const inverted = useNavOverDark();
 
   // The link under the pointer or holding focus; the current page otherwise.
@@ -169,7 +173,7 @@ export function SiteHeader() {
                 transform: `translate3d(${gliderBox?.left ?? 0}px, 0, 0)`,
               }}
             />
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <li
                 key={link.path}
                 data-path={link.path}
@@ -182,12 +186,15 @@ export function SiteHeader() {
                   to={link.path}
                   aria-current={activePath === link.path ? 'page' : undefined}
                   className={cn(
-                    'relative inline-flex h-10 items-center rounded-pill px-3 text-body-sm font-medium transition-colors duration-base lg:px-3.5',
+                    'relative inline-flex h-10 items-center gap-1.5 rounded-pill px-3 text-body-sm font-medium transition-colors duration-base lg:px-3.5',
                     inverted
                       ? 'text-white/80 hover:text-white aria-[current]:text-white'
                       : 'text-ink-secondary hover:text-ink-primary aria-[current]:text-ink-primary',
                   )}
                 >
+                  {link === homeLink && (
+                    <HomeIcon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  )}
                   {link.label}
                 </Link>
               </li>

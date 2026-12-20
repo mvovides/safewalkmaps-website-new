@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { footerColumns, navLinks } from './navigation';
+import { footerColumns, homeLink, navLinks, primaryLinks } from './navigation';
 import { ROUTES } from './routes';
 
 // ROUTES is a literal tuple, whose `includes` only accepts known paths. Widened
@@ -37,6 +37,18 @@ describe('navLinks', () => {
 
   it('is the four detail pages', () => {
     expect(navLinks.map((l) => l.path)).toEqual(['/safety-score', '/features', '/about', '/faq']);
+  });
+});
+
+describe('primaryLinks', () => {
+  it('leads with the landing page, then the four detail pages', () => {
+    expect(homeLink.path).toBe('/');
+    expect(primaryLinks).toEqual([homeLink, ...navLinks]);
+  });
+
+  it('gives every link its own icon', () => {
+    const icons = primaryLinks.map((link) => link.icon);
+    expect(new Set(icons).size).toBe(icons.length);
   });
 });
 

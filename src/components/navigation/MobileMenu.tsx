@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { ButtonLink } from '@/components/ui/Button';
-import { navLinks } from '@/data/navigation';
+import { primaryLinks } from '@/data/navigation';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { cn } from '@/lib/cn';
 import { siteConfig } from '@/lib/config';
@@ -89,7 +89,7 @@ export function MobileMenu({ open, onOpenChange, inverted = false }: MobileMenuP
       >
         <nav aria-label="Mobile">
           <ul>
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
