@@ -1,12 +1,12 @@
 # Implementation progress
 
-**Current state (2026-12-18).** Branch `website-refinement-claude`, not merged, not pushed, not
-deployed. The site has been rebuilt in the "After dark" direction and passes lint, type-check,
-282 tests and a production build. What is still open before it can replace the live site is in
-[`before-launch.md`](before-launch.md).
+**Current state (2026-12-20).** `main` holds the "After dark" rebuild and the favicon fix. Branch
+`website-improvement` reworks the phone navigation and adds a Home item; it is not merged or
+pushed, and passes lint, type-check, 321 tests and a production build. What is still open before
+the site can replace the live one is in [`before-launch.md`](before-launch.md).
 
 The newest work is described last, under
-[Refinement before replacing the live site](#refinement-before-replacing-the-live-site).
+[Phone navigation, after testing on a phone](#phone-navigation-after-testing-on-a-phone).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -567,3 +567,92 @@ and the hosting rules on an actual Vercel preview.
   predate this layout.
 
 Launch blockers and other open decisions are in `docs/before-launch.md`.
+
+## Phone navigation, after testing on a phone
+
+Branch: `website-improvement`, from `main` at `d90e5c0`. 2026-12-20. Not merged or pushed.
+
+On a real phone the header, its menu button and the menu felt slightly glitchy. The brief: fold
+the phone header into one round button as the page scrolls, redesign the menu with icons, add
+Home to both navigations, and reuse the Marvian Tech site's header logic rather than invent new
+logic. The desktop header was to stay as it is, apart from Home.
+
+### What changed
+
+- **Home**, with a house icon, leads both navigations and goes to `/` from any page. All five
+  items mark the page you are on in the same way (`aria-current="page"`). Pages the navigation
+  does not list, such as `/privacy`, mark nothing.
+- **The phone header folds.** `src/hooks/useHeaderScroll.ts` ports the scroll logic of Marvian
+  Tech's `HeaderSurface`. The capsule folds after the page has moved 48 px and the reader has
+  kept scrolling down for 32 px. It opens again after 16 px back up, or within 12 px of the top.
+  Distances start again when the direction changes, so jitter never flips it. One addition: the
+  position is clamped to the page, so Safari's bounce at the bottom does not read as scrolling
+  back up. The surface's left edge slides to the button in 300 ms, while the logo and the
+  waitlist pill fade, blur slightly and drift out.
+- **The menu is a card** that opens out of the button. It starts clipped to the button's round
+  end and opens with Marvian Tech's drawer curve: 400 ms to open, 240 ms to close. Each item has
+  an icon, a label and a one-line hint. The icons are a house, a gauge, a route, an "i" and a
+  speech bubble. The score gets a gauge rather than a shield, so it does not read as a safety
+  promise. The waitlist button and "In beta in London and Sheffield" sit at the foot.
+- **It closes** when an item is chosen, on a tap outside it, on Escape (focus goes back to the
+  button), and when focus leaves it. Opening it moves focus to the first item without scrolling
+  the page.
+- **Its colour** follows the header's light or dark tone at the moment it opens, and holds while
+  it is open, so it does not switch if the page moves beneath it.
+- **A link to the page already showing** now goes back to its top, or to its `#section`. Before,
+  nothing happened. Testing Home on the home page brought this up.
+
+### Where it departs from Marvian Tech
+
+- The fold moves the surface's left edge instead of clipping it, so the folded circle keeps its
+  full outline and blur.
+- At the top of a page this site's capsule has no surface, so a menu closed there fades out as
+  it finishes folding, instead of leaving a bare circle behind.
+- The colour hold described above. Marvian Tech's header has only one tone.
+- The two-bar menu icon is this site's own.
+
+### Removed
+
+- The page no longer locks its scrolling while the menu is open, as on Marvian Tech: a tap
+  outside closes the menu instead. `useLockBodyScroll` had no other user and was deleted.
+- The full-screen overlay element behind the menu. A wide shadow on the card dims the page in
+  the same way, without a fixed element that Safari can pick up as the colour of its toolbars.
+
+### Verified
+
+Lint, type-check, 321 tests and a production build pass. New tests cover Home, the current-page
+marks, every fold case above (including the bounce, which fails without the clamp), the colour
+hold, each way of closing, and the same-page link (which fails without the fix).
+
+In Playwright's WebKit with iPhone profiles, and in Chromium, on Windows, against the dev server
+and the production build:
+
+- iPhone SE (320 px), 13 mini, 14, 17 Pro and 17 Pro Max, and an iPhone 14 held sideways: no
+  sideways scrolling. The card is 294 to 296 px wide. Held sideways, it is capped at the screen
+  height and scrolls.
+- Frame-by-frame captures of folding, opening out, opening and closing (both folded and at the
+  top), and following a link: no doubled surfaces, jumps or flashes.
+- A stress run: random bursts of fast scrolling, jitter, quick changes of direction, eleven fast
+  taps on the button, scrolling with the menu open, outside taps, Escape, and every menu item
+  followed to its page (it arrives at the top, with the menu shut, the header open and the right
+  item marked). No console errors.
+- The desktop header at 768, 1024 and 1440 px is pixel-identical before and after the change to
+  the shared header styles. Home fits at 768 px.
+- Reduced motion: the fold, opening and closing happen at once, without blur or drift.
+- Keyboard, in Chromium: Tab goes through the items in order, then leaves the card, which closes
+  it. The focus ring shows in both tones. WebKit skips links on Tab by default, as Safari does.
+
+Not verified, and worth checking on a real iPhone in Safari: the frosted blur behind the folded
+button (Playwright's WebKit on Windows does not draw `backdrop-filter`, so the blur was only seen
+in Chromium), momentum scrolling, and the toolbars sliding away while the header folds.
+
+### Known issues
+
+- Two tests in `src/App.test.tsx`, "arms the scroll reveals" and "marks every reveal element
+  visible", sometimes time out when the whole suite runs. The same happens on `main`, and they
+  were left alone.
+- On a Windows checkout with `core.autocrlf=true`, `npm run format:check` flags almost every
+  file, because the working copies have CRLF line endings. The stored files use LF. With
+  `--end-of-line auto`, only `Logo.tsx`, `SafetyScoreRing.tsx` and `web3forms.ts` fail, as before.
+- `feature/home-nav-and-light-safety-score`, an older branch that was never merged, adds its own
+  Home item. This branch supersedes that part of it.
