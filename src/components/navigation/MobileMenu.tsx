@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+import { Logo } from '@/components/brand/Logo';
 import { ButtonLink } from '@/components/ui/Button';
 import { primaryLinks } from '@/data/navigation';
-import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { cn } from '@/lib/cn';
 import { siteConfig } from '@/lib/config';
+
+import { navIcons } from './navIcons';
 
 export type MobileMenuProps = {
   open: boolean;
@@ -32,40 +34,65 @@ function MenuGlyph({ open }: { open: boolean }) {
 }
 
 /**
- * Navigation on a phone.
+ * Navigation on a phone: a card that unfolds out of its own button and folds
+ * back into it.
  *
- * The menu unfolds out of the button that opens it: the panel sits behind the
- * capsule's logo and button, clipped down to a circle around the button, and
- * opening it lets the clip go. It is `inert` while shut, so its links stay out
- * of the tab order without being unmounted.
+ * Shut, the card is clipped to the round end of the capsule around the button;
+ * opening lets the clip go. While it is open the capsule folds away behind it
+ * and the card carries the logo instead (index.css). It is `inert` while shut,
+ * so its links stay out of the tab order without being unmounted.
+ *
+ * It closes when a link is chosen, on Escape, and on a press anywhere outside
+ * it. The page is not locked: a press outside closes the card first.
+ *
+ * Modelled on the Marvian Tech phone menu, with this site's tones and links.
  */
 export function MobileMenu({ open, onOpenChange, inverted = false }: MobileMenuProps) {
   const { pathname } = useLocation();
   const current = pathname.replace(/\/+$/, '') || '/';
-  const panelRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const navigationRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
-  useLockBodyScroll(open);
+  // Opening hands focus to the first link, without letting the browser scroll
+  // the page to bring it into view.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    menu.toggleAttribute('inert', !open);
+    if (open)
+      menu.querySelector<HTMLElement>('a:not([tabindex="-1"])')?.focus({ preventScroll: true });
+  }, [open]);
 
   // Escape closes, and focus returns to the button that opened it.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onOpenChange(false);
-        triggerRef.current?.focus();
-      }
+      if (event.key !== 'Escape') return;
+      onOpenChange(false);
+      triggerRef.current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onOpenChange]);
 
+  // A press anywhere but the card and its button closes it.
   useEffect(() => {
-    panelRef.current?.toggleAttribute('inert', !open);
-  }, [open]);
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Node && navigationRef.current?.contains(target)) return;
+      onOpenChange(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open, onOpenChange]);
+
+  const close = () => onOpenChange(false);
 
   return (
-    <>
+    <div ref={navigationRef} className="mobile-navigation md:hidden">
       <button
         ref={triggerRef}
         type="button"
@@ -74,61 +101,85 @@ export function MobileMenu({ open, onOpenChange, inverted = false }: MobileMenuP
         aria-controls="mobile-menu"
         aria-label={open ? 'Close menu' : 'Open menu'}
         className={cn(
-          'tappable grid h-11 w-11 touch-manipulation place-items-center rounded-full active:scale-[0.94] motion-reduce:active:scale-100 md:hidden',
-          inverted ? 'text-white hover:bg-white/10' : 'text-navy-800 hover:bg-navy-800/8',
+          'menu-trigger tappable grid h-11 w-11 touch-manipulation place-items-center rounded-full active:scale-[0.94] motion-reduce:active:scale-100',
+          inverted ? 'text-white' : 'text-navy-800',
         )}
       >
         <MenuGlyph open={open} />
       </button>
 
-      <div
+      <nav
+        ref={menuRef}
         id="mobile-menu"
-        ref={panelRef}
-        data-open={open}
-        className={cn('menu-panel md:hidden', inverted ? 'menu-panel-dark' : 'menu-panel-light')}
+        aria-label="Mobile"
+        className={cn('mobile-menu', inverted && 'on-navy')}
+        data-state={open ? 'open' : 'closed'}
+        data-tone={inverted ? 'dark' : 'light'}
       >
-        <nav aria-label="Mobile">
-          <ul>
-            {primaryLinks.map((link) => (
-              <li key={link.path}>
-                <Link
-                  to={link.path}
-                  aria-current={current === link.path ? 'page' : undefined}
-                  onClick={() => onOpenChange(false)}
-                  className={cn(
-                    'flex min-h-13 items-center rounded-lg px-3 font-display text-[1.375rem] font-bold tracking-[-0.02em] transition-colors duration-base',
-                    inverted
-                      ? 'text-white active:bg-white/10 aria-[current]:bg-white/10'
-                      : 'text-ink-primary active:bg-navy-100 aria-[current]:bg-navy-100',
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mobile-menu__panel">
+          {/* The capsule's logo folds away while the card is open; this one
+              takes its place. A second way home beside the Home link, so it
+              stays out of the tab order and the accessibility tree. */}
+          <Link
+            to="/"
+            className="mobile-menu__logo"
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={close}
+          >
+            <Logo
+              variant={inverted ? 'mono-light' : 'brand'}
+              className="gap-2 text-[0.9375rem]"
+              markClassName="h-[1.85rem]"
+            />
+          </Link>
 
-        <div className="px-1 pb-1 pt-4">
-          <ButtonLink
-            href="/#waitlist"
-            size="lg"
-            variant={inverted ? 'accent' : 'primary'}
-            onClick={() => onOpenChange(false)}
-            className="w-full"
-          >
-            Join the iOS waitlist
-          </ButtonLink>
-          <p
-            className={cn(
-              'mt-3 text-center text-caption',
-              inverted ? 'text-navy-300' : 'text-ink-tertiary',
-            )}
-          >
-            In beta in {siteConfig.betaCities.join(' and ')}
-          </p>
+          <div className="mobile-menu__body">
+            <ul>
+              {primaryLinks.map((link) => {
+                const Icon = navIcons[link.icon];
+                const labelId = `${menuId}-${link.icon}`;
+                return (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      className="mobile-menu__link tappable"
+                      aria-current={current === link.path ? 'page' : undefined}
+                      aria-labelledby={labelId}
+                      aria-describedby={`${labelId}-hint`}
+                      onClick={close}
+                    >
+                      <span className="mobile-menu__icon">
+                        <Icon aria-hidden="true" strokeWidth={1.75} />
+                      </span>
+                      <span>
+                        <span className="mobile-menu__label" id={labelId}>
+                          {link.label}
+                        </span>
+                        <span className="mobile-menu__hint" id={`${labelId}-hint`}>
+                          {link.hint}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mobile-menu__footer">
+              <ButtonLink
+                href="/#waitlist"
+                variant={inverted ? 'accent' : 'primary'}
+                onClick={close}
+                className="h-13 w-full text-body"
+              >
+                Join the iOS waitlist
+              </ButtonLink>
+              <p className="mobile-menu__note">In beta in {siteConfig.betaCities.join(' and ')}</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </>
+      </nav>
+    </div>
   );
 }
