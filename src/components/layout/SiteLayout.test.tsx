@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -274,5 +274,69 @@ describe('SiteLayout hash scrolling', () => {
 
     expect(scrollIntoView).not.toHaveBeenCalled();
     expect(frames.pending).toBe(0);
+  });
+});
+
+describe('SiteLayout following a link to the page already showing', () => {
+  let frames: ReturnType<typeof controlFrames>;
+
+  beforeEach(() => {
+    frames = controlFrames();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const primary = () => within(screen.getByRole('navigation', { name: 'Primary' }));
+
+  it('takes the reader back to the top of the home page from Home', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    renderWithRouter(
+      <SiteLayout>
+        <Routes>
+          <Route path="/" element={<section id="hero" />} />
+        </Routes>
+      </SiteLayout>,
+    );
+    scrollTo.mockClear();
+
+    fireEvent.click(primary().getByRole('link', { name: 'Home' }));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+  });
+
+  it("does the same for any page's own link", () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    renderWithRouter(
+      <SiteLayout>
+        <Routes>
+          <Route path="/faq" element={<section id="faq" />} />
+        </Routes>
+      </SiteLayout>,
+      { initialEntries: ['/faq'] },
+    );
+    scrollTo.mockClear();
+
+    fireEvent.click(primary().getByRole('link', { name: 'FAQ' }));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds a #hash target again when its link is followed from the same address', () => {
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
+    renderWithRouter(
+      <SiteLayout>
+        <Routes>
+          <Route path="/" element={<section id="waitlist" />} />
+        </Routes>
+      </SiteLayout>,
+      { initialEntries: ['/#waitlist'] },
+    );
+    frames.advance(1);
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getAllByRole('link', { name: /join waitlist/i })[0] as HTMLElement);
+    frames.advance(1);
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
   });
 });

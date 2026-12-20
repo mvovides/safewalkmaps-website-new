@@ -23,9 +23,14 @@ const HASH_TARGET_MAX_FRAMES = 60;
 /**
  * Restores scroll position on route change, and honours a `#hash` target once
  * the new route has actually painted.
+ *
+ * Following a link to the address already showing counts as well: the router
+ * gives that navigation a new `key`, and the page starts again from its top or
+ * its `#hash`. Without it, Home on the home page, or a page's own link in the
+ * menu, would only close the menu and leave the reader where they were.
  */
 function useRouteScroll(): void {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -57,7 +62,7 @@ function useRouteScroll(): void {
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     return undefined;
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
