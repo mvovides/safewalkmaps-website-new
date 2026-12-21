@@ -3,13 +3,14 @@
 **Current state (2026-12-21).** `main` holds the "After dark" rebuild and the favicon fix. Branch
 `website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
 score, Features, About and FAQ pages; it is not merged, and passes lint, type-check,
-378 tests and a production build. What is still open before the site can replace the live one is
+389 tests and a production build. What is still open before the site can replace the live one is
 in [`before-launch.md`](before-launch.md).
 
-**Waiting on a decision:** which of the five app concepts replaces the phone mockup on the landing
-page. See [`app-concepts.md`](app-concepts.md).
+**Waiting on a decision:** which map the iOS app will use, whether the turn-by-turn screen on the
+Features page gets the new look, and whether to delete the concepts. See "Still open" in
+[`app-concepts.md`](app-concepts.md).
 
-The newest work is described last, under [One call to action, and five app concepts](#one-call-to-action-and-five-app-concepts).
+The newest work is described last, under [The chosen app screen](#the-chosen-app-screen).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -23,7 +24,7 @@ describing code that the rebuild replaced.
 | Brand marks      | Icon traced from `safewalkmaps_logo.svg`; wordmark set as live text matching the horizontal lockup, in a bundled subset of Inter ExtraBold.                                |
 | Homepage         | The opening, the hero, the map key, the two-route comparison, four feature cards and the waitlist. Real copy throughout.                                                   |
 | Motion           | No animation library. A scroll-driven opening written for this site, one reveal observer, CSS transitions. A still alternative under reduced motion.                       |
-| Product mockups  | Route picker and night navigation screens, built from DOM elements at iPhone proportions.                                                                                  |
+| Product mockups  | The main screen over a drawn 3D city, and a night navigation screen, at iPhone proportions.                                                                                |
 | Forms            | Waitlist and contact, with validation, loading, success and error states, behind a transport-agnostic service.                                                             |
 | Supporting pages | `/safety-score`, `/features`, `/about`, `/faq`, `/privacy` and `/terms`, which with `/` make the seven public routes, plus a 404 that answers with a real 404 status.      |
 | SEO              | One HTML file per page with its own title, description, canonical link and share tags. JSON-LD (`FAQPage` is in the `/faq` file itself), robots, sitemap, manifest.        |
@@ -741,8 +742,7 @@ Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
   the column on a phone and is a broad pill from 640 px up. On a phone the mockup now starts 64 px
   higher. The section it linked to is still there, and the footer still links to it.
 - **Five working concepts** for the app's main screen, at `/concepts.html` in development. They are
-  described in [`app-concepts.md`](app-concepts.md). The landing page's own mockup is unchanged
-  until one is chosen.
+  described in [`app-concepts.md`](app-concepts.md).
 - `src/concepts/` holds all of it: `town/` (the map and the three walks), `ios/` (the phone, glass,
   sheet and glyphs, in iOS points), `screens/` (one file per concept) and `showcase/` (the page).
 
@@ -760,3 +760,40 @@ contains none of the concepts.
 
 Not verified: a real iPhone. Playwright's WebKit on Windows draws neither the glass blur nor
 variable font weights, so both were only seen in Chromium.
+
+---
+
+## The chosen app screen
+
+Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
+
+The choice was Homeward's screen over Skyline's 3D city, and "Safest" as the route's name
+everywhere.
+
+- **The new screen** is in the hero and in "You pick the route" on the Safety score page.
+- **The city is drawn ahead of time.** `npm run draw:town` writes two pictures (89 and 152 kB) and
+  `src/data/townMap.ts`, which says where the walks cross them. `src/town/draw.test.ts` fails when
+  the walks and the file part ways.
+- **"Safest"** names the highest-scoring route in the opening, the comparison, the score page, the
+  FAQ and the phone. The headline and tagline still say "the safer route", which compares and is
+  not the route's name. The README has the rule.
+- **Moved:** the phone kit is in `src/components/product/ios/`, the town's rules are in `src/town/`,
+  and what the app says about each walk is in `src/data/walks.ts`. The old route picker went to
+  `src/playground/lab/`, the only page that still shows it.
+- **Inter** is now a dependency: one 48 kB file that stands in for SF Pro. Apple's own devices have
+  SF Pro and do not download it.
+
+### Verified
+
+Lint, type-check, 389 tests, and the production and playground builds.
+
+- The home and Safety score pages at 320, 390, 820, 1024 and 1440 px and at 844×390, in Chromium
+  and in Playwright's WebKit, on the production build: the phone fits its column, nothing scrolls
+  sideways, and the page's own code logs no errors.
+- Choosing a route by touch, dragging the sheet, and dragging along the ribbon, in both.
+- Reduced motion: nothing slides or fades.
+- On a processor slowed four times at 390×844, against the build from before the change: largest
+  content at 1.2 to 1.4 s (was 1.1 to 1.3 s), median frame 16.7 ms while scrolling to the phone (the
+  same), and 409 kB loaded instead of 201 kB, nearly all of it the picture and Inter.
+
+Not verified: a real iPhone.

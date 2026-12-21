@@ -1,7 +1,11 @@
 # App concepts: five directions for the main screen
 
-Working mockups of the SafeWalkMaps iOS app's main screen, made to choose a direction from. The
-landing page still shows its old mockup, and will until one of these is picked.
+Working mockups of the SafeWalkMaps iOS app's main screen, made to choose a direction from.
+
+**Chosen on 2026-12-21: 5, Homeward, over the 3D city of 4, Skyline, with the third route called
+"Safest".** That screen is `src/components/product/RouteScreen.tsx`. The hero and the "You pick the
+route" section of the Safety score page both show it. The concepts are kept here as they were
+compared.
 
 ## Open them
 
@@ -45,23 +49,25 @@ showing, so it can be bookmarked or sent.
 - The glyphs are drawn for this project and named after the SF Symbols they stand for, because
   Apple licenses SF Symbols for its own platforms and not for web pages.
 
-## Decisions to make
+## What was built from the choice
 
-1. **Which concept.** A mix is fine: "5, with the slider from 4".
-2. **"Safest" or "Safer".** The brief says Safest, so the mockups do. The rest of the site says
-   Safer, and the README asks that no route be called safe. "Safest" can be read as "safe". One
-   word should win; it is set in `walkNames` in `src/concepts/town/walks.ts`. Recommended: Safer.
-3. **Whose map the app uses.** Every control here has a native SwiftUI equivalent, but MapKit does
-   not let an app recolour Apple's map. With MapKit the app gets Apple's own light and dark maps, with
-   our routes and lit streets drawn over them. The navy map needs a map SDK that takes a custom
-   style, such as MapLibre or Mapbox. Choose this before the look of the map becomes a promise.
+- **From Homeward:** the search field with the arrival time, the three routes side by side, the
+  ribbon that names the lowest stretch, and the sheet that pulls up to say why a route scores what
+  it scores.
+- **From Skyline:** the leaning night city, the camera angle, the marker standing at home, and the
+  2D button.
+- **New in it:** street lamps and their light on the buildings; all three routes in their own
+  colours; and a camera that goes to the stretch in hand when the sheet is up.
+- **Always dark.** The example walk is at 23:41, and one look means one picture to load.
 
-## Putting the chosen one on the landing page
+The city is a picture, drawn ahead of time by `npm run draw:town` from the rules in `src/town/`. The
+routes and markers are drawn over it, so they stay sharp and can change.
 
-- Work the town out at build time. Doing it in the browser takes about a second on a phone-speed
-  processor, which is fine for a review page and not for the landing page.
-- Replace `PhoneFrame` and `RoutePickerScreen` in the hero, then look at the other places that use
-  them (`FeatureSection`, `RouteChoiceSection`), so that the site shows one app.
-- Decide on Inter. It stands in for SF Pro on devices that do not have it and adds 48 kB there.
-  Red Hat Text, which the site already loads, is the alternative.
-- Remove the concepts that were not chosen.
+## Still open
+
+1. **Whose map the app uses.** The controls have native SwiftUI equivalents, but MapKit does not let
+   an app recolour Apple's map. With MapKit the app gets Apple's own dark 3D map, with our routes
+   and lit streets drawn over it. The navy city in this mockup needs a map SDK that takes a custom
+   style, such as MapLibre or Mapbox. Decide before launch, because the hero now shows the navy one.
+2. **The turn-by-turn screen** on the Features page still has the earlier flat map and phone.
+3. **Removing the concepts.** Nothing in the site depends on `src/concepts/` or `concepts.html`.
