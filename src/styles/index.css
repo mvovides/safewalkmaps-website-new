@@ -945,6 +945,26 @@
     stroke-dashoffset: 1;
   }
 
+  /* The routes on the maps are drawn the same way, wherever a map is revealed. */
+  [data-reveal]
+    :is([data-route-layer='line'], [data-route-layer='casing'], [data-route-layer='glow']) {
+    transition: stroke-dashoffset 1300ms var(--ease-in-out-soft) 200ms;
+  }
+
+  .motion-ready
+    [data-visible='false']
+    :is([data-route-layer='line'], [data-route-layer='casing'], [data-route-layer='glow']) {
+    stroke-dashoffset: 1;
+  }
+
+  [data-reveal] [data-route-layer='flow'] {
+    transition: opacity 400ms ease 1300ms;
+  }
+
+  .motion-ready [data-visible='false'] [data-route-layer='flow'] {
+    opacity: 0;
+  }
+
   [data-grow] {
     transform-origin: 0 100%;
     transition: transform 640ms var(--ease-out-quint) var(--play, 0ms);
