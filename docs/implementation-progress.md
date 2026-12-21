@@ -1,12 +1,13 @@
 # Implementation progress
 
-**Current state (2026-12-20).** `main` holds the "After dark" rebuild and the favicon fix. Branch
-`website-improvement` reworks the phone navigation and adds a Home item; it is not merged or
-pushed, and passes lint, type-check, 321 tests and a production build. What is still open before
-the site can replace the live one is in [`before-launch.md`](before-launch.md).
+**Current state (2026-12-21).** `main` holds the "After dark" rebuild and the favicon fix. Branch
+`website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
+score, Features, About and FAQ pages; it is not merged or pushed, and passes lint, type-check,
+346 tests and a production build. What is still open before the site can replace the live one is
+in [`before-launch.md`](before-launch.md).
 
 The newest work is described last, under
-[Phone navigation, after testing on a phone](#phone-navigation-after-testing-on-a-phone).
+[The pages behind the home page](#the-pages-behind-the-home-page).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -649,10 +650,81 @@ in Chromium), momentum scrolling, and the toolbars sliding away while the header
 ### Known issues
 
 - Two tests in `src/App.test.tsx`, "arms the scroll reveals" and "marks every reveal element
-  visible", sometimes time out when the whole suite runs. The same happens on `main`, and they
-  were left alone.
+  visible", sometimes timed out when the whole suite ran. Fixed in the pass below: they waited
+  one second for source that can take longer to compile while the other tests are running.
 - On a Windows checkout with `core.autocrlf=true`, `npm run format:check` flags almost every
   file, because the working copies have CRLF line endings. The stored files use LF. With
   `--end-of-line auto`, only `Logo.tsx`, `SafetyScoreRing.tsx` and `web3forms.ts` fail, as before.
 - `feature/home-nav-and-light-safety-score`, an older branch that was never merged, adds its own
   Home item. This branch supersedes that part of it.
+
+---
+
+## The pages behind the home page
+
+Branch: `website-improvement`. 2026-12-21. Not merged or pushed.
+
+The brief: bring Safety score, Features, About and FAQ up to the standard of the home page,
+phones first, with quick page changes and a character for each page inside one design.
+
+### Shared
+
+- **Page changes cross-fade** in 260 ms, from either navigation. `src/hooks/useShownLocation.ts`
+  loads the next page before it swaps, so there is no blank frame, and the header holds still.
+  Back and forward, reduced motion, and links within a page change at once. Browsers without view
+  transitions fade the new page in.
+- **Reveals gained parts.** Inside any revealed block a line can draw itself (`data-draw`), a bar
+  can grow (`data-grow`) and a lamp can come on (`data-light`), in an order set by `--play`. It is
+  still one observer and CSS transitions, with no animation library.
+- **New shared pieces:** `IconTile` (the phone menu's icon tile), `JumpLinks` (the parts of a page
+  as a row of icons), `DaySheet` (the white sheet over a night section, from the home page).
+- **`ClosingSection`** ends in a small drawing of a walk to a lit door, and takes a `next` link, so
+  each page leads on: score to features, features to questions, questions to score.
+
+### Page by page
+
+- **Safety score: how it is worked out.** The ring draws and gives its reasons. Two walks are shown
+  stretch by stretch, so a good average cannot hide a bad street. The five signals sit beside a
+  map that follows the reading. On phones the route picker leads, with the figures under it.
+- **Features: a night with the app.** Links to each feature, drawings that play, a report to file
+  in the page (nothing is sent, and it says so), and the five situations on one strip of sky from
+  dusk to first light. The SOS warning is unchanged in wording and now has an icon.
+- **About: where this is going.** The plan is a walk: lit streets for the beta, dotted lines through
+  dark ones for what comes next. The privacy drawing shows a trail that closes up behind the
+  walker. The contact form offers first words for a question, a bug or a city. They go in the
+  message box in plain sight, never replace typed text, and are not accepted as a message alone.
+- **FAQ: straight answers.** "Does a high Safety Score mean a route is safe?" is answered outright
+  with a very large "No,". The rest are in three groups. Questions open one by one, so opening one
+  never moves another. `/faq#cost` opens that question. Answers keep their wording; the structured
+  data follows the new order.
+
+### Fixed on the way
+
+- "See how it works" on the home page landed with a dark header over the white sheet.
+- The phone mockup's lower corners showed square in Chromium inside a rounded sheet.
+- The two tests that sometimes timed out, described under Known issues above.
+
+### Verified
+
+Lint, type-check, 346 tests, and the production and playground builds. On the production build:
+
+- All five pages at 320, 390, 820 and 1440 px in Chromium, and 390 and 820 px in Playwright's
+  WebKit: no sideways scrolling, no content left hidden, no console errors. The four pages were
+  also looked at by eye at these widths and at 1024 px.
+- Page changes through both navigations: the new page is in place 40 to 75 ms after the press in
+  Chromium and 60 to 120 ms in WebKit, and the fade is over within 0.6 s.
+- Scrolling each page at phone size with the processor slowed four times: median frame 16.7 ms, no
+  long tasks. The worst frame on the four pages was 39 ms.
+- Reduced motion: everything is shown at once and nothing keeps moving.
+- Keyboard: every stop is on screen with a visible focus ring.
+- axe at 390 and 1440 px: one finding, the contrast of the green in the logo's wordmark, which is
+  the brand's own and was there before.
+
+Not verified: a real iPhone. See section 6 of `before-launch.md`.
+
+### Worth knowing
+
+- Phone page lengths, in screens: Safety score 8.9 (was 7.8), Features 7.6 (was 6.8), About 5.4,
+  FAQ 4.8.
+- The route buttons inside the phone mockup are small, as they were. On phones the same choice is
+  offered by full-size tabs beside it.
