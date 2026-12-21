@@ -1,0 +1,68 @@
+/* The map in the app, in iOS points like the rest of the kit (see ios/ios.css). */
+
+.town-picture,
+.town-routes {
+  position: absolute;
+  max-width: none;
+}
+
+/* The far end of the town goes into the dark, where the search field and the clock are. */
+.town-distance {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 250px;
+  background: linear-gradient(#071c3b, rgb(7 28 59 / 0.82) 35%, transparent);
+  pointer-events: none;
+}
+
+/* Everything that lies on the ground is seen at the camera's angle, so it is wider than high. */
+.town-here {
+  position: absolute;
+  top: -9px;
+  left: -13px;
+  width: 26px;
+  height: 18px;
+  border: 3.5px solid #fff;
+  border-radius: 50%;
+  background: #2f7bf0;
+  box-shadow:
+    0 0 0 9px rgb(47 123 240 / 0.24),
+    0 3px 8px rgb(4 14 32 / 0.5);
+}
+
+/* A marker on a stalk, standing at the end of the walk. */
+.town-home {
+  position: absolute;
+  bottom: 24px;
+  left: -21px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  color: #43e68d;
+  background: #062a5e;
+  box-shadow: 0 6px 18px rgb(4 14 32 / 0.45);
+  transition: opacity 260ms ease-out;
+}
+.town-home[data-hidden] {
+  opacity: 0;
+}
+.town-home::after {
+  position: absolute;
+  top: calc(100% + 2.5px);
+  left: 50%;
+  width: 3px;
+  height: 22px;
+  margin-left: -1.5px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(#fff, rgb(255 255 255 / 0.55));
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-home {
+    transition: none;
+  }
+}

@@ -5,6 +5,16 @@
    as one, so 17px in this file is 17pt in SwiftUI. The names follow SwiftUI's own.
    =========================================================================== */
 
+/* Stands in for SF Pro, which only Apple's own devices have. Those never download it. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
 .ios-device-box {
   position: relative;
   width: 100%;
@@ -29,6 +39,16 @@
     inset 0 0 0 4.5px #1c2432,
     inset 0 2px 2px 3px rgb(255 255 255 / 0.32),
     0 0 0 0.5px rgb(8 20 40 / 0.6);
+}
+
+/* A browser too old to divide lengths draws the phone for a column 20rem wide. */
+@supports not (transform: scale(tan(atan2(1px, 1px)))) {
+  .ios-device-box {
+    overflow: hidden;
+  }
+  .ios-device {
+    transform: scale(0.76);
+  }
 }
 
 .ios-button {
