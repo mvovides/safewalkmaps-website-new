@@ -67,14 +67,16 @@ export function HeroSection() {
               the streets are. You see how they compare, and why.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/#waitlist" size="lg" variant="accent">
-                Join the iOS waitlist
-              </ButtonLink>
-              <ButtonLink href="#how-it-works" size="lg" variant="inverse">
-                See how it works
-              </ButtonLink>
-            </div>
+            {/* One action, so it carries the width that two used to share: the whole
+                column on a phone, a broad pill from there up. */}
+            <ButtonLink
+              href="/#waitlist"
+              size="lg"
+              variant="accent"
+              className="mt-10 w-full sm:w-auto sm:min-w-[17.5rem]"
+            >
+              Join the iOS waitlist
+            </ButtonLink>
           </div>
 
           <div className="grid justify-items-center gap-5">
