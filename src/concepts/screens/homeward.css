@@ -1,0 +1,195 @@
+.home-top {
+  position: absolute;
+  z-index: 6;
+  top: 65px;
+  right: 14px;
+  left: 14px;
+}
+.home-search {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px 0 16px;
+  border-radius: 25px;
+}
+.home-arrive {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-controls {
+  position: absolute;
+  z-index: 5;
+  right: 14px;
+  bottom: 306px;
+  display: flex;
+  width: 46px;
+  height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 23px;
+}
+
+/* A ring on the line, over the stretch the caption is about. */
+.home-marker {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border: 5px solid;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(4 14 32 / 0.4);
+}
+
+.home-walks {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 12px;
+}
+.home-walks button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 0 11px 14px;
+  text-align: left;
+}
+.home-name {
+  color: var(--ios-secondary);
+}
+.home-walks button[aria-pressed='true'] .home-name {
+  color: var(--ios-label);
+}
+.home-minutes {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.home-minutes .t-figure {
+  font-size: 34px;
+  line-height: 38px;
+}
+.home-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.home-highlight {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  padding: 0 2px;
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.home-highlight > span {
+  display: block;
+  height: 100%;
+  border: 2px solid;
+  border-radius: 22px;
+  background: var(--ios-fill);
+  transition: border-color 260ms ease-out;
+}
+
+.home-walk {
+  flex: none;
+  padding: 12px 20px 0;
+}
+.home-strip {
+  position: relative;
+  display: flex;
+  height: 12px;
+  align-items: center;
+  gap: 2px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+/* The ribbon is thin; the finger gets a full-height target around it. */
+.home-strip::before {
+  position: absolute;
+  inset: -16px 0;
+  content: '';
+}
+.home-strip span {
+  height: 6px;
+  flex: 1;
+  border-radius: 2px;
+  transition: height 180ms ease-out;
+}
+.home-strip span:first-child {
+  border-radius: 4px 2px 2px 4px;
+}
+.home-strip span:last-child {
+  border-radius: 2px 4px 4px 2px;
+}
+/* Thinner where the score is low, so colour is never the only sign. */
+.home-strip span[data-band='low'] {
+  height: 3px;
+}
+.home-strip span[data-picked] {
+  height: 12px;
+}
+.home-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 5px;
+}
+.home-stretch-score {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-why {
+  padding: 18px 20px 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 260ms ease-out,
+    visibility 260ms;
+}
+.home-why[data-shown] {
+  opacity: 1;
+  visibility: visible;
+}
+.home-why ul {
+  margin: 6px 0 8px;
+}
+.home-why li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.home-why li svg {
+  color: var(--ios-tint-text);
+}
+.home-why li[data-tone='minus'] svg {
+  color: var(--ios-tertiary);
+}
+.home-why li[data-tone='flag'] svg {
+  color: var(--ios-warn-text);
+}
+
+.home-start {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  left: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-highlight,
+  .home-highlight > span,
+  .home-strip span,
+  .home-why {
+    transition: none;
+  }
+}
