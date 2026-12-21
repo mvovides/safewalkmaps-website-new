@@ -51,10 +51,11 @@
 }
 .town-home::after {
   position: absolute;
-  top: calc(100% + 2.5px);
+  /* Starts under the ring, so no gap shows between the two at any scale. */
+  top: calc(100% + 1px);
   left: 50%;
   width: 3px;
-  height: 22px;
+  height: 23.5px;
   margin-left: -1.5px;
   border-radius: 0 0 2px 2px;
   background: linear-gradient(#fff, rgb(255 255 255 / 0.55));
