@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"*.{ts,js,json,md}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
-    "og": "node scripts/generate-og-image.mjs"
+    "og": "node scripts/generate-og-image.mjs",
+    "draw:town": "node scripts/draw-town.mjs"
   },
   "dependencies": {
     "@fontsource-variable/red-hat-display": "^5.3.1",

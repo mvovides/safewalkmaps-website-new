@@ -111,6 +111,26 @@ export function fillet(line: readonly Point[], radius: number): Point[] {
   return result;
 }
 
+/** The same line with the points that do not change its shape left out (Ramer–Douglas–Peucker). */
+export function simplify(line: readonly Point[], tolerance: number): Point[] {
+  const first = line[0]!;
+  const last = line[line.length - 1]!;
+  let furthest = 0;
+  let split = 0;
+  for (let index = 1; index < line.length - 1; index += 1) {
+    const off = distanceToSegment(line[index]!, first, last);
+    if (off > furthest) {
+      furthest = off;
+      split = index;
+    }
+  }
+  if (furthest <= tolerance) return [first, last];
+  return [
+    ...simplify(line.slice(0, split + 1), tolerance).slice(0, -1),
+    ...simplify(line.slice(split), tolerance),
+  ];
+}
+
 const round = (value: number) => Math.round(value * 10) / 10;
 
 export function toPath(line: readonly Point[], closed = false): string {
