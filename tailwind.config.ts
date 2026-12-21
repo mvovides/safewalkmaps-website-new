@@ -50,7 +50,9 @@ const steps = (family: string, list: readonly string[]) =>
  * or built, so production CSS never carries playground-only utilities.
  */
 const playgroundContent =
-  process.env.PLAYGROUND === '1' ? ['./playground.html', './src/playground/**/*.{ts,tsx}'] : [];
+  process.env.PLAYGROUND === '1'
+    ? ['./playground.html', './concepts.html', './src/{playground,concepts}/**/*.{ts,tsx}']
+    : [];
 
 const config: Config = {
   content: [

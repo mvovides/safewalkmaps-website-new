@@ -12,9 +12,10 @@ export default defineConfig(({ command, mode }) => {
   const playgroundBuild = mode === 'playground';
 
   // Tailwind's config is loaded by PostCSS inside this same process and reads
-  // this flag to decide whether to scan the playground sources. The dev server
-  // always serves the playground; `vite build` never includes it unless asked
-  // for with `--mode playground`, which also writes to its own directory.
+  // this flag to decide whether to scan the sources of the two review pages, the
+  // playground and the app concepts. The dev server always serves both; `vite
+  // build` never includes them unless asked for with `--mode playground`, which
+  // also writes to its own directory.
   process.env.PLAYGROUND = command === 'serve' || playgroundBuild ? '1' : '';
 
   return {
@@ -37,7 +38,10 @@ export default defineConfig(({ command, mode }) => {
       sourcemap: false,
       outDir: playgroundBuild ? 'dist-playground' : 'dist',
       rollupOptions: {
-        input: here(playgroundBuild ? './playground.html' : './index.html'),
+        // The playground build carries both review pages; the site build carries neither.
+        input: playgroundBuild
+          ? { playground: here('./playground.html'), concepts: here('./concepts.html') }
+          : here('./index.html'),
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
