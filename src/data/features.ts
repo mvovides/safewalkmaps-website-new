@@ -52,7 +52,7 @@ export const BETA_NOTE =
   'We are still building all of this, and trying it out in our beta in London and Sheffield.';
 
 export type Scenario = {
-  id: string;
+  id: 'new-city' | 'dinner' | 'station' | 'library' | 'shift';
   title: string;
   time: string;
   body: string;
