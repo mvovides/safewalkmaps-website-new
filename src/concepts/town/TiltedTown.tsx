@@ -170,7 +170,8 @@ const Scenery = memo(function Scenery({ look }: { look: Look }) {
             <path d={paths.local} stroke={colour.road} strokeWidth={4 * size} />
             <path d={paths.main} stroke={colour.road} strokeWidth={8 * size} />
             {night && (
-              <g stroke="var(--lamp)">
+              // Square ends: round ones would overlap where two depths meet, and show.
+              <g stroke="var(--lamp)" strokeLinecap="butt">
                 <path d={paths.main} strokeWidth={24 * size} strokeOpacity={0.06} />
                 <path d={paths.main} strokeWidth={10 * size} strokeOpacity={0.16} />
                 <path d={paths.main} strokeWidth={5 * size} strokeOpacity={0.3} />
