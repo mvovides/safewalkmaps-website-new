@@ -82,4 +82,32 @@ describe('contact form', () => {
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveFocus());
   });
+
+  it('starts the message for you, without writing over what is there', async () => {
+    renderWithRouter(<ContactSection />);
+    const message = screen.getByRole('textbox', { name: 'Message' });
+
+    await userEvent.click(screen.getByRole('button', { name: 'City' }));
+    expect(message).toHaveFocus();
+    expect(message).toHaveValue('Please come to ');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Bug' }));
+    expect(message).toHaveValue('Something went wrong when ');
+
+    await userEvent.type(message, 'I opened the map');
+    await userEvent.click(screen.getByRole('button', { name: 'City' }));
+    expect(message).toHaveValue('Something went wrong when I opened the map');
+  });
+
+  it('does not send a starter nobody finished', async () => {
+    renderWithRouter(<ContactSection />);
+    await userEvent.type(email(), 'a@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Question' }));
+    await userEvent.click(submit());
+
+    expect(sendContactMessage).not.toHaveBeenCalled();
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAccessibleDescription(
+      /add a message/i,
+    );
+  });
 });
