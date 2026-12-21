@@ -1,0 +1,60 @@
+/**
+ * The plan as a walk. On a phone it runs down the side of the stages, one fixed
+ * row each so the stops in the drawing meet their words. From 700px it runs
+ * across, over three equal columns.
+ */
+.roadmap {
+  --row: 8rem;
+
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+
+.roadmap__art {
+  display: block;
+  width: 100%;
+  /* The streets carry on past the drawing; the section clips them. */
+  overflow: visible;
+}
+
+.roadmap__art--down {
+  height: calc(3 * var(--row));
+}
+
+.roadmap__art--across {
+  display: none;
+}
+
+.roadmap__stages {
+  /* Above the streets that fade out behind the words. */
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, var(--row));
+  /* Lines the first line of each stage up with its stop. */
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 700px) {
+  .roadmap {
+    display: block;
+  }
+
+  .roadmap__art--down {
+    display: none;
+  }
+
+  .roadmap__art--across {
+    display: block;
+  }
+
+  .roadmap__stages {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 0;
+  }
+
+  .roadmap__stages > li {
+    padding-right: 2rem;
+  }
+}
