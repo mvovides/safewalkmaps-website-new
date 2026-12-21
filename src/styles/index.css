@@ -843,6 +843,24 @@
 }
 
 /* ===========================================================================
+   Page transitions
+
+   Following a link to another page cross-fades to it (see lib/crossFade.ts).
+   Both pictures share one curve and one duration on purpose: whatever is the
+   same in both, the header above all, then holds steady instead of dipping.
+   The new page is live underneath, so it takes taps from the first frame.
+   =========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* ===========================================================================
    Scroll reveal system
 
    Elements opt in with `data-reveal`. A single IntersectionObserver
