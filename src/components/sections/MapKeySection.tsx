@@ -27,7 +27,7 @@ export function MapKeySection({ id, title, lede }: MapKeySectionProps) {
 
   return (
     // The section's own top padding clears the navigation.
-    <Section id={id} className="scroll-mt-0">
+    <Section id={id}>
       <SectionHeading title={title} lede={lede} />
 
       <div className="mt-10 grid gap-6 min-[1000px]:mt-14 min-[1000px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] min-[1000px]:gap-14">

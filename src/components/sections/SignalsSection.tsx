@@ -49,7 +49,7 @@ export function SignalsSection() {
   const active = pointed ?? reached;
 
   return (
-    <Section id="signals" className="scroll-mt-0">
+    <Section id="signals">
       <SectionHeading
         reveal
         title="Five things go into it."
