@@ -41,7 +41,7 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
   }, [measure]);
 
   return (
-    <div className="border-b border-line last:border-b-0">
+    <div id={item.id} className="accordion-row">
       <Heading>
         <button
           id={buttonId}
@@ -49,18 +49,16 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="tappable group flex w-full touch-manipulation items-center justify-between gap-6 py-6 text-left hover:text-navy-700 active:opacity-70 sm:py-7"
+          className="group flex w-full touch-manipulation items-center justify-between gap-5 px-5 py-5 text-left transition-colors duration-base focus-visible:rounded-3xl focus-visible:outline-offset-[-5px] active:bg-navy-800/5 sm:px-7 sm:py-6"
         >
-          <span className="text-body-lg font-semibold text-ink-primary group-hover:text-navy-700">
-            {item.question}
-          </span>
+          <span className="text-body-lg font-semibold text-ink-primary">{item.question}</span>
           <span
             aria-hidden="true"
             className={cn(
-              'grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-navy-700 transition-all duration-spring-snappy ease-spring',
+              'grid h-8 w-8 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-spring-snappy ease-spring',
               open
-                ? 'rotate-[135deg] border-green-500 bg-green-500 text-navy-900'
-                : 'group-hover:border-navy-300 group-hover:bg-navy-50',
+                ? 'rotate-[135deg] bg-green-500 text-navy-900'
+                : 'bg-surface text-navy-700 group-hover:bg-navy-100',
             )}
           >
             <Plus className="h-4 w-4" strokeWidth={2.25} />
@@ -77,7 +75,11 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
         <div
           ref={panelRef}
           aria-hidden={!open}
-          className="max-w-prose-lg space-y-4 pb-7 pr-10 text-ink-secondary"
+          className={cn(
+            'max-w-prose-lg space-y-4 px-5 pb-6 text-ink-secondary transition-opacity sm:px-7 sm:pb-7',
+            // The words wait for the panel to make room, and leave before it closes.
+            open ? 'opacity-100 delay-100 duration-slow' : 'opacity-0 duration-fast',
+          )}
         >
           {item.answer.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -91,18 +93,18 @@ function AccordionRow({ item, open, onToggle, headingLevel: Heading }: RowProps)
 export type AccordionProps = {
   items: AccordionItem[];
   className?: string;
-  /** Id of the item open on first render. */
-  defaultOpenId?: string;
-  /**
-   * Heading level wrapping each question. The default suits an accordion
-   * inside a section that has its own `h2`; when the page's `h1` sits directly
-   * above the accordion, pass `h2` so the outline does not skip a level.
-   */
-  headingLevel?: 'h2' | 'h3';
+  /** Id of an item to open: on first render, and again whenever it changes. */
+  openId?: string;
+  /** Heading level wrapping each question: one below the title over the list. */
+  headingLevel?: 'h2' | 'h3' | 'h4';
 };
 
 /**
- * Single-open accordion.
+ * A list of questions that open in place.
+ *
+ * Each one opens and closes on its own. Closing the last one when the next is
+ * opened would move the question just tapped, which on a phone can carry it off
+ * the screen.
  *
  * The panel stays mounted so the height transition can run (a transition
  * cannot start from `display: none`), and the answer is marked `aria-hidden`
@@ -110,23 +112,29 @@ export type AccordionProps = {
  * Answers are non-interactive prose, so nothing focusable is left in the
  * collapsed panel.
  */
-export function Accordion({
-  items,
-  className,
-  defaultOpenId,
-  headingLevel = 'h3',
-}: AccordionProps) {
-  const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
+export function Accordion({ items, className, openId, headingLevel = 'h3' }: AccordionProps) {
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(openId ? [openId] : []));
+
+  useEffect(() => {
+    if (openId) setOpen((current) => new Set(current).add(openId));
+  }, [openId]);
+
+  const toggle = (id: string) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
 
   return (
-    <div className={className}>
+    <div className={cn('overflow-hidden rounded-3xl bg-surface-secondary', className)}>
       {items.map((item) => (
         <AccordionRow
           key={item.id}
           item={item}
-          open={openId === item.id}
+          open={open.has(item.id)}
           headingLevel={headingLevel}
-          onToggle={() => setOpenId((current) => (current === item.id ? null : item.id))}
+          onToggle={() => toggle(item.id)}
         />
       ))}
     </div>

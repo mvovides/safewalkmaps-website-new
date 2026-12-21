@@ -776,6 +776,17 @@
     }
   }
 
+  /* Questions in one list, as on an iPhone: the line between two starts where the words do. */
+  .accordion-row + .accordion-row > :first-child {
+    background: linear-gradient(var(--color-line), var(--color-line)) 1.25rem 0 / 100% 1px no-repeat;
+  }
+
+  @media (min-width: 640px) {
+    .accordion-row + .accordion-row > :first-child {
+      background-position-x: 1.75rem;
+    }
+  }
+
   /* One lamp, lit in the lower corner of a night-time panel. */
   .lamp-card {
     background:
