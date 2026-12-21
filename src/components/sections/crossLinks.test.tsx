@@ -32,6 +32,19 @@ describe('waitlist cross-links', () => {
     },
   );
 
+  it('offers a page to go on to beside the waitlist, only when it is given one', () => {
+    const { unmount } = renderWithRouter(<ClosingSection />);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    unmount();
+
+    renderWithRouter(<ClosingSection next={{ label: 'See the features', href: '/features' }} />);
+    expect(screen.getByRole('link', { name: 'See the features' })).toHaveAttribute(
+      'href',
+      '/features',
+    );
+    expect(waitlistLink()).toHaveAttribute('href', '/#waitlist');
+  });
+
   it('leaves the hero secondary link on the page it renders on', () => {
     renderWithRouter(<HeroSection />);
     const secondary = screen.getByRole('link', { name: /see how it works/i });

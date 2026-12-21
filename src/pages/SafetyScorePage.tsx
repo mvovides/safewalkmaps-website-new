@@ -15,7 +15,7 @@ export function SafetyScorePage() {
       <DaySheet>
         <SignalsSection />
         <RouteChoiceSection />
-        <ClosingSection />
+        <ClosingSection next={{ label: 'See the features', href: '/features' }} />
       </DaySheet>
     </>
   );
