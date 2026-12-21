@@ -2,7 +2,6 @@ import { CityMap } from '@/components/illustrations/CityMap';
 import { ComparisonMap } from '@/components/illustrations/ComparisonMap';
 import { NavigationScreen } from '@/components/product/NavigationScreen';
 import { PhoneFrame } from '@/components/product/PhoneFrame';
-import { RoutePickerScreen } from '@/components/product/RoutePickerScreen';
 import { ButtonLink } from '@/components/ui/Button';
 import { StatusPill } from '@/components/ui/Chip';
 import { ILLUSTRATIVE_NOTE } from '@/data/city';
@@ -12,6 +11,7 @@ import type { ThemeConfig } from '@/theme/config';
 import { headlines, toneCaptions } from '../content';
 import { LabSection } from './LabSection';
 import { cardClasses, labButtonProps } from './labStyles';
+import { RoutePickerScreen } from './RoutePickerScreen';
 
 export function LabHero({ config }: { config: ThemeConfig }) {
   const layout = config.components.hero.layout;
