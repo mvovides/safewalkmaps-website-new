@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import { PhoneFrame } from '@/components/product/PhoneFrame';
-import { RoutePickerScreen } from '@/components/product/RoutePickerScreen';
+import { Device } from '@/components/product/ios/Device';
+import { RouteScreen } from '@/components/product/RouteScreen';
 import { ButtonLink } from '@/components/ui/Button';
 import { defaultRouteKey, ILLUSTRATIVE_NOTE, type RouteKey } from '@/data/city';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -82,15 +82,14 @@ export function HeroSection() {
           <div className="grid justify-items-center gap-5">
             <div
               data-hero="phone"
-              className="w-full max-w-[19.5rem] rounded-phone shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_0_7rem_-1rem_rgb(255_200_115/0.34)]"
+              className="w-full max-w-[20.5rem] rounded-device shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_0_7rem_-1rem_rgb(255_200_115/0.34)]"
             >
-              <PhoneFrame
-                interactive
-                darkScreen
-                label="Example of the route picker. Choose a route to compare it."
+              <Device
+                look="night"
+                label="Example of the app’s main screen. Choose a route to compare it."
               >
-                <RoutePickerScreen activeRoute={route} onSelect={setRoute} mapTone="night" />
-              </PhoneFrame>
+                <RouteScreen route={route} onRouteChange={setRoute} />
+              </Device>
             </div>
             <p className="max-w-[19.5rem] text-center text-caption text-navy-300">
               {ILLUSTRATIVE_NOTE}
