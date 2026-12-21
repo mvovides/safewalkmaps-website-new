@@ -36,6 +36,8 @@ export function JumpLinks({ links, label, className }: JumpLinksProps) {
               className={cn(
                 'jump-link tappable flex touch-manipulation flex-col items-center gap-2 rounded-xl px-1 py-2 text-caption font-semibold text-ink-primary',
                 'active:scale-[0.95] motion-reduce:active:scale-100',
+                // Five labels side by side on the smallest phones.
+                'max-[359px]:px-0 max-[359px]:text-[0.6875rem]',
                 'sm:flex-row sm:gap-3 sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:text-body-sm',
               )}
             >
