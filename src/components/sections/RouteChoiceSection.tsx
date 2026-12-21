@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { AnimatedCounter } from '@/components/animations/AnimatedCounter';
 import { Section, SectionHeading } from '@/components/layout/Section';
-import { PhoneFrame } from '@/components/product/PhoneFrame';
-import { RoutePickerScreen } from '@/components/product/RoutePickerScreen';
+import { Device } from '@/components/product/ios/Device';
+import { RouteScreen } from '@/components/product/RouteScreen';
 import { Chip } from '@/components/ui/Chip';
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
 import {
@@ -142,16 +142,16 @@ export function RouteChoiceSection() {
 
         {/* The live phone. */}
         <div
-          className="order-1 mx-auto mt-9 w-full max-w-[17.5rem] min-[900px]:order-none min-[900px]:col-start-2 min-[900px]:row-span-4 min-[900px]:row-start-1 min-[900px]:mt-0 min-[900px]:max-w-[20.5rem]"
+          className="order-1 mx-auto mt-9 w-full max-w-[19.5rem] min-[900px]:order-none min-[900px]:col-start-2 min-[900px]:row-span-4 min-[900px]:row-start-1 min-[900px]:mt-0 min-[900px]:max-w-[20.5rem]"
           data-reveal="scale"
         >
-          <PhoneFrame
-            interactive
-            elevation="soft"
+          <Device
+            look="night"
+            className="rounded-device shadow-phone-sm"
             label={`SafeWalkMaps showing the ${route.name.toLowerCase()} route: ${route.minutes} minutes, safety score ${route.safetyScore}.`}
           >
-            <RoutePickerScreen activeRoute={selected} onSelect={setSelected} />
-          </PhoneFrame>
+            <RouteScreen route={selected} onRouteChange={setSelected} />
+          </Device>
         </div>
       </div>
     </Section>
