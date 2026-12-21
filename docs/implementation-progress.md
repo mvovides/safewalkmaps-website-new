@@ -2,7 +2,7 @@
 
 **Current state (2026-12-21).** `main` holds the "After dark" rebuild and the favicon fix. Branch
 `website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
-score, Features, About and FAQ pages; it is not merged or pushed, and passes lint, type-check,
+score, Features, About and FAQ pages; it is not merged, and passes lint, type-check,
 346 tests and a production build. What is still open before the site can replace the live one is
 in [`before-launch.md`](before-launch.md).
 
@@ -662,7 +662,7 @@ in Chromium), momentum scrolling, and the toolbars sliding away while the header
 
 ## The pages behind the home page
 
-Branch: `website-improvement`. 2026-12-21. Not merged or pushed.
+Branch: `website-improvement`. 2026-12-21. Not merged. GitHub has this branch up to the navigation work before it.
 
 The brief: bring Safety score, Features, About and FAQ up to the standard of the home page,
 phones first, with quick page changes and a character for each page inside one design.
