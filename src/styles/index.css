@@ -670,9 +670,12 @@
     background: rgb(255 255 255 / 0.07);
   }
 
-  /* A small tile for each icon, lit green for the page you are on. */
+  /* A small tile for an icon, lit green to mark one out. The phone menu's icons
+     and `IconTile` are the same tile. */
+  .icon-tile,
   .mobile-menu__icon {
     display: grid;
+    flex: none;
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
@@ -685,6 +688,7 @@
     transition: color var(--duration-base) var(--ease-out-expo);
   }
 
+  .on-navy .icon-tile,
   .mobile-menu[data-tone='dark'] .mobile-menu__icon {
     color: rgb(var(--color-navy-200));
     background: linear-gradient(rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.04));
@@ -693,14 +697,17 @@
       inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
 
+  .icon-tile[data-lit],
   .mobile-menu__link[aria-current='page'] .mobile-menu__icon {
     color: rgb(var(--color-green-800));
   }
 
+  .on-navy .icon-tile[data-lit],
   .mobile-menu[data-tone='dark'] .mobile-menu__link[aria-current='page'] .mobile-menu__icon {
     color: rgb(var(--color-green-400));
   }
 
+  .icon-tile svg,
   .mobile-menu__icon svg {
     width: 1.25rem;
     height: 1.25rem;
@@ -884,6 +891,7 @@
       opacity var(--duration-spring) var(--ease-spring),
       transform var(--duration-spring) var(--ease-spring),
       clip-path var(--duration-spring) var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
   .motion-ready [data-reveal][data-visible='false'] {
@@ -903,6 +911,55 @@
 
   .motion-ready [data-reveal='scale'][data-visible='false'] {
     transform: translate3d(0, calc(1.75rem * var(--reveal-scale)), 0) scale(0.975);
+  }
+
+  [data-word] {
+    display: inline-block;
+    transition:
+      opacity var(--duration-spring) var(--ease-spring),
+      transform var(--duration-spring) var(--ease-spring);
+    transition-delay: calc(90ms + var(--word) * 32ms);
+  }
+
+  .motion-ready [data-visible='false'] > * > [data-word] {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+
+  /**
+   * Parts of a drawing that play when the reveal around them does: a route
+   * draws itself, a bar grows from its foot, a lamp comes on. `--play` puts
+   * them in order. Everything is drawn in full until the reveals are armed.
+   *
+   * A drawn path needs `pathLength={1}` and `strokeDasharray="1"`.
+   */
+  [data-draw] {
+    transition: stroke-dashoffset 1100ms var(--ease-in-out-soft) var(--play, 0ms);
+  }
+
+  .motion-ready [data-visible='false'] :is([data-draw], [data-score-arc]) {
+    stroke-dashoffset: 1;
+  }
+
+  [data-grow] {
+    transform-origin: 0 100%;
+    transition: transform 640ms var(--ease-out-quint) var(--play, 0ms);
+  }
+
+  .motion-ready [data-visible='false'] [data-grow='up'] {
+    transform: scaleY(0);
+  }
+
+  .motion-ready [data-visible='false'] [data-grow='across'] {
+    transform: scaleX(0);
+  }
+
+  [data-light] {
+    transition: opacity 520ms ease var(--play, 0ms);
+  }
+
+  .motion-ready [data-visible='false'] [data-light] {
+    opacity: 0;
   }
 
   .motion-ready [data-reveal='mask'][data-visible='false'] {
@@ -996,6 +1053,15 @@
     [data-reveal-stagger] > *:nth-child(n + 6) {
       transition-delay: 225ms;
     }
+  }
+
+  /* `still` stays put and only tells the parts inside it to play. `words` hands
+     the movement to its words. After the phone rules above, which would
+     otherwise move both. */
+  .motion-ready [data-reveal='still'][data-visible='false'],
+  .motion-ready [data-reveal='words'][data-visible='false'] {
+    opacity: 1;
+    transform: none;
   }
 
   /**

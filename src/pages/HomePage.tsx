@@ -1,3 +1,4 @@
+import { DaySheet } from '@/components/layout/DaySheet';
 import { CompareSection } from '@/components/sections/CompareSection';
 import { FeatureCardsSection } from '@/components/sections/FeatureCardsSection';
 import { HeroSection } from '@/components/sections/hero/HeroSection';
@@ -19,8 +20,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      {/* The day after: a sheet that slides up over the night. */}
-      <div className="relative z-[3] -mt-10 overflow-clip rounded-t-[2.5rem] bg-surface">
+      <DaySheet>
         <MapKeySection
           id="how-it-works"
           title="How to read a safety score"
@@ -29,7 +29,7 @@ export function HomePage() {
         <CompareSection />
         <FeatureCardsSection />
         <WaitlistSection />
-      </div>
+      </DaySheet>
     </>
   );
 }
