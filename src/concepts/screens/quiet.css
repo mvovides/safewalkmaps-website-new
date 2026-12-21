@@ -1,0 +1,116 @@
+.quiet-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px 7px;
+  border-radius: 15px;
+  color: var(--ios-label);
+  background: var(--ios-raised);
+  box-shadow: 0 4px 14px rgb(8 32 63 / 0.2);
+  white-space: nowrap;
+}
+.quiet-label .t-caption {
+  color: var(--ios-secondary);
+}
+/* The tail that ties a label to its line. */
+.quiet-label::before {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 2px;
+  background: inherit;
+  content: '';
+  transform: rotate(45deg);
+}
+.quiet-label[data-side='left'] {
+  right: 11px;
+  translate: 0 -50%;
+}
+.quiet-label[data-side='left']::before {
+  right: -4px;
+}
+.quiet-label[data-side='right'] {
+  left: 11px;
+  translate: 0 -50%;
+}
+.quiet-label[data-side='right']::before {
+  left: -4px;
+}
+.quiet-label[data-side='below'] {
+  top: 13px;
+  left: 0;
+  translate: -50% 0;
+}
+.quiet-label[data-side='below']::before {
+  top: 1px;
+  left: 50%;
+  margin-left: -5.5px;
+}
+.quiet-label[aria-pressed='true'] {
+  color: var(--ios-on-prominent);
+  background: var(--ios-prominent);
+}
+.quiet-label[aria-pressed='true'] .t-caption {
+  color: inherit;
+  opacity: 0.82;
+}
+
+.quiet-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 216px;
+  display: flex;
+  width: 46px;
+  height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 23px;
+}
+
+.quiet-sheet {
+  height: 198px;
+  padding: 0 16px;
+}
+.quiet-search {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 22px;
+  background: var(--ios-fill);
+}
+.quiet-clear {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  margin-left: auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ios-secondary);
+  background: var(--ios-fill-strong);
+}
+.quiet-answer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 15px;
+}
+.quiet-go {
+  display: grid;
+  width: 84px;
+  height: 54px;
+  place-items: center;
+  border-radius: 27px;
+  color: var(--ios-on-prominent);
+  background: var(--ios-prominent);
+  font-size: 20px;
+  font-weight: 700;
+}
+.quiet-why {
+  margin-top: 13px;
+}
