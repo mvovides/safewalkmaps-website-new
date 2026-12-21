@@ -830,6 +830,10 @@
    */
   .phone-screen {
     container-type: inline-size;
+    /* The rounded overflow alone does not hold the app's blurred sheet once the
+       phone sits inside another rounded, clipped layer: its corners showed
+       square in Chromium. */
+    clip-path: inset(0 round 2.45rem);
   }
 
   .phone-ui {
