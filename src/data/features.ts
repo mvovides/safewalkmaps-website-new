@@ -1,6 +1,8 @@
 export type Feature = {
   id: 'navigation' | 'reports' | 'sharing' | 'offline' | 'sos';
   title: string;
+  /** One word for it, where there is only room for one. */
+  short: string;
   /** One or two sentences, for the cards on the home page. */
   summary: string;
   /** The fuller version, for the features page. */
@@ -17,6 +19,7 @@ export const features: Feature[] = [
   {
     id: 'navigation',
     title: 'Directions that keep the score in view',
+    short: 'Directions',
     summary:
       'See the next turn and the reason behind the route. If something changes ahead, you are offered a new route.',
     body: 'Turn-by-turn walking directions, with the route’s score and the reason behind it always on screen. If a new report lands on the street ahead, you are offered another route. SafeWalkMaps never changes it without asking.',
@@ -24,6 +27,7 @@ export const features: Feature[] = [
   {
     id: 'reports',
     title: 'Report what the data misses',
+    short: 'Reports',
     summary:
       'A light that is out, a closed pavement. Two taps, anonymous, and it helps the next person.',
     body: 'A light that is out, a pavement that is closed, an underpass that feels wrong. Two taps, anonymous, and it counts towards everyone’s routes. Each report fades as it gets older.',
@@ -31,18 +35,21 @@ export const features: Feature[] = [
   {
     id: 'sharing',
     title: 'Share the walk, not your history',
+    short: 'Sharing',
     summary: 'Send a link that follows you until you arrive, then stops working.',
     body: 'Send someone a link that follows you until you arrive, then stops working. There is no trail left behind, and no account needed.',
   },
   {
     id: 'offline',
     title: 'Works without a signal',
+    short: 'Offline',
     summary: 'Download an area before you leave. Directions and saved scores carry on.',
     body: 'Download an area before you leave, and directions and saved scores carry on without a signal. New reports catch up when you are back online.',
   },
   {
     id: 'sos',
     title: 'SOS, for when something is wrong',
+    short: 'SOS',
     summary: 'One press to alert people with your location and sound an alarm.',
     body: 'One press to alert emergency services with your location, send your emergency contacts a link to follow, and sound an alarm on your phone.',
   },

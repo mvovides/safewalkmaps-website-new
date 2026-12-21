@@ -713,6 +713,16 @@
     height: 1.25rem;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .jump-link:hover {
+      background: rgb(var(--color-navy-800) / 0.05);
+    }
+
+    .jump-link:hover .icon-tile {
+      color: rgb(var(--color-green-800));
+    }
+  }
+
   .mobile-menu__label {
     display: block;
     color: rgb(var(--color-ink-primary));
