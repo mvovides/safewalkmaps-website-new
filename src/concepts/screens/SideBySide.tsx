@@ -147,7 +147,9 @@ export function SideBySide({ walk, onWalkChange, look }: ScreenProps) {
           </dl>
         </div>
 
-        <p className="side-trade t-subheadline">{tradeOff(chosen)}</p>
+        <p className="side-trade t-subheadline" data-shown={detent > 0 || undefined}>
+          {tradeOff(chosen)}
+        </p>
 
         <div className="side-why" data-shown={detent === 2 || undefined}>
           <p className="t-headline">

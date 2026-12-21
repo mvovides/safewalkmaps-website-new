@@ -19,9 +19,9 @@ import {
 import './lamplight.css';
 import type { ScreenProps } from './types';
 
-const DETENTS = [244, 414];
+const DETENTS = [266, 414];
 const SHOTS = [
-  frameJourney({ top: 168, bottom: 560, left: 40, right: 44 }),
+  frameJourney({ top: 168, bottom: 540, left: 40, right: 44 }),
   frameJourney({ top: 172, bottom: 406, left: 40, right: 44 }),
 ];
 
