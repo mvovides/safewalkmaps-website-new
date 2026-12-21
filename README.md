@@ -19,20 +19,22 @@ npm run dev             # http://localhost:5173
 
 ### Scripts
 
-| Script                       | What it does                                                             |
-| ---------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`                | Vite dev server with hot reload                                          |
-| `npm run build`              | Type-check, then build to `dist/`                                        |
-| `npm run preview`            | Serve the production build locally                                       |
-| `npm run lint`               | ESLint over the whole project                                            |
-| `npm run typecheck`          | TypeScript, no emit                                                      |
-| `npm run format`             | Prettier over source                                                     |
-| `npm run og`                 | Regenerate the favicon set and social preview (see below)                |
-| `npm run build:playground`   | Build the theme playground to `dist-playground/` (never part of `build`) |
-| `npm run preview:playground` | Serve that playground build locally                                      |
+| Script                       | What it does                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`                | Vite dev server with hot reload                                                     |
+| `npm run build`              | Type-check, then build to `dist/`                                                   |
+| `npm run preview`            | Serve the production build locally                                                  |
+| `npm run lint`               | ESLint over the whole project                                                       |
+| `npm run typecheck`          | TypeScript, no emit                                                                 |
+| `npm run format`             | Prettier over source                                                                |
+| `npm run og`                 | Regenerate the favicon set and social preview (see below)                           |
+| `npm run build:playground`   | Build the playground and app concepts to `dist-playground/` (never part of `build`) |
+| `npm run preview:playground` | Serve that playground build locally                                                 |
 
 The theme playground is served in dev at `/playground.html`; see
-[`docs/theme-playground.md`](docs/theme-playground.md).
+[`docs/theme-playground.md`](docs/theme-playground.md). Five concepts for the app's main screen are
+at `/concepts.html`; see [`docs/app-concepts.md`](docs/app-concepts.md). Both go in the playground
+build and neither goes in the site.
 
 ---
 
@@ -95,6 +97,7 @@ src/
     product/        iPhone frame and the app screens inside it
     sections/       one file per page section; `hero/journey/` is the opening
     ui/             buttons, chips, accordion, fields, segmented tabs, the dark card
+  concepts/         five concepts for the app's main screen (never part of the site build)
   data/             all site copy, page titles and the illustrative route geometry
   hooks/            scroll reveals, navigation colour, page metadata, reduced motion
   lib/              config, small DOM helpers

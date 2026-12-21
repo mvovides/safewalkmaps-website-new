@@ -3,11 +3,13 @@
 **Current state (2026-12-21).** `main` holds the "After dark" rebuild and the favicon fix. Branch
 `website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
 score, Features, About and FAQ pages; it is not merged, and passes lint, type-check,
-346 tests and a production build. What is still open before the site can replace the live one is
+378 tests and a production build. What is still open before the site can replace the live one is
 in [`before-launch.md`](before-launch.md).
 
-The newest work is described last, under
-[The pages behind the home page](#the-pages-behind-the-home-page).
+**Waiting on a decision:** which of the five app concepts replaces the phone mockup on the landing
+page. See [`app-concepts.md`](app-concepts.md).
+
+The newest work is described last, under [One call to action, and five app concepts](#one-call-to-action-and-five-app-concepts).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -728,3 +730,33 @@ Not verified: a real iPhone. See section 6 of `before-launch.md`.
   FAQ 4.8.
 - The route buttons inside the phone mockup are small, as they were. On phones the same choice is
   offered by full-size tabs beside it.
+
+---
+
+## One call to action, and five app concepts
+
+Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
+
+- **The hero has one button**, the waitlist. "See how it works" is gone from it. The button fills
+  the column on a phone and is a broad pill from 640 px up. On a phone the mockup now starts 64 px
+  higher. The section it linked to is still there, and the footer still links to it.
+- **Five working concepts** for the app's main screen, at `/concepts.html` in development. They are
+  described in [`app-concepts.md`](app-concepts.md). The landing page's own mockup is unchanged
+  until one is chosen.
+- `src/concepts/` holds all of it: `town/` (the map and the three walks), `ios/` (the phone, glass,
+  sheet and glyphs, in iOS points), `screens/` (one file per concept) and `showcase/` (the page).
+
+### Verified
+
+Lint, type-check, 378 tests, and the production and playground builds. The production build
+contains none of the concepts.
+
+- The hero at 320, 390, 820, 1024 and 1440 px in Chromium.
+- The showcase at 320, 390, 820, 1024, 1200 and 1920 px in Chromium: no sideways scrolling, no console errors.
+- Dragging the sheet, the slider and the stretch ribbon with a pointer, in Chromium and in
+  Playwright's WebKit; the same controls from the keyboard, in tests.
+- Reduced motion: nothing slides or fades.
+- On a processor slowed four times, scrolling past a concept holds 16.7 ms a frame.
+
+Not verified: a real iPhone. Playwright's WebKit on Windows draws neither the glass blur nor
+variable font weights, so both were only seen in Chromium.

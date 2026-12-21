@@ -15,7 +15,8 @@ Then open <http://localhost:5173/playground.html>. The normal site is still at `
 
 The production build never includes the playground: `npm run build` writes `dist/` with no
 playground code or CSS. To host a copy for review, `npm run build:playground` writes a
-self-contained `dist-playground/` and `npm run preview:playground` serves it.
+self-contained `dist-playground/` and `npm run preview:playground` serves it. The same build holds the
+[app concepts](app-concepts.md).
 
 ## The screen
 
