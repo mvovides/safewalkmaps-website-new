@@ -10,7 +10,7 @@ import { CompareView } from './showcase/CompareView';
 import { HeroPreview } from './showcase/HeroPreview';
 import { OneView } from './showcase/OneView';
 import { PageView } from './showcase/PageView';
-import { walkKeys, walkNames, type WalkKey } from './town/walks';
+import { walkKeys, walks, type WalkKey } from './town/walks';
 
 const views = [
   { value: 'compare', label: 'Compare' },
@@ -24,7 +24,7 @@ const looks: ReadonlyArray<{ value: LookChoice; label: string }> = [
   { value: 'night', label: 'Dark' },
 ];
 
-const routes = walkKeys.map((key) => ({ value: key, label: walkNames[key] }));
+const routes = walkKeys.map((key) => ({ value: key, label: walks[key].name }));
 const numbers = concepts.map(({ id, number, name }) => ({
   value: id,
   label: `${number}. ${name}`,

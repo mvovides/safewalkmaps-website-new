@@ -1,11 +1,13 @@
 import { useState } from 'react';
 
+import { ScoreRing } from '@/components/product/ios/ScoreRing';
+import { Sheet } from '@/components/product/ios/Sheet';
+import { Symbol, type SymbolName } from '@/components/product/ios/Symbol';
+import { bandInk, bandOf, routeInk, type Look } from '@/components/product/ios/inks';
+import { describeStretch } from '@/data/walks';
+
 import { Here, HomePin, MapView, Pinned, RouteLines } from '../ios/MapView';
-import { ScoreRing } from '../ios/ScoreRing';
-import { Sheet } from '../ios/Sheet';
-import { Symbol, type SymbolName } from '../ios/Symbol';
 import { frameJourney } from '../town/camera';
-import { bandInk, bandOf, routeInk, type Look } from '../town/palette';
 import {
   home,
   lowestStretch,
@@ -15,7 +17,6 @@ import {
   type Walk,
   type WalkKey,
 } from '../town/walks';
-import { describe } from '../town/words';
 import './homeward.css';
 import type { ScreenProps } from './types';
 
@@ -168,7 +169,7 @@ export function Homeward({ walk, onWalkChange, look }: ScreenProps) {
               <span className="secondary">
                 {isLowest
                   ? `, ${chosen.lowestReason}`
-                  : `, ${describe(stretch.score).toLowerCase()}`}
+                  : `, ${describeStretch(stretch.score).toLowerCase()}`}
               </span>
             </span>
             <span className="semibold home-stretch-score">

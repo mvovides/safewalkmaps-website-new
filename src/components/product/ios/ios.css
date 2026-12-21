@@ -1,5 +1,5 @@
 /* ===========================================================================
-   The iOS kit the concepts are built from.
+   The iOS kit the app's screens are built from.
 
    Everything here is in iOS points: the device is laid out at its real size and scaled
    as one, so 17px in this file is 17pt in SwiftUI. The names follow SwiftUI's own.

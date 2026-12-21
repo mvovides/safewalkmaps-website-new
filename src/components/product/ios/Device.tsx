@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
-import type { Look } from '../town/palette';
-import { leaveAt } from '../town/walks';
+import { leaveAt } from '@/data/walks';
+
+import type { Look } from './inks';
 import './ios.css';
 
 export type DeviceProps = {

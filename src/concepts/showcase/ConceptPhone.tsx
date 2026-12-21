@@ -1,4 +1,5 @@
-import { Device } from '../ios/Device';
+import { Device } from '@/components/product/ios/Device';
+
 import type { WalkKey } from '../town/walks';
 import type { LookChoice } from './address';
 import type { Concept } from './catalogue';

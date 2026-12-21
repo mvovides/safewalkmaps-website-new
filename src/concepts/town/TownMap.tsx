@@ -1,8 +1,10 @@
 import { memo, useId, type ReactNode } from 'react';
 
-import { fillet, toPath, type Point } from './geometry';
-import { mapInk, type Look } from './palette';
-import { cornerId, type Street } from './town';
+import type { Look } from '@/components/product/ios/inks';
+import { fillet, toPath, type Point } from '@/town/geometry';
+import { cornerId, type Street } from '@/town/town';
+
+import { mapInk } from './palette';
 import { town } from './walks';
 
 /** The piece of the town a phone can ever show, in town units. */

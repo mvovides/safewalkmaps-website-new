@@ -1,7 +1,7 @@
 import { curve, isNear, type Point } from './geometry';
 
 /**
- * The town behind every concept.
+ * The town on the phone's map.
  *
  * Fictional, and worked out from rules rather than traced: no map provider's data
  * or tiles are involved. A grid of streets with uneven gaps is bent by a few slow

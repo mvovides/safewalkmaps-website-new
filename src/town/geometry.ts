@@ -1,4 +1,4 @@
-/** Small plane-geometry helpers for the concept town. */
+/** Small plane-geometry helpers for the town. */
 
 export type Point = readonly [x: number, y: number];
 

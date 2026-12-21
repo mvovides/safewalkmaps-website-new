@@ -1,9 +1,10 @@
+import { ScoreRing } from '@/components/product/ios/ScoreRing';
+import { Symbol } from '@/components/product/ios/Symbol';
+import { routeInk } from '@/components/product/ios/inks';
+import { pointAt } from '@/town/geometry';
+
 import { Here, HomePin, MapView, Pinned, RouteLines } from '../ios/MapView';
-import { ScoreRing } from '../ios/ScoreRing';
-import { Symbol } from '../ios/Symbol';
 import { frameJourney } from '../town/camera';
-import { pointAt } from '../town/geometry';
-import { routeInk } from '../town/palette';
 import { home, start, walkKeys, walks, type WalkKey } from '../town/walks';
 import './quiet.css';
 import type { ScreenProps } from './types';

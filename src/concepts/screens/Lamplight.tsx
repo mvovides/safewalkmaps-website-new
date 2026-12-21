@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
+import { Sheet } from '@/components/product/ios/Sheet';
+import { Symbol, type SymbolName } from '@/components/product/ios/Symbol';
+import { bandInk, bandOf, type Look } from '@/components/product/ios/inks';
+import { describeStretch, leaveAt } from '@/data/walks';
+
 import { Here, HomePin, MapView, Pinned, RouteLines } from '../ios/MapView';
-import { Sheet } from '../ios/Sheet';
-import { Symbol, type SymbolName } from '../ios/Symbol';
 import { frameJourney } from '../town/camera';
-import { bandInk, bandOf, type Look } from '../town/palette';
-import { describe } from '../town/words';
 import {
   home,
-  leaveAt,
   lowestStretch,
   start,
   walkKeys,
@@ -172,7 +172,7 @@ export function Lamplight({ walk, onWalkChange, look }: ScreenProps) {
           <span className="secondary">
             {isLowest
               ? ` · Lowest stretch: ${chosen.lowestReason}`
-              : ` · ${describe(stretch.score)}`}
+              : ` · ${describeStretch(stretch.score)}`}
           </span>
         </p>
 

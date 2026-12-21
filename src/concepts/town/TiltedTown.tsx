@@ -1,9 +1,10 @@
 import { memo } from 'react';
 
-import { mix, toPath, type Point } from './geometry';
-import { routeInk, type Look } from './palette';
-import { see, sizeAt } from './tilt';
-import { buildTown, TILTED_EXTENT, type StreetKind } from './town';
+import { routeInk, type Look } from '@/components/product/ios/inks';
+import { mix, toPath, type Point } from '@/town/geometry';
+import { see, sizeAt } from '@/town/tilt';
+import { buildTown, TILTED_EXTENT, type StreetKind } from '@/town/town';
+
 import { walkKeys, walks, type WalkKey } from './walks';
 
 const SCREEN = { width: 393, height: 852 } as const;

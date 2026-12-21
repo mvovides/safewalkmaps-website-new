@@ -1,4 +1,5 @@
-import type { Point } from './geometry';
+import type { Point } from '@/town/geometry';
+
 import { home, start } from './walks';
 
 /** Where the map is held: a town point `p` lands on the screen at `p * scale + (x, y)`. */

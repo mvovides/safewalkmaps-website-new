@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { bandInk, bandOf, routeInk, type Look } from '@/components/product/ios/inks';
+import { toPath, type Point } from '@/town/geometry';
+
 import { onScreen, type Shot } from '../town/camera';
-import { toPath, type Point } from '../town/geometry';
-import { bandInk, bandOf, routeInk, type Look } from '../town/palette';
 import { TownMap } from '../town/TownMap';
 import { walkKeys, walks, type WalkKey } from '../town/walks';
 

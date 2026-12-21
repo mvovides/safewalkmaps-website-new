@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react';
 
+import { Sheet } from '@/components/product/ios/Sheet';
+import { Symbol, type SymbolName } from '@/components/product/ios/Symbol';
+import { routeInk } from '@/components/product/ios/inks';
+import { pointAt } from '@/town/geometry';
+
 import { Here, HomePin, MapView, Pinned, RouteLines } from '../ios/MapView';
-import { Sheet } from '../ios/Sheet';
-import { Symbol, type SymbolName } from '../ios/Symbol';
 import { frameJourney } from '../town/camera';
-import { pointAt } from '../town/geometry';
-import { routeInk } from '../town/palette';
 import { home, start, walkKeys, walks, type Walk, type WalkKey } from '../town/walks';
 import './side-by-side.css';
 import type { ScreenProps } from './types';

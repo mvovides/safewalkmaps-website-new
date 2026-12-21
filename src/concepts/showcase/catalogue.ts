@@ -1,12 +1,13 @@
 import type { ComponentType } from 'react';
 
+import type { Look } from '@/components/product/ios/inks';
+
 import { Homeward } from '../screens/Homeward';
 import { Lamplight } from '../screens/Lamplight';
 import { Quiet } from '../screens/Quiet';
 import { SideBySide } from '../screens/SideBySide';
 import { Skyline } from '../screens/Skyline';
 import type { ScreenProps } from '../screens/types';
-import type { Look } from '../town/palette';
 
 export type ConceptId = 'quiet' | 'lamplight' | 'side-by-side' | 'skyline' | 'homeward';
 

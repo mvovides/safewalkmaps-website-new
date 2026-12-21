@@ -1,4 +1,5 @@
-import type { Look } from '../town/palette';
+import type { Look } from '@/components/product/ios/inks';
+
 import type { WalkKey } from '../town/walks';
 
 /** What every concept is given. The showcase holds the choice, so all of them can share it. */

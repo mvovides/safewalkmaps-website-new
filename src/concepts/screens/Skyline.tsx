@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 
-import { Symbol } from '../ios/Symbol';
-import { ScoreRing } from '../ios/ScoreRing';
-import { routeInk } from '../town/palette';
-import { see } from '../town/tilt';
+import { ScoreRing } from '@/components/product/ios/ScoreRing';
+import { Symbol } from '@/components/product/ios/Symbol';
+import { routeInk } from '@/components/product/ios/inks';
+import { see } from '@/town/tilt';
+
 import { TiltedTown } from '../town/TiltedTown';
 import { home, start, walkKeys, walks } from '../town/walks';
 import './skyline.css';
