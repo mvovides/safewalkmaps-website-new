@@ -1,4 +1,4 @@
-import { curve, distanceToLine, type Point } from './geometry';
+import { curve, isNear, type Point } from './geometry';
 
 /**
  * The town behind every concept.
@@ -45,7 +45,10 @@ export type Town = {
 /** Street numbers, inclusive: `i` runs across the town and `j` runs down it. */
 export type Extent = { i: [number, number]; j: [number, number] };
 
-export const PHONE_EXTENT: Extent = { i: [-8, 20], j: [-10, 24] };
+/** What a tilted camera needs: less to the sides, far more ahead. */
+export const TILTED_EXTENT: Extent = { i: [-12, 36], j: [-34, 24] };
+
+export const PHONE_EXTENT: Extent = { i: [-10, 22], j: [-14, 26] };
 
 const MAIN_ACROSS = new Set([-9, -2, 5, 11, 18]);
 const MAIN_DOWN = new Set([-10, -3, 4, 11, 18, 25]);
@@ -171,7 +174,7 @@ export function buildTown(extent: Extent = PHONE_EXTENT): Town {
       ? bentLine(x(i), y(j), x(i + 1), y(j))
       : bentLine(x(i), y(j), x(i), y(j + 1));
     // Only main roads bridge the canal.
-    const crossesCanal = line.some((point) => distanceToLine(point, canal) < CANAL_HALF_WIDTH + 3);
+    const crossesCanal = line.some((point) => isNear(point, canal, CANAL_HALF_WIDTH + 3));
     if (crossesCanal && !main) return;
 
     const kind: StreetKind = main ? 'main' : 'local';
@@ -278,8 +281,8 @@ export function buildTown(extent: Extent = PHONE_EXTENT): Town {
       y(parkTop) + 7 + chance(index, 2, 37) * (y(parkBottom) - y(parkTop) - 14),
     );
     const clear =
-      distanceToLine(at, shortcut) > 5 &&
-      distanceToLine(at, [...loop, loop[0]!]) > 4 &&
+      !isNear(at, shortcut, 5) &&
+      !isNear(at, [...loop, loop[0]!], 4) &&
       Math.hypot((at[0] - pondCentre[0]) / 1.35, at[1] - pondCentre[1]) > 22;
     if (clear) trees.push(at);
   }
@@ -288,8 +291,8 @@ export function buildTown(extent: Extent = PHONE_EXTENT): Town {
   const squares: Point[][] = [];
 
   const blocked = (point: Point) =>
-    distanceToLine(point, canal) < CANAL_HALF_WIDTH + 2.5 ||
-    slants.some(({ line, clearance }) => distanceToLine(point, line) < clearance);
+    isNear(point, canal, CANAL_HALF_WIDTH + 2.5) ||
+    slants.some(({ line, clearance }) => isNear(point, line, clearance));
 
   const addBuilding = (x1: number, y1: number, x2: number, y2: number, height: number) => {
     const footprint: Building['corners'] = [bend(x1, y1), bend(x2, y1), bend(x2, y2), bend(x1, y2)];

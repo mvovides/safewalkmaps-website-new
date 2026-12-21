@@ -6,7 +6,7 @@ import { cornerId, type Street } from './town';
 import { town } from './walks';
 
 /** The piece of the town a phone can ever show, in town units. */
-const VIEW = { x: -170, y: -260, width: 720, height: 1060 } as const;
+const VIEW = { x: -210, y: -370, width: 800, height: 1180 } as const;
 const VIEW_BOX = `${VIEW.x} ${VIEW.y} ${VIEW.width} ${VIEW.height}`;
 
 const inView = ([x, y]: Point) =>
@@ -148,9 +148,9 @@ const Ground = memo(function Ground({ look, lamps }: { look: Look; lamps: boolea
           <g stroke="var(--lamp)" data-lamps>
             <path d={streets.litLocal} strokeWidth={9} strokeOpacity={0.05} />
             <path d={streets.litLocal} strokeWidth={3.6} strokeOpacity={0.13} />
-            <path d={streets.litMain} strokeWidth={26} strokeOpacity={0.05} />
-            <path d={streets.litMain} strokeWidth={15} strokeOpacity={0.08} />
-            <path d={streets.litMain} strokeWidth={7} strokeOpacity={0.24} />
+            <path d={streets.litMain} strokeWidth={28} strokeOpacity={0.06} />
+            <path d={streets.litMain} strokeWidth={15} strokeOpacity={0.1} />
+            <path d={streets.litMain} strokeWidth={7} strokeOpacity={0.3} />
             <path
               d={streets.litMain}
               strokeWidth={1.7}

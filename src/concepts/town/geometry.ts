@@ -32,6 +32,19 @@ export function distanceToLine(point: Point, line: readonly Point[]): number {
   return nearest;
 }
 
+/** Whether a line passes within reach of a point. Most segments are ruled out by their box. */
+export function isNear(point: Point, line: readonly Point[], reach: number): boolean {
+  const [x, y] = point;
+  for (let index = 1; index < line.length; index += 1) {
+    const a = line[index - 1]!;
+    const b = line[index]!;
+    if (x < Math.min(a[0], b[0]) - reach || x > Math.max(a[0], b[0]) + reach) continue;
+    if (y < Math.min(a[1], b[1]) - reach || y > Math.max(a[1], b[1]) + reach) continue;
+    if (distanceToSegment(point, a, b) < reach) return true;
+  }
+  return false;
+}
+
 /** The point a given distance along a line, held at its ends. */
 export function pointAt(line: readonly Point[], along: number): Point {
   let left = Math.max(0, along);

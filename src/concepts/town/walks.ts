@@ -83,6 +83,8 @@ export type Walk = {
   arrive: string;
   score: number;
   lowest: number;
+  /** Why the lowest stretch is the lowest. */
+  lowestReason: string;
   /** Share of the walk that scores low, as a percentage. */
   lowShare: number;
   confidence: number;
@@ -99,6 +101,12 @@ const profiles: Record<WalkKey, number[]> = {
   balanced: [84, 80, 72, 62, 59, 58, 66, 78, 82, 84, 83, 86, 88, 90, 90, 89, 88, 88],
 };
 
+const lowestReasons: Record<WalkKey, string> = {
+  fastest: 'no lighting',
+  balanced: 'quiet, along the park wall',
+  safer: 'older lighting data',
+};
+
 const LEAVE = { hours: 23, minutes: 41 } as const;
 export const leaveAt = `${LEAVE.hours}:${LEAVE.minutes}`;
 
@@ -107,6 +115,13 @@ function clockAfter(minutes: number): string {
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
 }
+
+/** Which stretch of a walk scores lowest. */
+export const lowestStretch = ({ stretches }: Walk) =>
+  stretches.reduce(
+    (lowest, stretch, index) => (stretch.score < stretches[lowest]!.score ? index : lowest),
+    0,
+  );
 
 type Leg = { line: Point[]; street: string };
 
@@ -188,6 +203,7 @@ function layWalk(town: Town, key: WalkKey): Walk {
     arrive: clockAfter(route.minutes),
     score: route.safetyScore,
     lowest: route.lowestSegment,
+    lowestReason: lowestReasons[key],
     lowShare: route.exposurePercent,
     confidence: route.confidencePercent,
     summary: route.summary,

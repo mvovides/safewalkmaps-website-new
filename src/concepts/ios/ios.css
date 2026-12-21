@@ -118,7 +118,7 @@
   --ios-fill-strong: rgb(163 188 224 / 0.22);
   --ios-separator: rgb(163 188 224 / 0.17);
   --ios-ground: #0a1d3c;
-  --ios-raised: #143059;
+  --ios-raised: #31548a;
   --ios-tint: #35dd93;
   --ios-tint-text: #6fe8b0;
   --ios-tint-soft: rgb(53 221 147 / 0.16);
@@ -326,6 +326,14 @@
   background: var(--ios-tertiary);
   opacity: 0.5;
   content: '';
+}
+.ios .ios-grabber:focus-visible {
+  outline: none;
+}
+.ios-grabber:focus-visible::after {
+  outline: 3px solid var(--ios-tint);
+  outline-offset: 2px;
+  opacity: 1;
 }
 .ios-grabber:active {
   cursor: grabbing;
