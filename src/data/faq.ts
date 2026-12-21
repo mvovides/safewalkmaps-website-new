@@ -57,7 +57,7 @@ export const faqItems: FaqItem[] = [
     group: 'score',
     question: 'Can I still just take the fastest route?',
     answer: [
-      'Yes. Fastest, Balanced and Safer are shown side by side with their times, distances and scores, and the choice is yours every time.',
+      'Yes. Fastest, Balanced and Safest are shown side by side with their times, distances and scores, and the choice is yours every time.',
       'Sometimes the fastest route is also the best-scoring one, and SafeWalkMaps will tell you that too. The point is to add information to the decision, not to take the decision away from you.',
     ],
   },

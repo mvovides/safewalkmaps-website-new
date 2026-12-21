@@ -23,7 +23,7 @@ export function CompareSection() {
 
         <div>
           <table className="tabular w-full border-collapse text-left">
-            <caption className="sr-only">The same walk by the fastest and the safer route</caption>
+            <caption className="sr-only">The same walk by the fastest and the safest route</caption>
             <thead>
               <tr className="border-b border-line-strong text-body-sm font-semibold sm:text-body">
                 <th scope="col" className="py-4 pr-3 font-semibold text-ink-secondary">
@@ -41,7 +41,7 @@ export function CompareSection() {
                     aria-hidden="true"
                     className="mr-1.5 inline-block h-2 w-2 rounded-full bg-green-500 sm:mr-2 sm:h-2.5 sm:w-2.5"
                   />
-                  Safer
+                  Safest
                 </th>
               </tr>
             </thead>

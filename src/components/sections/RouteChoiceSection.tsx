@@ -46,7 +46,7 @@ export function RouteChoiceSection() {
       <SectionHeading
         reveal
         title="You pick the route."
-        lede="Fastest, Balanced and Safer sit side by side with their times, distances and scores. Try them: the phone and the numbers follow your choice."
+        lede="Fastest, Balanced and Safest sit side by side with their times, distances and scores. Try them: the phone and the numbers follow your choice."
       />
 
       <div className="mt-8 grid gap-x-16 min-[900px]:mt-14 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] min-[900px]:grid-rows-[1fr_auto_auto_1fr]">

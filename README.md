@@ -206,6 +206,9 @@ This is a personal-safety product, so the copy has rules. They are not stylistic
 - A Safety Score is **relative guidance from available data**, never a guarantee.
 - Never imply a route is "safe", that a high score prevents harm, or that a lower-scoring
   street is inherently dangerous.
+- The three routes are called **Fastest, Balanced and Safest**. "Safest" is the name of the one that
+  scores highest of the three. Everywhere else, compare: a route is safer than another, or scores
+  higher, and never "safe".
 - SafeWalkMaps is **not** an emergency service and does not replace one.
 - Demo figures carry the `ILLUSTRATIVE_NOTE` disclaimer wherever they appear.
 - Every feature is described as being built and tested in the beta, and SOS carries a plain
