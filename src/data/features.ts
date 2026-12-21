@@ -100,6 +100,7 @@ export const scenarios: Scenario[] = [
 ];
 
 export type PrivacyPoint = {
+  id: 'location' | 'links' | 'reports' | 'account';
   title: string;
   body: string;
 };
@@ -111,18 +112,22 @@ export type PrivacyPoint = {
  */
 export const privacyPoints: PrivacyPoint[] = [
   {
+    id: 'location',
     title: 'Your live location is not stored',
     body: 'Routing runs against map and safety data, not against a record of where you have walked. There is no journey history on our servers to leak, subpoena or sell.',
   },
   {
+    id: 'links',
     title: 'Shared links expire',
     body: 'Sharing a walk creates a temporary link that stops working once you arrive. It is a door you open, not one left unlocked.',
   },
   {
+    id: 'reports',
     title: 'Reports are anonymous',
     body: 'A report carries a place and a time, not a person. Nothing you submit is attributable to you in anyone else’s app.',
   },
   {
+    id: 'account',
     title: 'No account required',
     body: 'You can plan and walk a route without signing up for anything. The few features that need an account, such as emergency contacts, ask for one when you get there.',
   },
