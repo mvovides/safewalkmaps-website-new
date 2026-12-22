@@ -38,6 +38,12 @@ const ink = {
 const DEPTHS = 14;
 const HOUSES_AT_ONCE = 45;
 
+/**
+ * How much of its height each building is drawn with. Lower than the town has them, so
+ * that the lit streets behind a row of houses stay in sight from a camera that leans.
+ */
+const HEIGHT_SHOWN = 0.55;
+
 /** In town units, of which there are about three to ten metres. */
 const LAMP_GAP = 13;
 const LAMP_REACH = 4.2;
@@ -117,7 +123,7 @@ function layOut(frame: Frame, extent: Extent) {
     const size = sizeAt(row[Math.floor(row.length / 2)]!.seen.depth);
     const group: Houses = { size, roofs: '', fronts: '', sides: '', windows: '' };
     for (const { corners, height, index } of row) {
-      const tall = height * 0.82;
+      const tall = height * HEIGHT_SHOWN;
       const base = corners.map((corner) => see(corner).at);
       const top = corners.map((corner) => see(corner, tall).at);
       group.roofs += toPath(top, true);
