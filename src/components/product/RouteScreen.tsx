@@ -32,8 +32,6 @@ const factorSymbol: Record<'plus' | 'minus' | 'flag', SymbolName> = {
   flag: 'info.circle',
 };
 
-const ink = routeInk.night;
-
 type StripProps = {
   walk: Walk;
   picked: number;
@@ -76,7 +74,7 @@ function Strip({ walk, picked, onPick }: StripProps) {
           key={index}
           data-picked={index === picked || undefined}
           data-band={bandOf(score)}
-          style={{ background: bandInk.night[bandOf(score)] }}
+          style={{ background: bandInk[bandOf(score)] }}
         />
       ))}
     </div>
@@ -114,7 +112,7 @@ export function RouteScreen({ route, onRouteChange }: RouteScreenProps) {
     <>
       <TownView shot={shot} active={route}>
         <Pinned shot={shot} at={stretch.at}>
-          <span className="route-marker" style={{ borderColor: bandInk.night[bandOf(score)] }} />
+          <span className="route-marker" style={{ borderColor: bandInk[bandOf(score)] }} />
         </Pinned>
       </TownView>
 
@@ -136,7 +134,7 @@ export function RouteScreen({ route, onRouteChange }: RouteScreenProps) {
             aria-hidden="true"
             style={{ transform: `translateX(${walkKeys.indexOf(route) * 100}%)` }}
           >
-            <span style={{ borderColor: ink[route].line }} />
+            <span style={{ borderColor: routeInk[route] }} />
           </span>
           {walkKeys.map((key) => (
             <button
@@ -152,7 +150,7 @@ export function RouteScreen({ route, onRouteChange }: RouteScreenProps) {
                 <span className="t-footnote secondary">min</span>
               </span>
               <span className="route-meta">
-                <ScoreRing score={walks[key].score} color={ink[key].line} size={34} weight={3.5} />
+                <ScoreRing score={walks[key].score} color={routeInk[key]} size={34} weight={3.5} />
                 <span className="t-caption secondary">{walks[key].km.toFixed(1)} km</span>
               </span>
             </button>

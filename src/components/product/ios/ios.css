@@ -97,40 +97,9 @@
   isolation: isolate;
 }
 
-/* ---- Colours, by appearance ------------------------------------------------ */
+/* ---- Colours: the app is shown at night ------------------------------------- */
 
 .ios {
-  --ios-label: #08203f;
-  --ios-secondary: #44597a;
-  --ios-tertiary: #5f7291;
-  --ios-fill: rgb(8 32 63 / 0.07);
-  --ios-fill-strong: rgb(8 32 63 / 0.12);
-  --ios-separator: rgb(8 32 63 / 0.12);
-  --ios-ground: #ecf1f6;
-  --ios-raised: #ffffff;
-  --ios-tint: #18b56c;
-  --ios-tint-text: #0b7746;
-  --ios-tint-soft: rgb(24 181 108 / 0.13);
-  --ios-prominent: #072b5f;
-  --ios-on-prominent: #ffffff;
-  --ios-warn-text: #9a5b06;
-  --ios-glass: rgb(250 252 255 / 0.74);
-  --ios-glass-edge: rgb(255 255 255 / 0.85);
-  --ios-glass-line: rgb(8 32 63 / 0.07);
-  --ios-glass-shadow: 0 10px 34px rgb(8 32 63 / 0.17), 0 1px 4px rgb(8 32 63 / 0.08);
-
-  color: var(--ios-label);
-  background: var(--ios-ground);
-  /* SF Pro where the device has it, and the nearest thing to it everywhere else. */
-  font-family: -apple-system, 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 22px;
-  letter-spacing: -0.014em;
-  -webkit-font-smoothing: antialiased;
-  text-align: left;
-}
-
-.ios[data-look='night'] {
   --ios-label: #ffffff;
   --ios-secondary: #b3c6e3;
   --ios-tertiary: #8fa7cb;
@@ -149,40 +118,24 @@
   --ios-glass-edge: rgb(255 255 255 / 0.2);
   --ios-glass-line: rgb(163 188 224 / 0.16);
   --ios-glass-shadow: 0 12px 36px rgb(2 10 24 / 0.5), 0 1px 4px rgb(2 10 24 / 0.35);
+
+  color: var(--ios-label);
+  background: var(--ios-ground);
+  /* SF Pro where the device has it, and the nearest thing to it everywhere else. */
+  font-family: -apple-system, 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
 }
 
 /* ---- Text styles ----------------------------------------------------------- */
 
-.ios .t-large-title {
-  font: 700 34px / 41px var(--font-display);
-  letter-spacing: -0.03em;
-}
-.ios .t-title {
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  letter-spacing: -0.022em;
-}
-.ios .t-title2 {
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.ios .t-title3 {
-  font-size: 20px;
-  line-height: 25px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
 .ios .t-headline {
   font-size: 17px;
   line-height: 22px;
   font-weight: 600;
-}
-.ios .t-callout {
-  font-size: 16px;
-  line-height: 21px;
 }
 .ios .t-subheadline {
   font-size: 15px;
@@ -213,14 +166,8 @@
 .ios .secondary {
   color: var(--ios-secondary);
 }
-.ios .tertiary {
-  color: var(--ios-tertiary);
-}
 .ios .tint {
   color: var(--ios-tint-text);
-}
-.ios .warn {
-  color: var(--ios-warn-text);
 }
 
 /* ---- Materials ------------------------------------------------------------- */
@@ -237,9 +184,6 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .ios {
-    --ios-glass: #fafcff;
-  }
-  .ios[data-look='night'] {
     --ios-glass: #0d2244;
   }
   .ios-glass {
@@ -267,14 +211,6 @@
   outline-offset: 2px;
 }
 
-.ios-round {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 22px;
-}
-
 .ios-prominent {
   display: flex;
   height: 52px;
@@ -296,11 +232,6 @@
   left: 0;
   transform-origin: 0 0;
   transition: transform 620ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.ios-map-names {
-  font-family: -apple-system, 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif;
-  letter-spacing: 0.005em;
 }
 
 .ios-route path {
@@ -426,29 +357,6 @@
   .ios-route path {
     transition: none;
   }
-}
-
-/* ---- Map markers ------------------------------------------------------------ */
-
-.ios-here {
-  position: absolute;
-  top: -11px;
-  left: -11px;
-  width: 22px;
-  height: 22px;
-  border: 3.5px solid #fff;
-  border-radius: 50%;
-  background: #2f7bf0;
-  box-shadow:
-    0 0 0 11px rgb(47 123 240 / 0.18),
-    0 2px 7px rgb(4 14 32 / 0.4);
-}
-
-.ios-home-pin {
-  position: absolute;
-  top: -46px;
-  left: -20px;
-  filter: drop-shadow(0 3px 5px rgb(4 14 32 / 0.28));
 }
 
 /* ---- Score ring -------------------------------------------------------------- */

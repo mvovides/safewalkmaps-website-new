@@ -146,7 +146,6 @@ export function RouteChoiceSection() {
           data-reveal="scale"
         >
           <Device
-            look="night"
             className="rounded-device shadow-phone-sm"
             label={`SafeWalkMaps showing the ${route.name.toLowerCase()} route: ${route.minutes} minutes, safety score ${route.safetyScore}.`}
           >

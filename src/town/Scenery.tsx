@@ -1,37 +1,21 @@
-import { memo, useMemo } from 'react';
-
-import type { Look } from '@/components/product/ios/inks';
-
 import { distance, lengthOf, mix, pointAt, toPath, type Point } from './geometry';
 import type { Camera, Seen } from './tilt';
-import { buildTown, TILTED_EXTENT, type Extent, type StreetKind } from './town';
+import { buildTown, type Extent, type StreetKind } from './town';
 
 /** The colour of the street lamps, `--lamp` on the rest of the site. */
 const LAMP = '#FFC873';
 
-const ink = {
-  day: {
-    ground: '#E4EBF3',
-    road: '#FFFFFF',
-    park: '#C9E8D2',
-    tree: '#8CCBA0',
-    water: '#B4D6F0',
-    roof: '#FBFDFF',
-    front: '#D3DEEA',
-    side: '#BECCDC',
-    windows: '#9FB3CB',
-  },
-  night: {
-    ground: '#081832',
-    road: '#1C3966',
-    park: '#0A2A33',
-    tree: '#1A4A48',
-    water: '#040C1C',
-    roof: '#1E3F72',
-    front: '#142E58',
-    side: '#0D2145',
-    windows: '#FFC873',
-  },
+/** The town at night. */
+const colour = {
+  ground: '#081832',
+  road: '#1C3966',
+  park: '#0A2A33',
+  tree: '#1A4A48',
+  water: '#040C1C',
+  roof: '#1E3F72',
+  front: '#142E58',
+  side: '#0D2145',
+  windows: LAMP,
 } as const;
 
 /** Draws near things after far ones, and lets each depth have its own line widths. */
@@ -200,12 +184,10 @@ function layOut(frame: Frame, extent: Extent, { see, sizeAt }: Camera) {
 }
 
 export type SceneryProps = {
-  look: Look;
   camera: Camera;
   frame: Frame;
-  extent?: Extent;
-  /** Lamps and the light they spill. Slow to draw, so only the finished picture has them. */
-  lamplight?: boolean;
+  /** How much of the town to build: enough that its edge never shows in the frame. */
+  extent: Extent;
 };
 
 /**
@@ -213,20 +195,13 @@ export type SceneryProps = {
  * nothing of the app on top. Working it out takes a good part of a second, so the site
  * uses the picture that `scripts/draw-town.mjs` makes of it.
  */
-export const Scenery = memo(function Scenery({
-  look,
-  camera,
-  frame,
-  extent = TILTED_EXTENT,
-  lamplight = false,
-}: SceneryProps) {
+export function Scenery({ camera, frame, extent }: SceneryProps) {
   const { sizeAt } = camera;
-  const { layers, houses, lamps, park, pond, squares, canal, trees } = useMemo(
-    () => layOut(frame, extent, camera),
-    [frame, extent, camera],
+  const { layers, houses, lamps, park, pond, squares, canal, trees } = layOut(
+    frame,
+    extent,
+    camera,
   );
-  const colour = ink[look];
-  const night = look === 'night';
   const joined = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
@@ -251,29 +226,25 @@ export const Scenery = memo(function Scenery({
           </g>
         ))}
       </g>
-      {night && (
-        // Square ends: round ones would overlap where two depths meet, and show.
-        <g fill="none" stroke={LAMP} strokeLinecap="butt" strokeLinejoin="round">
-          {layers.map(({ size, paths }, index) => (
-            <g key={index}>
-              <path d={paths.main} strokeWidth={24 * size} strokeOpacity={0.06} />
-              <path d={paths.main} strokeWidth={10 * size} strokeOpacity={0.16} />
-              <path d={paths.main} strokeWidth={5 * size} strokeOpacity={0.3} />
-              <path d={paths.lit} strokeWidth={3 * size} strokeOpacity={0.14} />
-            </g>
-          ))}
-        </g>
-      )}
-      {lamplight && (
-        <g fill={LAMP}>
-          {lamps.map(({ at, depth }, index) => (
-            <g key={index}>
-              <circle cx={at[0]} cy={at[1]} r={5 * sizeAt(depth)} fillOpacity={0.16} />
-              <circle cx={at[0]} cy={at[1]} r={1.15 * sizeAt(depth)} fill="#FFEBC4" />
-            </g>
-          ))}
-        </g>
-      )}
+      {/* Square ends: round ones would overlap where two depths meet, and show. */}
+      <g fill="none" stroke={LAMP} strokeLinecap="butt" strokeLinejoin="round">
+        {layers.map(({ size, paths }, index) => (
+          <g key={index}>
+            <path d={paths.main} strokeWidth={24 * size} strokeOpacity={0.06} />
+            <path d={paths.main} strokeWidth={10 * size} strokeOpacity={0.16} />
+            <path d={paths.main} strokeWidth={5 * size} strokeOpacity={0.3} />
+            <path d={paths.lit} strokeWidth={3 * size} strokeOpacity={0.14} />
+          </g>
+        ))}
+      </g>
+      <g fill={LAMP}>
+        {lamps.map(({ at, depth }, index) => (
+          <g key={index}>
+            <circle cx={at[0]} cy={at[1]} r={5 * sizeAt(depth)} fillOpacity={0.16} />
+            <circle cx={at[0]} cy={at[1]} r={1.15 * sizeAt(depth)} fill="#FFEBC4" />
+          </g>
+        ))}
+      </g>
       <g fill={colour.tree}>
         {trees.map(({ at, depth }, index) => (
           <circle key={index} cx={at[0]} cy={at[1]} r={3.4 * sizeAt(depth)} />
@@ -287,31 +258,29 @@ export const Scenery = memo(function Scenery({
             d={group.windows}
             fill="none"
             stroke={colour.windows}
-            strokeWidth={night ? 1.3 : 1}
-            strokeOpacity={(night ? 0.8 : 0.5) * clarity(group.size)}
+            strokeWidth={1.3}
+            strokeOpacity={0.8 * clarity(group.size)}
             strokeDasharray="1.4 2.6"
           />
           <path d={group.roofs} fill={colour.roof} />
         </g>
       ))}
-      {lamplight && (
-        // What the lamps throw on to the walls and roofs beside them.
-        <g style={{ mixBlendMode: 'screen' }} opacity={0.5}>
-          <filter id="spill" filterUnits="userSpaceOnUse" {...frame}>
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
-          <g filter="url(#spill)" fill="none" stroke={LAMP} strokeLinecap="butt">
-            {layers.map(({ size, paths }, index) => (
-              <path
-                key={index}
-                d={paths.main}
-                strokeWidth={9 * size}
-                strokeOpacity={0.62 * clarity(size)}
-              />
-            ))}
-          </g>
+      {/* What the lamps throw on to the walls and roofs beside them. */}
+      <g style={{ mixBlendMode: 'screen' }} opacity={0.5}>
+        <filter id="spill" filterUnits="userSpaceOnUse" {...frame}>
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <g filter="url(#spill)" fill="none" stroke={LAMP} strokeLinecap="butt">
+          {layers.map(({ size, paths }, index) => (
+            <path
+              key={index}
+              d={paths.main}
+              strokeWidth={9 * size}
+              strokeOpacity={0.62 * clarity(size)}
+            />
+          ))}
         </g>
-      )}
+      </g>
     </>
   );
-});
+}

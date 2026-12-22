@@ -84,10 +84,7 @@ export function HeroSection() {
               data-hero="phone"
               className="w-full max-w-[20.5rem] rounded-device shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_0_7rem_-1rem_rgb(255_200_115/0.34)]"
             >
-              <Device
-                look="night"
-                label="Example of the app’s main screen. Choose a route to compare it."
-              >
+              <Device label="Example of the app’s main screen. Choose a route to compare it.">
                 <RouteScreen route={route} onRouteChange={setRoute} />
               </Device>
             </div>

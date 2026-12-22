@@ -11,11 +11,9 @@ import './walking-screen.css';
 const { frame, here, facing, behind, ahead, metresToTurn, kmToGo, nextStreet } = walkingView;
 const { walk, minutesLeft } = walkingNow;
 
-const ink = routeInk.night;
-
 /** The street ahead as a lit tube, and the way already walked, greyed. */
 function Route() {
-  const { line } = ink.safer;
+  const line = routeInk.safer;
   return (
     <svg
       viewBox={`${frame.x} ${frame.y} ${frame.width} ${frame.height}`}
@@ -28,7 +26,7 @@ function Route() {
       strokeLinejoin="round"
     >
       <path d={behind} stroke="#071830" strokeWidth={13} strokeOpacity={0.6} />
-      <path d={behind} stroke={ink.resting.line} strokeWidth={9} />
+      <path d={behind} stroke={routeInk.resting} strokeWidth={9} />
       <path d={ahead} stroke={line} strokeWidth={36} strokeOpacity={0.12} />
       <path d={ahead} stroke={line} strokeWidth={21} strokeOpacity={0.24} />
       <path d={ahead} stroke="#062B2A" strokeWidth={14} />
@@ -97,7 +95,7 @@ export function WalkingScreen() {
             </span>
           </p>
           <span className="walking-score">
-            <ScoreRing score={walk.score} color={ink.safer.line} size={50} weight={4.5} />
+            <ScoreRing score={walk.score} color={routeInk.safer} size={50} weight={4.5} />
             <span className="t-caption secondary">Safety</span>
           </span>
         </div>

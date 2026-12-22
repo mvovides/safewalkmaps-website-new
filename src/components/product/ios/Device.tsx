@@ -2,13 +2,11 @@ import type { ReactNode } from 'react';
 
 import { leaveAt } from '@/data/walks';
 
-import type { Look } from './inks';
 import './ios.css';
 
 export type DeviceProps = {
   /** What the picture shows, for anyone who cannot see it. */
   label: string;
-  look: Look;
   children: ReactNode;
   className?: string;
   /** The clock in the status bar. */
@@ -59,7 +57,6 @@ function StatusBar({ time }: { time: string }) {
  */
 export function Device({
   label,
-  look,
   children,
   className,
   time = leaveAt,
@@ -76,7 +73,7 @@ export function Device({
         <span className="ios-button ios-button-up" aria-hidden="true" />
         <span className="ios-button ios-button-down" aria-hidden="true" />
         <span className="ios-button ios-button-power" aria-hidden="true" />
-        <div className="ios-screen ios" data-look={look}>
+        <div className="ios-screen ios">
           {children}
           <span className="ios-top-fade" aria-hidden="true" />
           <StatusBar time={time} />

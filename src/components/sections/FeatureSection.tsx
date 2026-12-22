@@ -67,7 +67,6 @@ export function FeatureSection({ headingAs = 'h2' }: FeatureSectionProps = {}) {
                 Share walk and SOS, so all three stay in view. */}
             <div data-reveal="scale" className="-mb-8 w-full max-w-[17rem] justify-self-center">
               <Device
-                look="night"
                 time={walkingNow.clock}
                 interactive={false}
                 className="rounded-device shadow-phone"

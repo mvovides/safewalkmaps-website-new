@@ -12,7 +12,7 @@ const LABEL = 'SafeWalkMaps navigating at night';
 
 function renderScreen() {
   return render(
-    <Device look="night" label={LABEL} time={walkingNow.clock} interactive={false}>
+    <Device label={LABEL} time={walkingNow.clock} interactive={false}>
       <WalkingScreen />
     </Device>,
   );

@@ -45,9 +45,6 @@ export type Town = {
 /** Street numbers, inclusive: `i` runs across the town and `j` runs down it. */
 export type Extent = { i: [number, number]; j: [number, number] };
 
-/** What a tilted camera needs: less to the sides, far more ahead. */
-export const TILTED_EXTENT: Extent = { i: [-12, 36], j: [-34, 24] };
-
 export const PHONE_EXTENT: Extent = { i: [-10, 22], j: [-14, 26] };
 
 const MAIN_ACROSS = new Set([-9, -2, 5, 11, 18]);

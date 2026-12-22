@@ -99,7 +99,7 @@ function drawPicture(camera: Camera, frame: Frame, fade: number): string {
           <stop offset="1" stopColor={SCREEN_GROUND} />
         </linearGradient>
       </defs>
-      <Scenery look="night" camera={camera} frame={frame} extent={EXTENT} lamplight />
+      <Scenery camera={camera} frame={frame} extent={EXTENT} />
       <rect x={x} y={y + height - fade} width={width} height={fade} fill="url(#foot)" />
     </svg>,
   );

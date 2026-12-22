@@ -27,12 +27,10 @@ export function Pinned({ shot, at, children }: { shot: Shot; at: MapPoint; child
 /** Any higher and the marker on its stalk would stand behind the search field and the clock. */
 const MARKER_CEILING = 186;
 
-const ink = routeInk.night;
-
 /** The chosen walk is a lit tube; the other two stay in their own colours, further back. */
 function Routes({ active }: { active: RouteKey }) {
   const { d } = walksOnMap[active];
-  const { line } = ink[active];
+  const line = routeInk[active];
   return (
     <g className="ios-route" fill="none" strokeLinecap="round" strokeLinejoin="round">
       {walkKeys
@@ -40,7 +38,7 @@ function Routes({ active }: { active: RouteKey }) {
         .map((key) => (
           <g key={key}>
             <path d={walksOnMap[key].d} stroke="#071830" strokeWidth={6} strokeOpacity={0.7} />
-            <path d={walksOnMap[key].d} stroke={ink[key].line} strokeWidth={3.5} />
+            <path d={walksOnMap[key].d} stroke={routeInk[key]} strokeWidth={3.5} />
           </g>
         ))}
       <path d={d} stroke={line} strokeWidth={26} strokeOpacity={0.12} />
