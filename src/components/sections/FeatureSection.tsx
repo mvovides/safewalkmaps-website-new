@@ -4,11 +4,12 @@ import { FeatureArt } from '@/components/illustrations/FeatureArt';
 import { featureIcons } from '@/components/illustrations/featureIcons';
 import { Section, SectionHeading } from '@/components/layout/Section';
 import { JumpLinks } from '@/components/navigation/JumpLinks';
-import { NavigationScreen } from '@/components/product/NavigationScreen';
-import { PhoneFrame } from '@/components/product/PhoneFrame';
+import { Device } from '@/components/product/ios/Device';
+import { WalkingScreen } from '@/components/product/WalkingScreen';
 import { IconTile } from '@/components/ui/IconTile';
 import { LampCard } from '@/components/ui/LampCard';
 import { BETA_NOTE, features } from '@/data/features';
+import { walkingNow } from '@/data/walking';
 import { cn } from '@/lib/cn';
 import { followPointer } from '@/lib/followPointer';
 
@@ -62,18 +63,18 @@ export function FeatureSection({ headingAs = 'h2' }: FeatureSectionProps = {}) {
               </CardHeading>
               <p className="mt-5 max-w-[34rem] text-body-lg text-navy-200">{navigation.body}</p>
             </div>
-            {/* The phone runs off the panel's lower edge rather than shrinking to fit. */}
-            <div
-              data-reveal="scale"
-              className="-mb-40 w-full max-w-[17rem] justify-self-center min-[700px]:-mb-48"
-            >
-              <PhoneFrame
-                darkScreen
-                time="23:41"
+            {/* The phone runs off the panel's lower edge just below the bar with the score,
+                Share walk and SOS, so all three stay in view. */}
+            <div data-reveal="scale" className="-mb-8 w-full max-w-[17rem] justify-self-center">
+              <Device
+                look="night"
+                time={walkingNow.clock}
+                interactive={false}
+                className="rounded-device shadow-phone"
                 label="SafeWalkMaps navigating at night, showing the next turn and the route's safety score."
               >
-                <NavigationScreen />
-              </PhoneFrame>
+                <WalkingScreen />
+              </Device>
             </div>
           </LampCard>
         )}
