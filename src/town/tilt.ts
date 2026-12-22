@@ -4,43 +4,68 @@ import type { Point } from './geometry';
  * A camera leaning over the town, as `MapCamera(centerCoordinate:distance:heading:pitch:)`
  * describes one in SwiftUI.
  */
-const CAMERA = {
+export type CameraSettings = {
   /** The town point it looks at, and where on the screen that point is held. */
-  target: [180, 130] as Point,
-  screen: [94, 372] as Point,
+  target: Point;
+  screen: Point;
   /** Radians from straight down. */
-  pitch: 0.79,
-  /** Turned so the walk runs up the screen. */
-  heading: -0.62,
-  distance: 860,
+  pitch: number;
+  /** Radians; turns the town so that one direction runs up the screen. */
+  heading: number;
+  distance: number;
   /** Screen points to a town unit, at the target. */
-  scale: 1.06,
-} as const;
-
-const cosPitch = Math.cos(CAMERA.pitch);
-const sinPitch = Math.sin(CAMERA.pitch);
-const cosHeading = Math.cos(CAMERA.heading);
-const sinHeading = Math.sin(CAMERA.heading);
-const focal = CAMERA.scale * CAMERA.distance;
+  scale: number;
+};
 
 export type Seen = { at: Point; depth: number };
 
-/** Where a town point, some height off the ground, is seen on the screen. */
-export function see([x, y]: Point, height = 0): Seen {
-  const dx = x - CAMERA.target[0];
-  const dy = y - CAMERA.target[1];
-  const side = dx * cosHeading - dy * sinHeading;
-  const ahead = -(dx * sinHeading + dy * cosHeading);
-  const depth = CAMERA.distance + ahead * sinPitch - height * cosPitch;
-  const size = focal / depth;
+export type Camera = {
+  /** Where a town point, some height off the ground, is seen on the screen. */
+  see: (point: Point, height?: number) => Seen;
+  /** How large things at a depth are drawn, next to things at the target. */
+  sizeAt: (depth: number) => number;
+};
+
+export function makeCamera({
+  target,
+  screen,
+  pitch,
+  heading,
+  distance,
+  scale,
+}: CameraSettings): Camera {
+  const cosPitch = Math.cos(pitch);
+  const sinPitch = Math.sin(pitch);
+  const cosHeading = Math.cos(heading);
+  const sinHeading = Math.sin(heading);
+  const focal = scale * distance;
+
   return {
-    at: [
-      CAMERA.screen[0] + side * size,
-      CAMERA.screen[1] - (ahead * cosPitch + height * sinPitch) * size,
-    ],
-    depth,
+    see([x, y], height = 0) {
+      const dx = x - target[0];
+      const dy = y - target[1];
+      const side = dx * cosHeading - dy * sinHeading;
+      const ahead = -(dx * sinHeading + dy * cosHeading);
+      const depth = distance + ahead * sinPitch - height * cosPitch;
+      const size = focal / depth;
+      return {
+        at: [screen[0] + side * size, screen[1] - (ahead * cosPitch + height * sinPitch) * size],
+        depth,
+      };
+    },
+    sizeAt: (depth) => focal / depth,
   };
 }
 
-/** How large things at a depth are drawn, next to things at the target. */
-export const sizeAt = (depth: number) => focal / depth;
+/** The heading at which a direction of travel runs straight up the screen. */
+export const headingAlong = ([dx, dy]: Point) => Math.atan2(-dx, -dy);
+
+/** The camera of the route screen: the whole journey, with the walk running up the screen. */
+export const overview = makeCamera({
+  target: [180, 130],
+  screen: [94, 372],
+  pitch: 0.79,
+  heading: -0.62,
+  distance: 860,
+  scale: 1.06,
+});

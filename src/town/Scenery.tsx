@@ -3,7 +3,7 @@ import { memo, useMemo } from 'react';
 import type { Look } from '@/components/product/ios/inks';
 
 import { distance, lengthOf, mix, pointAt, toPath, type Point } from './geometry';
-import { see, sizeAt } from './tilt';
+import type { Camera, Seen } from './tilt';
 import { buildTown, TILTED_EXTENT, type Extent, type StreetKind } from './town';
 
 /** The colour of the street lamps, `--lamp` on the rest of the site. */
@@ -52,6 +52,9 @@ const LAMP_HEIGHT = 4;
 /** The part of the picture to draw, in the points of the screen the camera was set up for. */
 export type Frame = { x: number; y: number; width: number; height: number };
 
+/** Anything closer to the camera than this is behind it, or too close to draw. */
+const NEAREST = 40;
+
 /** How far outside the frame something may stand and still reach into it. */
 const MARGIN = 40;
 
@@ -68,20 +71,25 @@ type Layer = { size: number; paths: Record<StreetKind | 'lit', string> };
 type Houses = { size: number; roofs: string; fronts: string; sides: string; windows: string };
 
 /** Everything about the scene that does not depend on the time of day. */
-function layOut(frame: Frame, extent: Extent) {
+function layOut(frame: Frame, extent: Extent, { see, sizeAt }: Camera) {
   const town = buildTown(extent);
-  const onScreen = (at: Point) => isInside(at, frame);
-  const flat = (points: Point[], closed = false) =>
-    toPath(
-      points.map((point) => see(point).at),
-      closed,
-    );
+  const inView = ({ at, depth }: Seen) => depth > NEAREST && isInside(at, frame);
+  /** A shape on the ground, or nothing if any of it is behind the camera. */
+  const flat = (points: Point[], closed = false) => {
+    const seen = points.map((point) => see(point));
+    return seen.some(({ depth }) => depth <= NEAREST)
+      ? ''
+      : toPath(
+          seen.map(({ at }) => at),
+          closed,
+        );
+  };
 
   const pieces = town.streets.flatMap((street) =>
     street.line.slice(1).flatMap((end, index) => {
       const a = see(street.line[index]!);
       const b = see(end);
-      if (!onScreen(a.at) && !onScreen(b.at)) return [];
+      if (a.depth <= NEAREST || b.depth <= NEAREST || (!inView(a) && !inView(b))) return [];
       return [{ depth: (a.depth + b.depth) / 2, d: toPath([a.at, b.at]), street }];
     }),
   );
@@ -114,7 +122,11 @@ function layOut(frame: Frame, extent: Extent) {
       const middle = mix(building.corners[0], building.corners[2], 0.5);
       return { ...building, index, seen: see(middle) };
     })
-    .filter(({ seen }) => onScreen(seen.at))
+    .filter(
+      ({ corners, height, seen }) =>
+        inView(seen) &&
+        corners.every((corner) => see(corner, height * HEIGHT_SHOWN).depth > NEAREST),
+    )
     .sort((a, b) => b.seen.depth - a.seen.depth);
 
   const houses: Houses[] = [];
@@ -168,7 +180,7 @@ function layOut(frame: Frame, extent: Extent) {
         return see(foot, LAMP_HEIGHT);
       });
     })
-    .filter(({ at }) => onScreen(at));
+    .filter(inView);
 
   return {
     layers,
@@ -176,20 +188,20 @@ function layOut(frame: Frame, extent: Extent) {
     lamps,
     park: flat(town.park, true),
     pond: flat(town.pond, true),
-    squares: town.squares
-      .filter((square) => onScreen(see(square[0]!).at))
-      .map((s) => flat(s, true)),
-    canal: town.canal.slice(1).map((end, index) => {
+    squares: town.squares.filter((square) => inView(see(square[0]!))).map((s) => flat(s, true)),
+    canal: town.canal.slice(1).flatMap((end, index) => {
       const a = see(town.canal[index]!);
       const b = see(end);
-      return { d: toPath([a.at, b.at]), size: sizeAt((a.depth + b.depth) / 2) };
+      if (a.depth <= NEAREST || b.depth <= NEAREST) return [];
+      return [{ d: toPath([a.at, b.at]), size: sizeAt((a.depth + b.depth) / 2) }];
     }),
-    trees: town.trees.map((tree) => see(tree, 4)),
+    trees: town.trees.map((tree) => see(tree, 4)).filter(inView),
   };
 }
 
 export type SceneryProps = {
   look: Look;
+  camera: Camera;
   frame: Frame;
   extent?: Extent;
   /** Lamps and the light they spill. Slow to draw, so only the finished picture has them. */
@@ -203,13 +215,15 @@ export type SceneryProps = {
  */
 export const Scenery = memo(function Scenery({
   look,
+  camera,
   frame,
   extent = TILTED_EXTENT,
   lamplight = false,
 }: SceneryProps) {
+  const { sizeAt } = camera;
   const { layers, houses, lamps, park, pond, squares, canal, trees } = useMemo(
-    () => layOut(frame, extent),
-    [frame, extent],
+    () => layOut(frame, extent, camera),
+    [frame, extent, camera],
   );
   const colour = ink[look];
   const night = look === 'night';

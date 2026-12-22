@@ -4,7 +4,7 @@ import type { RouteKey } from '@/data/city';
 
 import { simplify, toPath, type Point } from './geometry';
 import { Scenery, type Frame } from './Scenery';
-import { see } from './tilt';
+import { overview } from './tilt';
 import type { Extent } from './town';
 import { home, laidWalks, start } from './walkLines';
 
@@ -38,7 +38,7 @@ export function drawTown(): string {
           <stop offset="1" stopColor={FADE.to} />
         </linearGradient>
       </defs>
-      <Scenery look="night" frame={FRAME} extent={EXTENT} lamplight />
+      <Scenery look="night" camera={overview} frame={FRAME} extent={EXTENT} lamplight />
       <rect
         x={x}
         y={y + height - FADE.height}
@@ -52,7 +52,7 @@ export function drawTown(): string {
 
 const round = (value: number) => Math.round(value * 10) / 10;
 const place = (point: Point): Point => {
-  const [x, y] = see(point).at;
+  const [x, y] = overview.see(point).at;
   return [round(x), round(y)];
 };
 
