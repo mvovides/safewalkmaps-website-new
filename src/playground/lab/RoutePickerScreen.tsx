@@ -1,9 +1,10 @@
 import { Check, ChevronRight, Info, Minus, Navigation } from 'lucide-react';
 
-import { CityMap } from '@/components/illustrations/CityMap';
 import { SafetyScoreRing } from '@/components/illustrations/SafetyScoreRing';
 import { destination, getRoute, origin, routes, type RouteKey } from '@/data/city';
 import { cn } from '@/lib/cn';
+
+import { CityMap } from './CityMap';
 
 /** Where the map must keep the route visible, in screen points. */
 const MAP_BAND = { top: 128, bottom: 472 } as const;

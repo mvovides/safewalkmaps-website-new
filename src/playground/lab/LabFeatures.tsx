@@ -9,14 +9,14 @@ import {
 } from 'lucide-react';
 
 import { ComparisonMap } from '@/components/illustrations/ComparisonMap';
-import { NavigationScreen } from '@/components/product/NavigationScreen';
-import { PhoneFrame } from '@/components/product/PhoneFrame';
 import { features } from '@/data/features';
 import { cn } from '@/lib/cn';
 import type { ThemeConfig } from '@/theme/config';
 
 import { LabSection } from './LabSection';
 import { cardClasses, iconTile } from './labStyles';
+import { NavigationScreen } from './NavigationScreen';
+import { PhoneFrame } from './PhoneFrame';
 
 const ICON: Record<string, LucideIcon> = {
   navigation: MapPinned,

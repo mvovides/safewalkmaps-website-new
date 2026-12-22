@@ -1,0 +1,378 @@
+/* ===========================================================================
+   The iOS kit the app's screens are built from.
+
+   Everything here is in iOS points: the device is laid out at its real size and scaled
+   as one, so 17px in this file is 17pt in SwiftUI. The names follow SwiftUI's own.
+   =========================================================================== */
+
+/* Stands in for SF Pro, which only Apple's own devices have. Those never download it. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
+.ios-device-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 421 / 880;
+  container-type: inline-size;
+}
+
+.ios-device {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 421px;
+  height: 880px;
+  padding: 14px;
+  border-radius: 69px;
+  /* atan2 and tan turn two lengths into the plain number a scale needs. */
+  transform: scale(tan(atan2(100cqw, 421px)));
+  transform-origin: 0 0;
+  background: #04070d;
+  box-shadow:
+    inset 0 0 0 1px #0b1220,
+    inset 0 0 0 3.5px #5b6779,
+    inset 0 0 0 4.5px #1c2432,
+    inset 0 2px 2px 3px rgb(255 255 255 / 0.32),
+    0 0 0 0.5px rgb(8 20 40 / 0.6);
+}
+
+/* A browser too old to divide lengths draws the phone for a column 20rem wide. */
+@supports not (transform: scale(tan(atan2(1px, 1px)))) {
+  .ios-device-box {
+    overflow: hidden;
+  }
+  .ios-device {
+    transform: scale(0.76);
+  }
+}
+
+.ios-button {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(90deg, #6b778a, #323c4b);
+}
+
+.ios-button-action {
+  top: 160px;
+  left: -2.5px;
+  height: 32px;
+  border-radius: 2px 0 0 2px;
+}
+
+.ios-button-up {
+  top: 220px;
+  left: -2.5px;
+  height: 62px;
+  border-radius: 2px 0 0 2px;
+}
+
+.ios-button-down {
+  top: 296px;
+  left: -2.5px;
+  height: 62px;
+  border-radius: 2px 0 0 2px;
+}
+
+.ios-button-power {
+  top: 252px;
+  right: -2.5px;
+  height: 98px;
+  border-radius: 0 2px 2px 0;
+  transform: scaleX(-1);
+}
+
+.ios-screen {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  border-radius: 55px;
+  /* Holds the blurred layers inside the corners in every browser. */
+  clip-path: inset(0 round 55px);
+  isolation: isolate;
+}
+
+/* ---- Colours: the app is shown at night ------------------------------------- */
+
+.ios {
+  --ios-label: #ffffff;
+  --ios-secondary: #b3c6e3;
+  --ios-tertiary: #8fa7cb;
+  --ios-fill: rgb(163 188 224 / 0.13);
+  --ios-fill-strong: rgb(163 188 224 / 0.22);
+  --ios-separator: rgb(163 188 224 / 0.17);
+  --ios-ground: #0a1d3c;
+  --ios-raised: #31548a;
+  --ios-tint: #35dd93;
+  --ios-tint-text: #6fe8b0;
+  --ios-tint-soft: rgb(53 221 147 / 0.16);
+  --ios-prominent: #35dd93;
+  --ios-on-prominent: #071c3b;
+  --ios-warn-text: #ffc873;
+  --ios-glass: rgb(13 34 68 / 0.74);
+  --ios-glass-edge: rgb(255 255 255 / 0.2);
+  --ios-glass-line: rgb(163 188 224 / 0.16);
+  --ios-glass-shadow: 0 12px 36px rgb(2 10 24 / 0.5), 0 1px 4px rgb(2 10 24 / 0.35);
+
+  color: var(--ios-label);
+  background: var(--ios-ground);
+  /* SF Pro where the device has it, and the nearest thing to it everywhere else. */
+  font-family: -apple-system, 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+
+/* ---- Text styles ----------------------------------------------------------- */
+
+.ios .t-headline {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.ios .t-subheadline {
+  font-size: 15px;
+  line-height: 20px;
+}
+.ios .t-footnote {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.006em;
+}
+.ios .t-caption {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+/* The brand's own numerals, for the figures that matter. */
+.ios .t-figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios .semibold {
+  font-weight: 600;
+}
+.ios .secondary {
+  color: var(--ios-secondary);
+}
+.ios .tint {
+  color: var(--ios-tint-text);
+}
+
+/* ---- Materials ------------------------------------------------------------- */
+
+.ios-glass {
+  background: var(--ios-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    inset 0 0 0 0.75px var(--ios-glass-line),
+    inset 0 1px 0.5px var(--ios-glass-edge),
+    var(--ios-glass-shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios {
+    --ios-glass: #0d2244;
+  }
+  .ios-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---- Controls -------------------------------------------------------------- */
+
+.ios-press {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform var(--duration-press-out) var(--ease-out-quint);
+}
+.ios-press:active {
+  transform: scale(0.96);
+  transition-duration: var(--duration-press-in);
+}
+.ios button:focus-visible,
+.ios [tabindex]:focus-visible {
+  outline: 3px solid var(--ios-tint);
+  outline-offset: 2px;
+}
+
+.ios-prominent {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 26px;
+  color: var(--ios-on-prominent);
+  background: var(--ios-prominent);
+  font-weight: 600;
+}
+
+/* The camera, and everything pinned to the map with it. They share one curve so a pin
+   never slides off the street it stands on. */
+.ios-camera,
+.ios-pinned {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform 620ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ios-route path {
+  transition: stroke 260ms ease-out;
+}
+
+/* ---- Sheet ----------------------------------------------------------------- */
+
+.ios-sheet {
+  position: absolute;
+  z-index: 10;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Concentric with the corner of the screen: 55 less the 8 it is held in by. */
+  border-radius: 40px 40px 47px 47px;
+  transition: height 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ios-sheet[data-dragging] {
+  transition: none;
+}
+
+.ios-grabber {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 100%;
+  height: 21px;
+  cursor: grab;
+  touch-action: none;
+}
+.ios-grabber::after {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: var(--ios-tertiary);
+  opacity: 0.5;
+  content: '';
+}
+.ios .ios-grabber:focus-visible {
+  outline: none;
+}
+.ios-grabber:focus-visible::after {
+  outline: 3px solid var(--ios-tint);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.ios-grabber:active {
+  cursor: grabbing;
+}
+
+/* ---- Hardware, over the app ------------------------------------------------- */
+
+/* The soft edge iOS puts behind the clock when a map runs up under it. */
+.ios-top-fade {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 96px;
+  background: linear-gradient(var(--ios-ground) 18%, transparent);
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+.ios-status {
+  position: absolute;
+  z-index: 40;
+  inset: 0 0 auto;
+  display: flex;
+  height: 59px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 31px 0 51px;
+  pointer-events: none;
+}
+.ios-status-time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ios-status-glyphs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ios-island {
+  position: absolute;
+  z-index: 41;
+  top: 11px;
+  left: 133.5px;
+  width: 126px;
+  height: 37px;
+  border-radius: 19px;
+  background: #000;
+  pointer-events: none;
+}
+.ios-home-indicator {
+  position: absolute;
+  z-index: 41;
+  bottom: 8px;
+  left: 127px;
+  width: 139px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ios-label);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-camera,
+  .ios-pinned,
+  .ios-sheet,
+  .ios-press,
+  .ios-route path {
+    transition: none;
+  }
+}
+
+/* ---- Score ring -------------------------------------------------------------- */
+
+.ios-ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.ios-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.ios-ring circle {
+  transition:
+    stroke-dasharray 520ms cubic-bezier(0.32, 0.72, 0, 1),
+    stroke 260ms ease-out;
+}

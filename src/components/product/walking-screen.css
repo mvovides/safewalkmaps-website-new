@@ -1,0 +1,177 @@
+/* The walking screen, in iOS points like the rest of the kit (see ios/ios.css). */
+
+.walking-picture,
+.walking-route {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+
+/* The walker, with a soft beam the way they are going. The element only turns; the beam
+   and the dot are drawn by its two halves, so the dot is always on top. */
+.walking-here {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.walking-here::before {
+  position: absolute;
+  bottom: 0;
+  left: -45px;
+  width: 90px;
+  height: 66px;
+  background: radial-gradient(circle at 50% 100%, rgb(80 150 255 / 0.7), rgb(80 150 255 / 0) 72%);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  content: '';
+}
+.walking-here::after {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  border: 3.5px solid #fff;
+  border-radius: 50%;
+  background: #2f7bf0;
+  box-shadow:
+    0 0 0 9px rgb(47 123 240 / 0.24),
+    0 3px 8px rgb(4 14 32 / 0.5);
+  content: '';
+}
+
+/* The next turn, the one thing to read at a glance. */
+.walking-turn {
+  --ios-glass: rgb(8 26 54 / 0.86);
+
+  position: absolute;
+  z-index: 6;
+  top: 58px;
+  right: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px 16px 16px;
+  border-radius: 32px;
+}
+.walking-turn p {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.walking-distance {
+  font-size: 34px;
+  line-height: 38px;
+}
+
+.walking-ahead {
+  position: absolute;
+  z-index: 6;
+  top: 160px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 20px;
+}
+
+.walking-pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ios-tint);
+}
+.walking-pulse::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ios-tint);
+  animation: walking-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  content: '';
+}
+@keyframes walking-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* What is left of the walk, and the two things to reach for on the way. */
+.walking-bar {
+  position: absolute;
+  z-index: 10;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 20px 20px 34px 22px;
+  /* Concentric with the corner of the screen, like the sheet on the route screen. */
+  border-radius: 40px 40px 47px 47px;
+}
+.walking-trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.walking-left {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.walking-left .t-figure {
+  font-size: 34px;
+  line-height: 38px;
+}
+.walking-arrive {
+  display: block;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.walking-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.walking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.walking-share,
+.walking-sos {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 25px;
+  font-weight: 600;
+}
+.walking-share {
+  background: var(--ios-fill-strong);
+}
+.walking-sos {
+  --symbol-cut: #ff453a;
+
+  color: #fff;
+  /* systemRed, as iOS draws it in the dark. */
+  background: #ff453a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walking-pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}

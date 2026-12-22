@@ -1,0 +1,145 @@
+/**
+ * One night, from dusk to first light, with a lamp for each time in it.
+ *
+ * A single strip of sky runs down the side of the list on a phone and along the
+ * top of it on a wide screen. Each stop paints its own piece of the strip, from
+ * its own colour to the next one's, so the pieces meet without a seam. The walk
+ * runs through the lamps in two halves per stop, which keeps every moving part
+ * inside the stop that reveals it.
+ */
+.night {
+  /* How far into each stop its lamp hangs, and how wide the strip is. */
+  --lamp-at: 1.5rem;
+  --strip: 4rem;
+}
+
+.night__stop {
+  display: grid;
+  grid-template-columns: var(--strip) minmax(0, 1fr);
+  column-gap: 1.25rem;
+}
+
+.night__sky {
+  position: relative;
+  background: linear-gradient(to bottom, var(--sky), var(--sky-next));
+}
+
+.night__stop:first-child .night__sky {
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.night__stop:last-child .night__sky {
+  border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+}
+
+.night__walk {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: var(--lamp-at);
+  background: rgb(var(--color-green-400));
+  transform-origin: 50% 0;
+  transition: transform 260ms linear;
+}
+
+.night__walk--on {
+  top: var(--lamp-at);
+  height: calc(100% - var(--lamp-at));
+  transition: transform 700ms var(--ease-in-out-soft) 320ms;
+}
+
+.motion-ready [data-visible='false'] .night__walk {
+  transform: scaleY(0);
+}
+
+.night__lamp {
+  position: absolute;
+  top: var(--lamp-at);
+  left: 50%;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid rgb(var(--color-navy-950));
+  border-radius: 50%;
+  background: var(--lamp);
+  transform: translate(-50%, -50%);
+}
+
+.night__glow {
+  position: absolute;
+  top: var(--lamp-at);
+  left: 50%;
+  width: var(--strip);
+  height: var(--strip);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 200 115 / 0.62),
+    rgb(255 200 115 / 0.2) 45%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+}
+
+.night__words {
+  padding-bottom: 2.5rem;
+}
+
+.night__stop:last-child .night__words {
+  padding-bottom: 0.5rem;
+}
+
+@media (min-width: 1000px) {
+  .night {
+    --lamp-at: 2.5rem;
+    --strip: 7rem;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .night__stop {
+    grid-template-rows: var(--strip) auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .night__sky {
+    background: linear-gradient(to right, var(--sky), var(--sky-next));
+  }
+
+  .night__stop:first-child .night__sky {
+    border-radius: var(--radius-2xl) 0 0 var(--radius-2xl);
+  }
+
+  .night__stop:last-child .night__sky {
+    border-radius: 0 var(--radius-2xl) var(--radius-2xl) 0;
+  }
+
+  .night__walk {
+    top: calc(50% - 2px);
+    left: 0;
+    width: var(--lamp-at);
+    height: 4px;
+    transform-origin: 0 50%;
+  }
+
+  .night__walk--on {
+    left: var(--lamp-at);
+    width: calc(100% - var(--lamp-at));
+  }
+
+  .motion-ready [data-visible='false'] .night__walk {
+    transform: scaleX(0);
+  }
+
+  .night__lamp,
+  .night__glow {
+    top: 50%;
+    left: var(--lamp-at);
+  }
+
+  .night__words,
+  .night__stop:last-child .night__words {
+    padding: 1.5rem 1.5rem 0 0;
+  }
+}

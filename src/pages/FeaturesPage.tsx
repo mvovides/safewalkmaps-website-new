@@ -11,7 +11,7 @@ export function FeaturesPage() {
     <>
       <FeatureSection headingAs="h1" />
       <ScenariosSection />
-      <ClosingSection />
+      <ClosingSection next={{ label: 'Read the questions', href: '/faq' }} />
     </>
   );
 }

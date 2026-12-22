@@ -1,53 +1,49 @@
 import { Section, SectionHeading } from '@/components/layout/Section';
-import { siteConfig } from '@/lib/config';
 
-const stages = [
-  { label: 'In beta', value: siteConfig.betaCities.join(' and ') },
-  { label: 'Next', value: 'iPhone' },
-  { label: 'Then', value: 'Wherever the data reaches' },
-];
+import { Roadmap } from './roadmap/Roadmap';
 
 export type MissionSectionProps = {
   /** `h1` when this section leads its own route. */
   headingAs?: 'h1' | 'h2';
 };
 
+/** Why SafeWalkMaps exists, and the walk it is on: where it runs now, and what comes next. */
 export function MissionSection({ headingAs = 'h2' }: MissionSectionProps = {}) {
   return (
     <Section
       id="mission"
       tone="navy"
-      spacing="large"
       lead={headingAs === 'h1'}
-      className="lamp-card"
+      // The streets in the roadmap run off both sides of the page.
+      className="lamp-card overflow-hidden pb-24 min-[700px]:pb-32"
     >
-      <SectionHeading
-        as={headingAs}
-        tone="inverse"
-        className="max-w-[56rem]"
-        title="Walking should not mean choosing between convenience and confidence."
-      />
+      <div className="grid gap-9 min-[1000px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] min-[1000px]:gap-20">
+        <SectionHeading
+          as={headingAs}
+          tone="inverse"
+          title="Walking should not mean choosing between convenience and confidence."
+          reveal
+        />
 
-      <div className="mt-9 grid max-w-[56rem] gap-6 text-body-lg text-navy-200 sm:grid-cols-2 sm:gap-12">
-        <p>
-          Most people already do this sum in their heads. They take the long way, cross the road, or
-          stay on the main street, based on whatever they happen to know about the area.
-          SafeWalkMaps does the sum properly, and shows its working.
-        </p>
-        <p>
-          The longer goal is walking directions like this anywhere, city by city, as far as the open
-          data each one publishes allows. We are starting where we can be useful.
-        </p>
+        <div
+          data-reveal-stagger
+          className="grid max-w-[56rem] gap-6 text-body-lg text-navy-200 min-[700px]:grid-cols-2 min-[700px]:gap-12 min-[1000px]:grid-cols-1 min-[1000px]:gap-6 min-[1000px]:pt-1.5"
+        >
+          <p>
+            Most people already do this sum in their heads. They take the long way, cross the road,
+            or stay on the main street, based on whatever they happen to know about the area.
+            SafeWalkMaps does the sum properly, and shows its working.
+          </p>
+          <p>
+            The longer goal is walking directions like this anywhere, city by city, as far as the
+            open data each one publishes allows. We are starting where we can be useful.
+          </p>
+        </div>
       </div>
 
-      <dl className="mt-14 grid gap-7 border-t border-line-inverse pt-8 sm:grid-cols-3 sm:gap-10">
-        {stages.map(({ label, value }) => (
-          <div key={label}>
-            <dt className="text-navy-200">{label}</dt>
-            <dd className="mt-1 font-display text-display-sm font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-12 min-[700px]:mt-6 min-[1000px]:mt-8">
+        <Roadmap />
+      </div>
     </Section>
   );
 }

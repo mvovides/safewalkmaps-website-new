@@ -1,7 +1,8 @@
+import { DaySheet } from '@/components/layout/DaySheet';
 import { ClosingSection } from '@/components/sections/ClosingSection';
-import { MapKeySection } from '@/components/sections/MapKeySection';
 import { RouteChoiceSection } from '@/components/sections/RouteChoiceSection';
 import { SafetyScoreSection } from '@/components/sections/SafetyScoreSection';
+import { SignalsSection } from '@/components/sections/SignalsSection';
 import { pageMeta } from '@/data/pageMeta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -11,14 +12,11 @@ export function SafetyScorePage() {
   return (
     <>
       <SafetyScoreSection headingAs="h1" />
-      <MapKeySection
-        id="signals"
-        title="Five things go into it."
-        lede="Each one is read street by street, for the time you are leaving. None of them is perfect, so here is what each one cannot tell you."
-        withLimits
-      />
-      <RouteChoiceSection />
-      <ClosingSection />
+      <DaySheet>
+        <SignalsSection />
+        <RouteChoiceSection />
+        <ClosingSection next={{ label: 'See the features', href: '/features' }} />
+      </DaySheet>
     </>
   );
 }

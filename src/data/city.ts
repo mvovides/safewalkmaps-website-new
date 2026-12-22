@@ -14,7 +14,7 @@
  *
  *   Fastest   496.0 units → 1.75 km → 20.96 min  → 21 min, 1.7 km
  *   Balanced  544.6 units → 1.92 km → 23.01 min  → 23 min, 1.9 km
- *   Safer     568.0 units → 2.00 km → 24.00 min  → 24 min, 2.0 km
+ *   Safest    568.0 units → 2.00 km → 24.00 min  → 24 min, 2.0 km
  *
  * at a constant 5.0 km/h (1 unit ≈ 3.52 m), rounded to the nearest minute.
  * (Verified by measuring the path data.) The displayed numbers are therefore
@@ -85,6 +85,7 @@ export type RouteFactor = {
 
 export type RouteOption = {
   key: RouteKey;
+  /** "Safest" names the highest-scoring of the three. It never means a walk without risk. */
   name: string;
   /** One-line characterisation of the route. */
   summary: string;
@@ -139,7 +140,7 @@ export const routes: RouteOption[] = [
   },
   {
     key: 'safer',
-    name: 'Safer',
+    name: 'Safest',
     summary: 'Main roads the whole way.',
     minutes: 24,
     distanceKm: 2.0,

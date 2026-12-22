@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
@@ -64,7 +64,26 @@ export type SectionHeadingProps = {
    * separate title block repeating it.
    */
   as?: 'h1' | 'h2';
+  /** Come in as the reader reaches it: a page's `h1` word by word, an `h2` in one piece. */
+  reveal?: boolean;
 };
+
+/**
+ * A page title, cut into words so each can rise a moment after the last.
+ *
+ * The heading is named whole for assistive technology, because a screen reader
+ * would otherwise stop at every word.
+ */
+function Words({ text }: { text: string }) {
+  return text.split(' ').map((word, index) => (
+    <span key={`${word}-${index}`} aria-hidden="true">
+      {index > 0 && ' '}
+      <span data-word style={{ '--word': index } as CSSProperties}>
+        {word}
+      </span>
+    </span>
+  ));
+}
 
 /** The standard section opener: a heading, and a sentence or two under it. */
 export function SectionHeading({
@@ -74,20 +93,29 @@ export function SectionHeading({
   tone = 'default',
   size = 'lg',
   as: Heading = 'h2',
+  reveal = false,
 }: SectionHeadingProps) {
   const inverse = tone === 'inverse';
+  const byWord = reveal && Heading === 'h1';
   return (
-    <header className={cn('max-w-[46rem]', className)}>
+    <header
+      className={cn('max-w-[46rem]', className)}
+      data-reveal-stagger={(reveal && !byWord) || undefined}
+    >
       <Heading
+        data-reveal={byWord ? 'words' : undefined}
+        aria-label={byWord ? title : undefined}
         className={cn(
           size === 'lg' ? 'text-display-lg' : 'text-display-md',
           inverse && 'text-white',
         )}
       >
-        {title}
+        {byWord ? <Words text={title} /> : title}
       </Heading>
       {lede && (
         <p
+          data-reveal={byWord ? '' : undefined}
+          style={byWord ? ({ '--reveal-delay': '160ms' } as CSSProperties) : undefined}
           className={cn(
             'mt-5 max-w-prose text-body-lg',
             inverse ? 'text-navy-200' : 'text-ink-secondary',

@@ -19,17 +19,18 @@ npm run dev             # http://localhost:5173
 
 ### Scripts
 
-| Script                       | What it does                                                             |
-| ---------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`                | Vite dev server with hot reload                                          |
-| `npm run build`              | Type-check, then build to `dist/`                                        |
-| `npm run preview`            | Serve the production build locally                                       |
-| `npm run lint`               | ESLint over the whole project                                            |
-| `npm run typecheck`          | TypeScript, no emit                                                      |
-| `npm run format`             | Prettier over source                                                     |
-| `npm run og`                 | Regenerate the favicon set and social preview (see below)                |
-| `npm run build:playground`   | Build the theme playground to `dist-playground/` (never part of `build`) |
-| `npm run preview:playground` | Serve that playground build locally                                      |
+| Script                       | What it does                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`                | Vite dev server with hot reload                                                     |
+| `npm run build`              | Type-check, then build to `dist/`                                                   |
+| `npm run preview`            | Serve the production build locally                                                  |
+| `npm run lint`               | ESLint over the whole project                                                       |
+| `npm run typecheck`          | TypeScript, no emit                                                                 |
+| `npm run format`             | Prettier over source                                                                |
+| `npm run og`                 | Regenerate the favicon set and social preview (see below)                           |
+| `npm run draw:town`          | Redraw the city on the app's map (see [below](#regenerating-the-city-on-the-phone)) |
+| `npm run build:playground`   | Build the theme playground to `dist-playground/` (never part of `build`)            |
+| `npm run preview:playground` | Serve that playground build locally                                                 |
 
 The theme playground is served in dev at `/playground.html`; see
 [`docs/theme-playground.md`](docs/theme-playground.md).
@@ -92,7 +93,7 @@ src/
     illustrations/  the city map, the map key, route lines, feature drawings, score ring
     layout/         page shell, sections, footer, legal page template
     navigation/     header and phone menu
-    product/        iPhone frame and the app screens inside it
+    product/        the app screens and their map; `ios/` is the phone, sheet and glyphs
     sections/       one file per page section; `hero/journey/` is the opening
     ui/             buttons, chips, accordion, fields, segmented tabs, the dark card
   data/             all site copy, page titles and the illustrative route geometry
@@ -103,6 +104,7 @@ src/
   services/         waitlist and contact transport
   styles/           global CSS
   theme/            design tokens, as data
+  town/             the rules the city on the phone is drawn from (never loaded by the site)
 scripts/            per-page HTML at build time; one-off brand asset generation
 public/             icons, social preview, robots, sitemap, manifest
 ```
@@ -111,7 +113,10 @@ public/             icons, social preview, robots, sitemap, manifest
 
 All copy is in `src/data/`, separate from the components that render it:
 
-- `city.ts` — the three illustrative routes and the street geometry behind every phone mockup
+- `city.ts` — the three illustrative routes, and the flat street map in the illustrations
+- `walks.ts`, `walkProfiles.ts` — the same three walks as the app shows them, stretch by stretch
+- `townMap.ts` — where those walks cross the pictures of the city; generated, not edited
+- `walking.ts` — how far along the Safest walk the walking screen is, and the time it shows
 - `signals.ts` — the five things a score reads, their weights, and what each cannot tell you
 - `features.ts`, `faq.ts`, `legal.ts`, `navigation.ts` — section copy
 - `pageMeta.ts` — every page's title and description, read by the page and by the build
@@ -173,7 +178,9 @@ Rules worth keeping if you extend this:
 Measured on the production build in headless Chromium with the CPU slowed four times,
 scrolling the whole home page: median and 99th-percentile frame 16.7 ms at 390×844 and at
 1440×900, no long tasks, no layout shift. The home page is 10.3 screens long on a phone and
-7.5 on a desktop. The JavaScript for the home page is about 89 kB gzipped.
+7.5 on a desktop. The JavaScript for the home page is about 93 kB gzipped.
+The pictures of the city on the phones are loaded lazily, at one of two sizes by screen density:
+96 or 163 kB for the route screen, and 62 or 100 kB for the walking screen on the Features page.
 
 ---
 
@@ -194,6 +201,15 @@ npm run og
 rm scripts/icon.svg
 ```
 
+## Regenerating the city on the phone
+
+The night city in the app mockups is worked out from rules in `src/town/` and saved as pictures,
+because doing it in the browser took about a second on a phone. There are two, each from its own
+camera in `src/town/draw.tsx`: the whole journey for the route screen, and the street ahead for the
+walking screen. After changing the town, a walk or a camera, run `npm run draw:town` with
+Playwright installed as above, and commit what it writes to `src/assets/town/` and
+`src/data/townMap.ts`. `src/town/draw.test.ts` fails until you do.
+
 ---
 
 ## Responsible messaging
@@ -203,6 +219,9 @@ This is a personal-safety product, so the copy has rules. They are not stylistic
 - A Safety Score is **relative guidance from available data**, never a guarantee.
 - Never imply a route is "safe", that a high score prevents harm, or that a lower-scoring
   street is inherently dangerous.
+- The three routes are called **Fastest, Balanced and Safest**. "Safest" is the name of the one that
+  scores highest of the three. Everywhere else, compare: a route is safer than another, or scores
+  higher, and never "safe".
 - SafeWalkMaps is **not** an emergency service and does not replace one.
 - Demo figures carry the `ILLUSTRATIVE_NOTE` disclaimer wherever they appear.
 - Every feature is described as being built and tested in the beta, and SOS carries a plain

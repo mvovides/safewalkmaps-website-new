@@ -1,3 +1,4 @@
+import { DaySheet } from '@/components/layout/DaySheet';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { MissionSection } from '@/components/sections/MissionSection';
 import { PrivacySection } from '@/components/sections/PrivacySection';
@@ -10,10 +11,12 @@ export function AboutPage() {
   return (
     <>
       <MissionSection headingAs="h1" />
-      <PrivacySection />
-      {/* No closing CTA here: the contact form is already an ask, and a second
-          one stacked under it reads as noise. */}
-      <ContactSection />
+      <DaySheet>
+        <PrivacySection />
+        {/* No closing CTA here: the contact form is already an ask, and a second
+            one stacked under it reads as noise. */}
+        <ContactSection />
+      </DaySheet>
     </>
   );
 }

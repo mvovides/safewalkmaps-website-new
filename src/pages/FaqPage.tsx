@@ -35,7 +35,7 @@ export function FaqPage() {
   return (
     <>
       <FaqSection headingAs="h1" />
-      <ClosingSection />
+      <ClosingSection next={{ label: 'How the score works', href: '/safety-score' }} />
     </>
   );
 }

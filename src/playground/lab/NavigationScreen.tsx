@@ -1,7 +1,8 @@
 import { CornerUpRight, Share2, ShieldAlert } from 'lucide-react';
 
-import { CityMap } from '@/components/illustrations/CityMap';
 import { getRoute } from '@/data/city';
+
+import { CityMap } from './CityMap';
 
 const MAP_BAND = { top: 190, bottom: 600 } as const;
 const route = getRoute('safer');

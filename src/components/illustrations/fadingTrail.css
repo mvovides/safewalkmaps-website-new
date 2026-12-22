@@ -1,0 +1,67 @@
+/**
+ * The walker and the line behind them move together, so both run at one steady
+ * pace: the stops below are each corner's distance along the route.
+ */
+.trail__line {
+  /* A dash a fifth of the route long, ending where the walker stands. */
+  stroke-dasharray: 0.2 2;
+  stroke-dashoffset: -0.8;
+}
+
+.trail__walker {
+  transform: translate(500px, 176px);
+}
+
+.motion-ready [data-visible] .trail__line {
+  animation: trail-line 3600ms linear 250ms both paused;
+}
+
+.motion-ready [data-visible] .trail__walker {
+  animation: trail-walker 3600ms linear 250ms both paused;
+}
+
+.motion-ready [data-visible='true'] :is(.trail__line, .trail__walker) {
+  animation-play-state: running;
+}
+
+@keyframes trail-line {
+  from {
+    stroke-dashoffset: 0.2;
+  }
+
+  to {
+    stroke-dashoffset: -0.8;
+  }
+}
+
+@keyframes trail-walker {
+  0% {
+    transform: translate(40px, 236px);
+  }
+
+  15.63% {
+    transform: translate(150px, 236px);
+  }
+
+  37.22% {
+    transform: translate(150px, 84px);
+  }
+
+  68.75% {
+    transform: translate(372px, 84px);
+  }
+
+  81.82% {
+    transform: translate(372px, 176px);
+  }
+
+  100% {
+    transform: translate(500px, 176px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-visible] :is(.trail__line, .trail__walker) {
+    animation: none;
+  }
+}

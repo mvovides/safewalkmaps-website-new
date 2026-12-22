@@ -1,8 +1,7 @@
+import { mapPalette } from '@/components/illustrations/mapPalette';
+import { RouteEndpoint, RouteLine } from '@/components/illustrations/RouteLine';
 import { destination, origin, parkBlock, routes, streets, type RouteKey } from '@/data/city';
 import { cn } from '@/lib/cn';
-
-import { mapPalette } from './mapPalette';
-import { RouteEndpoint, RouteLine } from './RouteLine';
 
 /** Bounding box of every route, used to fit the map into a viewport band. */
 const ROUTE_BOX = { x: 54, y: 56, width: 288, height: 280 } as const;

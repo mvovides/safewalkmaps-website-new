@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { renderWithRouter } from '@/test/renderWithRouter';
@@ -32,9 +32,24 @@ describe('waitlist cross-links', () => {
     },
   );
 
-  it('leaves the hero secondary link on the page it renders on', () => {
+  it('offers a page to go on to beside the waitlist, only when it is given one', () => {
+    const { unmount } = renderWithRouter(<ClosingSection />);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    unmount();
+
+    renderWithRouter(<ClosingSection next={{ label: 'See the features', href: '/features' }} />);
+    expect(screen.getByRole('link', { name: 'See the features' })).toHaveAttribute(
+      'href',
+      '/features',
+    );
+    expect(waitlistLink()).toHaveAttribute('href', '/#waitlist');
+  });
+
+  it('asks for one thing in the hero: the waitlist', () => {
     renderWithRouter(<HeroSection />);
-    const secondary = screen.getByRole('link', { name: /see how it works/i });
-    expect(secondary).toHaveAttribute('href', '#how-it-works');
+    const hero = screen.getByRole('region', { name: /the safer route/i });
+    const links = within(hero).getAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent('Join the iOS waitlist');
   });
 });

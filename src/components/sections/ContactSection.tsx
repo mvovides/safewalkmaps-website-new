@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react';
+import { Bug, Mail, MapPinPlus, MessageCircleQuestion, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Section } from '@/components/layout/Section';
@@ -10,6 +10,19 @@ import { sendContactMessage, validateEmail } from '@/services/waitlist';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
+/** First words for the message, in plain sight in the box and free to be changed. */
+const starters: { label: string; text: string; icon: LucideIcon }[] = [
+  { label: 'Question', text: 'I was wondering ', icon: MessageCircleQuestion },
+  { label: 'Bug', text: 'Something went wrong when ', icon: Bug },
+  { label: 'City', text: 'Please come to ', icon: MapPinPlus },
+];
+
+/** Nothing written yet: an empty box, or a starter nobody carried on from. */
+function isBlank(message: string): boolean {
+  const written = message.trim();
+  return !written || starters.some(({ text }) => text.trim() === written);
+}
+
 export function ContactSection() {
   const [status, setStatus] = useState<Status>('idle');
   const [emailError, setEmailError] = useState<string | undefined>();
@@ -17,12 +30,23 @@ export function ContactSection() {
   const [formError, setFormError] = useState<string | undefined>();
   const [simulated, setSimulated] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
   // The form, and the button that had focus, are gone once this panel replaces them.
   useEffect(() => {
     if (status === 'success') successRef.current?.focus({ preventScroll: true });
   }, [status]);
+
+  // Never writes over something the visitor has typed.
+  function start(text: string) {
+    const box = messageRef.current;
+    if (!box) return;
+    if (isBlank(box.value)) box.value = text;
+    setMessageError(undefined);
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,7 +56,7 @@ export function ContactSection() {
     const message = String(data.get('message') ?? '');
 
     const invalidEmail = validateEmail(email);
-    const invalidMessage = message.trim() ? undefined : 'Please add a message.';
+    const invalidMessage = isBlank(message) ? 'Please add a message.' : undefined;
     setEmailError(invalidEmail);
     setMessageError(invalidMessage);
     setFormError(undefined);
@@ -58,8 +82,8 @@ export function ContactSection() {
 
   return (
     <Section id="contact" className="pt-0">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-        <div>
+      <div className="grid gap-9 min-[1000px]:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] min-[1000px]:gap-20">
+        <div data-reveal-stagger>
           <h2 className="text-display-md text-ink-primary">Get in touch.</h2>
           <p className="mt-5 max-w-prose text-body-lg text-ink-secondary">
             A question, a bug, or a city you want us to cover next. We read everything, and a person
@@ -67,14 +91,14 @@ export function ContactSection() {
           </p>
           <a
             href={`mailto:${siteConfig.contactEmail}`}
-            className="mt-7 inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-line-strong bg-surface px-5 py-2.5 font-medium text-ink-primary transition-colors duration-base hover:border-navy-300 hover:bg-navy-50"
+            className="tappable mt-7 inline-flex min-h-12 touch-manipulation items-center gap-2.5 rounded-pill border border-line-strong bg-surface px-5 font-medium text-ink-primary hover:border-navy-300 hover:bg-navy-50 active:scale-[0.97] motion-reduce:active:scale-100"
           >
             <Mail aria-hidden="true" className="h-4 w-4 text-navy-700" />
             {siteConfig.contactEmail}
           </a>
         </div>
 
-        <div>
+        <div data-reveal>
           {status === 'success' ? (
             <div
               ref={successRef}
@@ -129,7 +153,25 @@ export function ContactSection() {
                 >
                   Message
                 </label>
+                <div role="group" aria-label="Start with" className="flex flex-wrap gap-2 pb-1">
+                  {starters.map(({ label, text, icon: Icon }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => start(text)}
+                      className="tappable inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-pill border border-line bg-surface px-3 text-body-sm font-medium text-ink-primary hover:border-navy-300 hover:bg-navy-50 active:scale-[0.96] motion-reduce:active:scale-100 sm:px-4"
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="h-4 w-4 text-navy-700"
+                        strokeWidth={1.75}
+                      />
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <textarea
+                  ref={messageRef}
                   id="contact-message"
                   name="message"
                   rows={5}

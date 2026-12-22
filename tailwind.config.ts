@@ -129,6 +129,8 @@ const config: Config = {
         '2xl': 'var(--radius-2xl)',
         '3xl': 'var(--radius-3xl)',
         phone: 'var(--radius-phone)',
+        // The corner of the drawn iPhone, 69 points on 421 × 880, at whatever size it is shown.
+        device: '16.39% / 7.84%',
         pill: 'var(--radius-pill)',
         control: 'var(--radius-control)',
         card: 'var(--radius-card)',

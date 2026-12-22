@@ -1,12 +1,16 @@
 # Implementation progress
 
-**Current state (2026-12-18).** Branch `website-refinement-claude`, not merged, not pushed, not
-deployed. The site has been rebuilt in the "After dark" direction and passes lint, type-check,
-282 tests and a production build. What is still open before it can replace the live site is in
+**Current state (2026-12-22).** `main` holds the "After dark" rebuild and the favicon fix. Branch
+`website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
+score, Features, About and FAQ pages; it is not merged, and passes lint, type-check,
+375 tests and a production build. What is still open before the site can replace the live one is
+in [`before-launch.md`](before-launch.md).
+
+**Waiting on a decision:** which map the iOS app will use. See section 7 of
 [`before-launch.md`](before-launch.md).
 
 The newest work is described last, under
-[Refinement before replacing the live site](#refinement-before-replacing-the-live-site).
+[The walking screen, and lit roads that show](#the-walking-screen-and-lit-roads-that-show).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -20,7 +24,7 @@ describing code that the rebuild replaced.
 | Brand marks      | Icon traced from `safewalkmaps_logo.svg`; wordmark set as live text matching the horizontal lockup, in a bundled subset of Inter ExtraBold.                                |
 | Homepage         | The opening, the hero, the map key, the two-route comparison, four feature cards and the waitlist. Real copy throughout.                                                   |
 | Motion           | No animation library. A scroll-driven opening written for this site, one reveal observer, CSS transitions. A still alternative under reduced motion.                       |
-| Product mockups  | Route picker and night navigation screens, built from DOM elements at iPhone proportions.                                                                                  |
+| Product mockups  | The route screen and the walking screen, both over a drawn 3D city at night, at iPhone proportions.                                                                        |
 | Forms            | Waitlist and contact, with validation, loading, success and error states, behind a transport-agnostic service.                                                             |
 | Supporting pages | `/safety-score`, `/features`, `/about`, `/faq`, `/privacy` and `/terms`, which with `/` make the seven public routes, plus a 404 that answers with a real 404 status.      |
 | SEO              | One HTML file per page with its own title, description, canonical link and share tags. JSON-LD (`FAQPage` is in the `/faq` file itself), robots, sitemap, manifest.        |
@@ -567,3 +571,262 @@ and the hosting rules on an actual Vercel preview.
   predate this layout.
 
 Launch blockers and other open decisions are in `docs/before-launch.md`.
+
+## Phone navigation, after testing on a phone
+
+Branch: `website-improvement`, from `main` at `d90e5c0`. 2026-12-20. Not merged or pushed.
+
+On a real phone the header, its menu button and the menu felt slightly glitchy. The brief: fold
+the phone header into one round button as the page scrolls, redesign the menu with icons, add
+Home to both navigations, and reuse the Marvian Tech site's header logic rather than invent new
+logic. The desktop header was to stay as it is, apart from Home.
+
+### What changed
+
+- **Home**, with a house icon, leads both navigations and goes to `/` from any page. All five
+  items mark the page you are on in the same way (`aria-current="page"`). Pages the navigation
+  does not list, such as `/privacy`, mark nothing.
+- **The phone header folds.** `src/hooks/useHeaderScroll.ts` ports the scroll logic of Marvian
+  Tech's `HeaderSurface`. The capsule folds after the page has moved 48 px and the reader has
+  kept scrolling down for 32 px. It opens again after 16 px back up, or within 12 px of the top.
+  Distances start again when the direction changes, so jitter never flips it. One addition: the
+  position is clamped to the page, so Safari's bounce at the bottom does not read as scrolling
+  back up. The surface's left edge slides to the button in 300 ms, while the logo and the
+  waitlist pill fade, blur slightly and drift out.
+- **The menu is a card** that opens out of the button. It starts clipped to the button's round
+  end and opens with Marvian Tech's drawer curve: 400 ms to open, 240 ms to close. Each item has
+  an icon, a label and a one-line hint. The icons are a house, a gauge, a route, an "i" and a
+  speech bubble. The score gets a gauge rather than a shield, so it does not read as a safety
+  promise. The waitlist button and "In beta in London and Sheffield" sit at the foot.
+- **It closes** when an item is chosen, on a tap outside it, on Escape (focus goes back to the
+  button), and when focus leaves it. Opening it moves focus to the first item without scrolling
+  the page.
+- **Its colour** follows the header's light or dark tone at the moment it opens, and holds while
+  it is open, so it does not switch if the page moves beneath it.
+- **A link to the page already showing** now goes back to its top, or to its `#section`. Before,
+  nothing happened. Testing Home on the home page brought this up.
+
+### Where it departs from Marvian Tech
+
+- The fold moves the surface's left edge instead of clipping it, so the folded circle keeps its
+  full outline and blur.
+- At the top of a page this site's capsule has no surface, so a menu closed there fades out as
+  it finishes folding, instead of leaving a bare circle behind.
+- The colour hold described above. Marvian Tech's header has only one tone.
+- The two-bar menu icon is this site's own.
+
+### Removed
+
+- The page no longer locks its scrolling while the menu is open, as on Marvian Tech: a tap
+  outside closes the menu instead. `useLockBodyScroll` had no other user and was deleted.
+- The full-screen overlay element behind the menu. A wide shadow on the card dims the page in
+  the same way, without a fixed element that Safari can pick up as the colour of its toolbars.
+
+### Verified
+
+Lint, type-check, 321 tests and a production build pass. New tests cover Home, the current-page
+marks, every fold case above (including the bounce, which fails without the clamp), the colour
+hold, each way of closing, and the same-page link (which fails without the fix).
+
+In Playwright's WebKit with iPhone profiles, and in Chromium, on Windows, against the dev server
+and the production build:
+
+- iPhone SE (320 px), 13 mini, 14, 17 Pro and 17 Pro Max, and an iPhone 14 held sideways: no
+  sideways scrolling. The card is 294 to 296 px wide. Held sideways, it is capped at the screen
+  height and scrolls.
+- Frame-by-frame captures of folding, opening out, opening and closing (both folded and at the
+  top), and following a link: no doubled surfaces, jumps or flashes.
+- A stress run: random bursts of fast scrolling, jitter, quick changes of direction, eleven fast
+  taps on the button, scrolling with the menu open, outside taps, Escape, and every menu item
+  followed to its page (it arrives at the top, with the menu shut, the header open and the right
+  item marked). No console errors.
+- The desktop header at 768, 1024 and 1440 px is pixel-identical before and after the change to
+  the shared header styles. Home fits at 768 px.
+- Reduced motion: the fold, opening and closing happen at once, without blur or drift.
+- Keyboard, in Chromium: Tab goes through the items in order, then leaves the card, which closes
+  it. The focus ring shows in both tones. WebKit skips links on Tab by default, as Safari does.
+
+Not verified, and worth checking on a real iPhone in Safari: the frosted blur behind the folded
+button (Playwright's WebKit on Windows does not draw `backdrop-filter`, so the blur was only seen
+in Chromium), momentum scrolling, and the toolbars sliding away while the header folds.
+
+### Known issues
+
+- Two tests in `src/App.test.tsx`, "arms the scroll reveals" and "marks every reveal element
+  visible", sometimes timed out when the whole suite ran. Fixed in the pass below: they waited
+  one second for source that can take longer to compile while the other tests are running.
+- On a Windows checkout with `core.autocrlf=true`, `npm run format:check` flags almost every
+  file, because the working copies have CRLF line endings. The stored files use LF. With
+  `--end-of-line auto`, only `Logo.tsx`, `SafetyScoreRing.tsx` and `web3forms.ts` fail, as before.
+- `feature/home-nav-and-light-safety-score`, an older branch that was never merged, adds its own
+  Home item. This branch supersedes that part of it.
+
+---
+
+## The pages behind the home page
+
+Branch: `website-improvement`. 2026-12-21. Not merged. GitHub has this branch up to the navigation work before it.
+
+The brief: bring Safety score, Features, About and FAQ up to the standard of the home page,
+phones first, with quick page changes and a character for each page inside one design.
+
+### Shared
+
+- **Page changes cross-fade** in 260 ms, from either navigation. `src/hooks/useShownLocation.ts`
+  loads the next page before it swaps, so there is no blank frame, and the header holds still.
+  Back and forward, reduced motion, and links within a page change at once. Browsers without view
+  transitions fade the new page in.
+- **Reveals gained parts.** Inside any revealed block a line can draw itself (`data-draw`), a bar
+  can grow (`data-grow`) and a lamp can come on (`data-light`), in an order set by `--play`. It is
+  still one observer and CSS transitions, with no animation library.
+- **New shared pieces:** `IconTile` (the phone menu's icon tile), `JumpLinks` (the parts of a page
+  as a row of icons), `DaySheet` (the white sheet over a night section, from the home page).
+- **`ClosingSection`** ends in a small drawing of a walk to a lit door, and takes a `next` link, so
+  each page leads on: score to features, features to questions, questions to score.
+
+### Page by page
+
+- **Safety score: how it is worked out.** The ring draws and gives its reasons. Two walks are shown
+  stretch by stretch, so a good average cannot hide a bad street. The five signals sit beside a
+  map that follows the reading. On phones the route picker leads, with the figures under it.
+- **Features: a night with the app.** Links to each feature, drawings that play, a report to file
+  in the page (nothing is sent, and it says so), and the five situations on one strip of sky from
+  dusk to first light. The SOS warning is unchanged in wording and now has an icon.
+- **About: where this is going.** The plan is a walk: lit streets for the beta, dotted lines through
+  dark ones for what comes next. The privacy drawing shows a trail that closes up behind the
+  walker. The contact form offers first words for a question, a bug or a city. They go in the
+  message box in plain sight, never replace typed text, and are not accepted as a message alone.
+- **FAQ: straight answers.** "Does a high Safety Score mean a route is safe?" is answered outright
+  with a very large "No,". The rest are in three groups. Questions open one by one, so opening one
+  never moves another. `/faq#cost` opens that question. Answers keep their wording; the structured
+  data follows the new order.
+
+### Fixed on the way
+
+- "See how it works" on the home page landed with a dark header over the white sheet.
+- The phone mockup's lower corners showed square in Chromium inside a rounded sheet.
+- The two tests that sometimes timed out, described under Known issues above.
+
+### Verified
+
+Lint, type-check, 346 tests, and the production and playground builds. On the production build:
+
+- All five pages at 320, 390, 820 and 1440 px in Chromium, and 390 and 820 px in Playwright's
+  WebKit: no sideways scrolling, no content left hidden, no console errors. The four pages were
+  also looked at by eye at these widths and at 1024 px.
+- Page changes through both navigations: the new page is in place 40 to 75 ms after the press in
+  Chromium and 60 to 120 ms in WebKit, and the fade is over within 0.6 s.
+- Scrolling each page at phone size with the processor slowed four times: median frame 16.7 ms, no
+  long tasks. The worst frame on the four pages was 39 ms.
+- Reduced motion: everything is shown at once and nothing keeps moving.
+- Keyboard: every stop is on screen with a visible focus ring.
+- axe at 390 and 1440 px: one finding, the contrast of the green in the logo's wordmark, which is
+  the brand's own and was there before.
+
+Not verified: a real iPhone. See section 6 of `before-launch.md`.
+
+### Worth knowing
+
+- Phone page lengths, in screens: Safety score 8.9 (was 7.8), Features 7.6 (was 6.8), About 5.4,
+  FAQ 4.8.
+- The route buttons inside the phone mockup are small, as they were. On phones the same choice is
+  offered by full-size tabs beside it.
+
+---
+
+## One call to action, and five app concepts
+
+Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
+
+- **The hero has one button**, the waitlist. "See how it works" is gone from it. The button fills
+  the column on a phone and is a broad pill from 640 px up. On a phone the mockup now starts 64 px
+  higher. The section it linked to is still there, and the footer still links to it.
+- **Five working concepts** for the app's main screen, at `/concepts.html` in development. They are
+  described in `docs/app-concepts.md`. Both were deleted once one was chosen; they are in the
+  history before the commit that removed them.
+- `src/concepts/` holds all of it: `town/` (the map and the three walks), `ios/` (the phone, glass,
+  sheet and glyphs, in iOS points), `screens/` (one file per concept) and `showcase/` (the page).
+
+### Verified
+
+Lint, type-check, 378 tests, and the production and playground builds. The production build
+contains none of the concepts.
+
+- The hero at 320, 390, 820, 1024 and 1440 px in Chromium.
+- The showcase at 320, 390, 820, 1024, 1200 and 1920 px in Chromium: no sideways scrolling, no console errors.
+- Dragging the sheet, the slider and the stretch ribbon with a pointer, in Chromium and in
+  Playwright's WebKit; the same controls from the keyboard, in tests.
+- Reduced motion: nothing slides or fades.
+- On a processor slowed four times, scrolling past a concept holds 16.7 ms a frame.
+
+Not verified: a real iPhone. Playwright's WebKit on Windows draws neither the glass blur nor
+variable font weights, so both were only seen in Chromium.
+
+---
+
+## The chosen app screen
+
+Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
+
+The choice was Homeward's screen over Skyline's 3D city, and "Safest" as the route's name
+everywhere.
+
+- **The new screen** is in the hero and in "You pick the route" on the Safety score page.
+- **The city is drawn ahead of time.** `npm run draw:town` writes two pictures (89 and 152 kB) and
+  `src/data/townMap.ts`, which says where the walks cross them. `src/town/draw.test.ts` fails when
+  the walks and the file part ways.
+- **"Safest"** names the highest-scoring route in the opening, the comparison, the score page, the
+  FAQ and the phone. The headline and tagline still say "the safer route", which compares and is
+  not the route's name. The README has the rule.
+- **Moved:** the phone kit is in `src/components/product/ios/`, the town's rules are in `src/town/`,
+  and what the app says about each walk is in `src/data/walks.ts`. The old route picker went to
+  `src/playground/lab/`, the only page that still shows it.
+- **Inter** is now a dependency: one 48 kB file that stands in for SF Pro. Apple's own devices have
+  SF Pro and do not download it.
+
+### Verified
+
+Lint, type-check, 389 tests, and the production and playground builds.
+
+- The home and Safety score pages at 320, 390, 820, 1024 and 1440 px and at 844×390, in Chromium
+  and in Playwright's WebKit, on the production build: the phone fits its column, nothing scrolls
+  sideways, and the page's own code logs no errors.
+- Choosing a route by touch, dragging the sheet, and dragging along the ribbon, in both.
+- Reduced motion: nothing slides or fades.
+- On a processor slowed four times at 390×844, against the build from before the change: largest
+  content at 1.2 to 1.4 s (was 1.1 to 1.3 s), median frame 16.7 ms while scrolling to the phone (the
+  same), and 409 kB loaded instead of 201 kB, nearly all of it the picture and Inter.
+
+Not verified: a real iPhone.
+
+## The walking screen, and lit roads that show
+
+Branch: `website-improvement`. 2026-12-22. Not merged, and not on GitHub yet.
+
+- **The Safest route now visibly runs on lit roads.** It always did in the data, but from the
+  leaning camera the houses in front hid those roads, so the route seemed to cross dark blocks.
+  Buildings are drawn at 55% of their height. The route screen's pictures grew to 96 and 163 kB.
+- **The walking screen** replaces the old navigation phone on the Features page, with the same
+  content in the new look: the next turn, the note about the street ahead, time left, the score,
+  Share walk and SOS. It stands 120 m short of the Safest walk's first turn, over a second picture
+  drawn from a closer camera (62 and 100 kB). Its figures follow from the walk: 1.0 km of 2.0 left
+  is 12 minutes, so the clock says 23:53 and arrival stays 00:05.
+- **The Features panel** now cuts the phone off just below its bottom bar. Before, it hid the lower
+  third, so the score, Share walk and SOS never showed.
+- **Moved:** the old navigation phone, its frame and its map went to `src/playground/lab/`.
+- **Removed:** what only the five concepts used, including the day colours. The phones came out
+  pixel for pixel the same.
+
+### Verified
+
+Lint, type-check, 375 tests, and the production and playground builds.
+
+- The Features page at 320, 390, 820, 1024 and 1440 px in Chromium: the phone and its bottom bar
+  fit, nothing scrolls sideways, the right picture loads for the screen density, no errors.
+- The same at 390 px in Playwright's WebKit, with reduced motion: the pulse stops. This WebKit
+  build on Windows draws every variable font on the site at one weight, the page headings too, so
+  it cannot show whether the weights are right.
+- The hero and Safety score phones after the buildings came down, at 1280 px, with each route
+  chosen and the sheet up.
+
+Not verified: a real iPhone, and the Features page's loading time on a slow phone.

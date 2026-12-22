@@ -15,6 +15,12 @@ function renderAt(path: string) {
 const REVEALS = '[data-reveal], [data-reveal-stagger]';
 
 /**
+ * A cold route's source is compiled on demand, while every other test file is
+ * using the same processor. That can take longer than the usual second.
+ */
+const coldHeading = () => screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
+
+/**
  * Renders a lazy route the way a first-time visitor meets it: the chunk is still
  * in flight, so Suspense is showing its fallback.
  *
@@ -36,7 +42,7 @@ function renderCold(path: string) {
 describe('App on a first visit to a lazy route', () => {
   it('arms the scroll reveals for the elements that arrive with the page', async () => {
     const { container } = renderCold('/features');
-    await screen.findByRole('heading', { level: 1 });
+    await coldHeading();
 
     // Armed means the layout has marked each element, hidden or already shown.
     // Which of the two depends on a frame this test does not wait for.
@@ -51,7 +57,7 @@ describe('App on a first visit to a lazy route', () => {
   it('marks every reveal element visible when the visitor prefers reduced motion', async () => {
     emulateReducedMotion();
     const { container } = renderCold('/safety-score');
-    await screen.findByRole('heading', { level: 1 });
+    await coldHeading();
 
     await waitFor(() => {
       const reveals = container.querySelectorAll(REVEALS);

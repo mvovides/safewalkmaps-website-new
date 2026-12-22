@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLocation, type Location } from 'react-router-dom';
 
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -23,11 +23,40 @@ const HASH_TARGET_MAX_FRAMES = 60;
 /**
  * Restores scroll position on route change, and honours a `#hash` target once
  * the new route has actually painted.
+ *
+ * Following a link to the address already showing counts as well: the router
+ * gives that navigation a new `key`, and the page starts again from its top or
+ * its `#hash`. Without it, Home on the home page, or a page's own link in the
+ * menu, would only close the menu and leave the reader where they were.
+ *
+ * Moving to another page happens in a layout effect and never animates the
+ * scroll. The page transition takes its picture of the new page as soon as that
+ * page is in the DOM, so the position has to be right by then; and gliding down
+ * a page the reader has only just arrived on, past everything above the target,
+ * is a long way to travel for one link.
  */
-function useRouteScroll(): void {
-  const { pathname, hash } = useLocation();
+function useRouteScroll({ pathname, hash, key }: Location): void {
+  const previousPath = useRef(pathname);
+  // Set when the layout effect has already gone to the `#hash` target.
+  const arrived = useRef(false);
+
+  useLayoutEffect(() => {
+    arrived.current = false;
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      arrived.current = true;
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      arrived.current = !hash;
+    }
+  }, [pathname, hash, key]);
 
   useEffect(() => {
+    if (arrived.current) return undefined;
     if (hash) {
       const id = hash.slice(1);
       let framesLeft = HASH_TARGET_MAX_FRAMES;
@@ -55,13 +84,20 @@ function useRouteScroll(): void {
       frame = requestAnimationFrame(seek);
       return () => cancelAnimationFrame(frame);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     return undefined;
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 }
 
-export function SiteLayout({ children }: { children: ReactNode }) {
-  useRouteScroll();
+export type SiteLayoutProps = {
+  children: ReactNode;
+  /** The location of the page being shown, when that is not the address yet. */
+  location?: Location;
+};
+
+export function SiteLayout({ children, location }: SiteLayoutProps) {
+  const address = useLocation();
+  useRouteScroll(location ?? address);
   useScrollReveal();
 
   return (

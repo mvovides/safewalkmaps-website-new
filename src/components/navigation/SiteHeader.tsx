@@ -3,15 +3,20 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { Logo } from '@/components/brand/Logo';
 import { ButtonLink } from '@/components/ui/Button';
-import { navLinks } from '@/data/navigation';
+import { homeLink, primaryLinks } from '@/data/navigation';
+import { useHeaderScroll } from '@/hooks/useHeaderScroll';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useNavOverDark } from '@/hooks/useNavOverDark';
 import { cn } from '@/lib/cn';
 
 import { MobileMenu } from './MobileMenu';
+import { navIcons } from './navIcons';
 
 /** Pixels scrolled before the capsule takes on its glass surface. */
 const CONDENSE_AT = 12;
+
+/** Home leads the links with its icon; the other links are words alone. */
+const HomeIcon = navIcons[homeLink.icon];
 
 type Box = { left: number; width: number };
 
@@ -22,17 +27,33 @@ type Box = { left: number; width: number };
  * once content moves under it, it turns to glass, light or dark to match what
  * is behind it. A soft marker (the glider) follows the pointer or the keyboard
  * between links and comes back to rest on the current page.
+ *
+ * On a phone the capsule folds into its menu button while the reader scrolls
+ * down, and opens again when they scroll back up (useHeaderScroll, index.css).
  */
 export function SiteHeader() {
   const { pathname } = useLocation();
-  const [condensed, setCondensed] = useState(false);
+  const { scrolled, mobileState } = useHeaderScroll(CONDENSE_AT);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   // "/features/" and "/features" are the same page to the router and to us.
   const current = pathname.replace(/\/+$/, '') || '/';
-  const activePath = navLinks.some((link) => link.path === current) ? current : null;
-  const inverted = useNavOverDark();
+  const activePath = primaryLinks.some((link) => link.path === current) ? current : null;
+
+  // The open menu keeps the tone it opened in. The page can still move under
+  // it, and a card that turned from white to navy under the reader's thumb
+  // would read as a glitch.
+  const overDark = useNavOverDark();
+  const [menuDark, setMenuDark] = useState(overDark);
+  const inverted = menuOpen ? menuDark : overDark;
+  const onMenuOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) setMenuDark(overDark);
+      setMenuOpen(open);
+    },
+    [overDark],
+  );
 
   // The link under the pointer or holding focus; the current page otherwise.
   const [pointedPath, setPointedPath] = useState<string | null>(null);
@@ -50,25 +71,6 @@ export function SiteHeader() {
     if (glider) lastGlider.current = glider;
     wasShown.current = glider !== null;
   }, [glider]);
-
-  // One passive scroll listener, coalesced into a single rAF, flipping one
-  // boolean — cheap enough to leave running for the whole session.
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        setCondensed(window.scrollY > CONDENSE_AT);
-        frame = 0;
-      });
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
 
   const measureGlider = useCallback(() => {
     const item = gliderPath
@@ -121,24 +123,16 @@ export function SiteHeader() {
         if (menuOpen && next && !headerRef.current?.contains(next)) setMenuOpen(false);
       }}
     >
-      {/* Behind the open menu: dims the page, and closes the menu when tapped. */}
-      <div
-        aria-hidden="true"
-        onClick={() => setMenuOpen(false)}
-        className={cn(
-          'fixed inset-0 -z-10 bg-navy-950/30 transition-opacity duration-base md:hidden',
-          menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
-        )}
-      />
-
       <div
         className={cn('nav-capsule', inverted && 'on-navy')}
         data-tone={inverted ? 'dark' : 'light'}
-        data-surface={menuOpen ? 'menu' : condensed ? 'glass' : 'none'}
+        data-surface={scrolled ? 'glass' : 'none'}
+        data-mobile-state={mobileState}
+        data-menu={menuOpen ? 'open' : 'closed'}
       >
         <Link
           to="/"
-          className="flex min-h-11 shrink-0 items-center rounded-pill"
+          className="nav-fold flex min-h-11 shrink-0 items-center rounded-pill"
           aria-label="SafeWalkMaps — home"
           onClick={() => setMenuOpen(false)}
         >
@@ -169,7 +163,7 @@ export function SiteHeader() {
                 transform: `translate3d(${gliderBox?.left ?? 0}px, 0, 0)`,
               }}
             />
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <li
                 key={link.path}
                 data-path={link.path}
@@ -182,12 +176,15 @@ export function SiteHeader() {
                   to={link.path}
                   aria-current={activePath === link.path ? 'page' : undefined}
                   className={cn(
-                    'relative inline-flex h-10 items-center rounded-pill px-3 text-body-sm font-medium transition-colors duration-base lg:px-3.5',
+                    'relative inline-flex h-10 items-center gap-1.5 rounded-pill px-3 text-body-sm font-medium transition-colors duration-base lg:px-3.5',
                     inverted
                       ? 'text-white/80 hover:text-white aria-[current]:text-white'
                       : 'text-ink-secondary hover:text-ink-primary aria-[current]:text-ink-primary',
                   )}
                 >
+                  {link === homeLink && (
+                    <HomeIcon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  )}
                   {link.label}
                 </Link>
               </li>
@@ -200,12 +197,12 @@ export function SiteHeader() {
             href="/#waitlist"
             variant={inverted ? 'accent' : 'primary'}
             size="sm"
-            className={cn('hidden sm:inline-flex', menuOpen && 'sm:hidden')}
+            className="nav-fold hidden sm:inline-flex"
           >
             Join waitlist
           </ButtonLink>
 
-          <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} inverted={inverted} />
+          <MobileMenu open={menuOpen} onOpenChange={onMenuOpenChange} inverted={inverted} />
         </div>
       </div>
     </header>
