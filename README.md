@@ -115,7 +115,8 @@ All copy is in `src/data/`, separate from the components that render it:
 
 - `city.ts` — the three illustrative routes, and the flat street map in the illustrations
 - `walks.ts`, `walkProfiles.ts` — the same three walks as the app shows them, stretch by stretch
-- `townMap.ts` — where those walks cross the picture of the city; generated, not edited
+- `townMap.ts` — where those walks cross the pictures of the city; generated, not edited
+- `walking.ts` — how far along the Safest walk the walking screen is, and the time it shows
 - `signals.ts` — the five things a score reads, their weights, and what each cannot tell you
 - `features.ts`, `faq.ts`, `legal.ts`, `navigation.ts` — section copy
 - `pageMeta.ts` — every page's title and description, read by the page and by the build
@@ -178,7 +179,8 @@ Measured on the production build in headless Chromium with the CPU slowed four t
 scrolling the whole home page: median and 99th-percentile frame 16.7 ms at 390×844 and at
 1440×900, no long tasks, no layout shift. The home page is 10.3 screens long on a phone and
 7.5 on a desktop. The JavaScript for the home page is about 93 kB gzipped.
-The picture of the city on the phone adds 89 or 152 kB, by screen density, and is loaded lazily.
+The pictures of the city on the phones are loaded lazily, at one of two sizes by screen density:
+96 or 163 kB for the route screen, and 62 or 100 kB for the walking screen on the Features page.
 
 ---
 
@@ -201,10 +203,12 @@ rm scripts/icon.svg
 
 ## Regenerating the city on the phone
 
-The night city in the app mockup is worked out from rules in `src/town/` and saved as a picture,
-because doing it in the browser took about a second on a phone. After changing the town or a walk,
-run `npm run draw:town` with Playwright installed as above, and commit what it writes to
-`src/assets/town/` and `src/data/townMap.ts`.
+The night city in the app mockups is worked out from rules in `src/town/` and saved as pictures,
+because doing it in the browser took about a second on a phone. There are two, each from its own
+camera in `src/town/draw.tsx`: the whole journey for the route screen, and the street ahead for the
+walking screen. After changing the town, a walk or a camera, run `npm run draw:town` with
+Playwright installed as above, and commit what it writes to `src/assets/town/` and
+`src/data/townMap.ts`. `src/town/draw.test.ts` fails until you do.
 
 ---
 

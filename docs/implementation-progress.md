@@ -1,15 +1,16 @@
 # Implementation progress
 
-**Current state (2026-12-21).** `main` holds the "After dark" rebuild and the favicon fix. Branch
+**Current state (2026-12-22).** `main` holds the "After dark" rebuild and the favicon fix. Branch
 `website-improvement` reworks the phone navigation, adds a Home item, and redesigns the Safety
 score, Features, About and FAQ pages; it is not merged, and passes lint, type-check,
-389 tests and a production build. What is still open before the site can replace the live one is
+375 tests and a production build. What is still open before the site can replace the live one is
 in [`before-launch.md`](before-launch.md).
 
 **Waiting on a decision:** which map the iOS app will use. See section 7 of
 [`before-launch.md`](before-launch.md).
 
-The newest work is described last, under [The chosen app screen](#the-chosen-app-screen).
+The newest work is described last, under
+[The walking screen, and lit roads that show](#the-walking-screen-and-lit-roads-that-show).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
 Inter or Instrument Sans, pinned safety layers or a final call-to-action section, it is
 describing code that the rebuild replaced.
@@ -23,7 +24,7 @@ describing code that the rebuild replaced.
 | Brand marks      | Icon traced from `safewalkmaps_logo.svg`; wordmark set as live text matching the horizontal lockup, in a bundled subset of Inter ExtraBold.                                |
 | Homepage         | The opening, the hero, the map key, the two-route comparison, four feature cards and the waitlist. Real copy throughout.                                                   |
 | Motion           | No animation library. A scroll-driven opening written for this site, one reveal observer, CSS transitions. A still alternative under reduced motion.                       |
-| Product mockups  | The main screen over a drawn 3D city, and a night navigation screen, at iPhone proportions.                                                                                |
+| Product mockups  | The route screen and the walking screen, both over a drawn 3D city at night, at iPhone proportions.                                                                        |
 | Forms            | Waitlist and contact, with validation, loading, success and error states, behind a transport-agnostic service.                                                             |
 | Supporting pages | `/safety-score`, `/features`, `/about`, `/faq`, `/privacy` and `/terms`, which with `/` make the seven public routes, plus a 404 that answers with a real 404 status.      |
 | SEO              | One HTML file per page with its own title, description, canonical link and share tags. JSON-LD (`FAQPage` is in the `/faq` file itself), robots, sitemap, manifest.        |
@@ -797,3 +798,35 @@ Lint, type-check, 389 tests, and the production and playground builds.
   same), and 409 kB loaded instead of 201 kB, nearly all of it the picture and Inter.
 
 Not verified: a real iPhone.
+
+## The walking screen, and lit roads that show
+
+Branch: `website-improvement`. 2026-12-22. Not merged, and not on GitHub yet.
+
+- **The Safest route now visibly runs on lit roads.** It always did in the data, but from the
+  leaning camera the houses in front hid those roads, so the route seemed to cross dark blocks.
+  Buildings are drawn at 55% of their height. The route screen's pictures grew to 96 and 163 kB.
+- **The walking screen** replaces the old navigation phone on the Features page, with the same
+  content in the new look: the next turn, the note about the street ahead, time left, the score,
+  Share walk and SOS. It stands 120 m short of the Safest walk's first turn, over a second picture
+  drawn from a closer camera (62 and 100 kB). Its figures follow from the walk: 1.0 km of 2.0 left
+  is 12 minutes, so the clock says 23:53 and arrival stays 00:05.
+- **The Features panel** now cuts the phone off just below its bottom bar. Before, it hid the lower
+  third, so the score, Share walk and SOS never showed.
+- **Moved:** the old navigation phone, its frame and its map went to `src/playground/lab/`.
+- **Removed:** what only the five concepts used, including the day colours. The phones came out
+  pixel for pixel the same.
+
+### Verified
+
+Lint, type-check, 375 tests, and the production and playground builds.
+
+- The Features page at 320, 390, 820, 1024 and 1440 px in Chromium: the phone and its bottom bar
+  fit, nothing scrolls sideways, the right picture loads for the screen density, no errors.
+- The same at 390 px in Playwright's WebKit, with reduced motion: the pulse stops. This WebKit
+  build on Windows draws every variable font on the site at one weight, the page headings too, so
+  it cannot show whether the weights are right.
+- The hero and Safety score phones after the buildings came down, at 1280 px, with each route
+  chosen and the sheet up.
+
+Not verified: a real iPhone, and the Features page's loading time on a slow phone.
