@@ -135,6 +135,30 @@ const glyphs = {
       <circle cx="12" cy="16.6" r="1.4" fill="var(--symbol-cut, #fff)" />
     </g>
   ),
+  'arrow.turn.up.left': (
+    <path {...line} strokeWidth={2.6} d="M16 21v-8.5a4 4 0 0 0-4-4H5M9 4.5l-4 4 4 4" />
+  ),
+  'square.and.arrow.up': (
+    <g {...line} strokeWidth={2}>
+      <path d="M8.5 9.5H7a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.5a2 2 0 0 0-2-2h-1.5" />
+      <path d="M12 14.5V3.2M8.4 6.6 12 3l3.6 3.6" />
+    </g>
+  ),
+  'exclamationmark.shield.fill': (
+    <g>
+      <path
+        fill="currentColor"
+        d="M12 2.6c2.1 1.6 4.8 2.4 7.8 2.6.4 0 .7.4.7.8v5.3c0 5-3 8.6-8 10.6a1.4 1.4 0 0 1-1 0c-5-2-8-5.6-8-10.6V6c0-.4.3-.8.7-.8 3-.2 5.7-1 7.8-2.6Z"
+      />
+      <path
+        d="M12 7.6v5.2"
+        stroke="var(--symbol-cut, #fff)"
+        strokeWidth={2.3}
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="16.4" r="1.35" fill="var(--symbol-cut, #fff)" />
+    </g>
+  ),
   'arrow.up.arrow.down': (
     <path {...line} strokeWidth={2.1} d="M8 20V4.5M4 8.4l4-4 4 4M16 4v15.5M12 15.6l4 4 4-4" />
   ),

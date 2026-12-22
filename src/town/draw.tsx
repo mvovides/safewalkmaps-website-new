@@ -128,6 +128,12 @@ const onMap = (key: RouteKey) => ({
   stretches: laidWalks[key].stretches.map(({ street, middle }) => ({ street, at: place(middle) })),
 });
 
+function facingOnScreen() {
+  const [x, y] = placeWalking(here);
+  const [aheadX, aheadY] = placeWalking(pointAt(walk.line, walked + 6));
+  return Math.round((Math.atan2(aheadX - x, y - aheadY) * 180) / Math.PI);
+}
+
 const kilometres = (units: number) => Math.round((units / UNITS_PER_KM) * 10) / 10;
 
 /** Everything the site needs to know about the pictures, as plain values. */
@@ -139,6 +145,8 @@ export const drawWalks = () => ({
   walking: {
     frame: WALKING_FRAME,
     here: placeWalking(here),
+    /** Degrees clockwise from straight up the screen: the way the walker is going. */
+    facing: facingOnScreen(),
     behind: lineWith(walkingCamera, slice(walk.line, 0, walked)),
     ahead: lineWith(walkingCamera, slice(walk.line, walked, walk.length)),
     home: placeWalking(home),

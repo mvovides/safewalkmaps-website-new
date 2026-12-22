@@ -11,12 +11,16 @@ export type DeviceProps = {
   look: Look;
   children: ReactNode;
   className?: string;
+  /** The clock in the status bar. */
+  time?: string;
+  /** Off for a screen that only shows: it is then one picture with the label as its text. */
+  interactive?: boolean;
 };
 
-function StatusBar() {
+function StatusBar({ time }: { time: string }) {
   return (
     <div className="ios-status" aria-hidden="true">
-      <span className="ios-status-time">{leaveAt}</span>
+      <span className="ios-status-time">{time}</span>
       <span className="ios-status-glyphs">
         <svg viewBox="0 0 18 12" width="18" height="12" fill="currentColor">
           <rect x="0" y="7.6" width="3" height="4.4" rx="0.9" />
@@ -53,9 +57,20 @@ function StatusBar() {
  * given. Inside it one CSS pixel is one iOS point, so every number in the screens is a
  * number a SwiftUI view can use as it stands.
  */
-export function Device({ label, look, children, className }: DeviceProps) {
+export function Device({
+  label,
+  look,
+  children,
+  className,
+  time = leaveAt,
+  interactive = true,
+}: DeviceProps) {
   return (
-    <div className={`ios-device-box ${className ?? ''}`} role="group" aria-label={label}>
+    <div
+      className={`ios-device-box ${className ?? ''}`}
+      role={interactive ? 'group' : 'img'}
+      aria-label={label}
+    >
       <div className="ios-device">
         <span className="ios-button ios-button-action" aria-hidden="true" />
         <span className="ios-button ios-button-up" aria-hidden="true" />
@@ -64,7 +79,7 @@ export function Device({ label, look, children, className }: DeviceProps) {
         <div className="ios-screen ios" data-look={look}>
           {children}
           <span className="ios-top-fade" aria-hidden="true" />
-          <StatusBar />
+          <StatusBar time={time} />
           <span className="ios-island" aria-hidden="true" />
           <span className="ios-home-indicator" aria-hidden="true" />
         </div>

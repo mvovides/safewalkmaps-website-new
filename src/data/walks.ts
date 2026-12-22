@@ -37,7 +37,8 @@ const LEAVE = { hours: 23, minutes: 41 } as const;
 /** The time on the phone, and at the end of the opening. */
 export const leaveAt = `${LEAVE.hours}:${LEAVE.minutes}`;
 
-function clockAfter(minutes: number): string {
+/** The clock, some minutes after setting off. */
+export function clockAfter(minutes: number): string {
   const total = (LEAVE.hours * 60 + LEAVE.minutes + minutes) % (24 * 60);
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
