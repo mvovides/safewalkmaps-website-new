@@ -6,9 +6,8 @@ score, Features, About and FAQ pages; it is not merged, and passes lint, type-ch
 389 tests and a production build. What is still open before the site can replace the live one is
 in [`before-launch.md`](before-launch.md).
 
-**Waiting on a decision:** which map the iOS app will use, whether the turn-by-turn screen on the
-Features page gets the new look, and whether to delete the concepts. See "Still open" in
-[`app-concepts.md`](app-concepts.md).
+**Waiting on a decision:** which map the iOS app will use. See section 7 of
+[`before-launch.md`](before-launch.md).
 
 The newest work is described last, under [The chosen app screen](#the-chosen-app-screen).
 Everything between here and there is the history of earlier passes. Where it mentions GSAP,
@@ -742,7 +741,8 @@ Branch: `website-improvement`. 2026-12-21. Not merged, and not on GitHub yet.
   the column on a phone and is a broad pill from 640 px up. On a phone the mockup now starts 64 px
   higher. The section it linked to is still there, and the footer still links to it.
 - **Five working concepts** for the app's main screen, at `/concepts.html` in development. They are
-  described in [`app-concepts.md`](app-concepts.md).
+  described in `docs/app-concepts.md`. Both were deleted once one was chosen; they are in the
+  history before the commit that removed them.
 - `src/concepts/` holds all of it: `town/` (the map and the three walks), `ios/` (the phone, glass,
   sheet and glyphs, in iOS points), `screens/` (one file per concept) and `showcase/` (the page).
 

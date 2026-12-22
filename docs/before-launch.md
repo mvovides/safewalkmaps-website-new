@@ -107,6 +107,19 @@ scrolling back to the top, the notch in landscape, and the keyboard covering the
 
 ---
 
+## 7. Which map the iOS app will use — undecided
+
+The phones on the site show a navy city with lit streets, seen at an angle. Every control on
+those screens has a native SwiftUI equivalent, but MapKit does not let an app recolour Apple's
+map: with it the app gets Apple's own dark 3D map, with routes and lit streets drawn over it. The
+navy city needs a map SDK that takes a custom style, such as MapLibre or Mapbox.
+
+The site keeps the navy city until this is decided. If the app goes with Apple's map, the
+pictures in `src/assets/town/` should be redrawn to look like it (see "Regenerating the city on
+the phone" in the README), so the site does not promise a map the app will not have.
+
+---
+
 ## Not blocking, but worth knowing
 
 - **Eight npm advisories are left**, all needing a major upgrade. `react-router` 6 is the only
