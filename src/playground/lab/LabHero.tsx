@@ -1,7 +1,4 @@
-import { CityMap } from '@/components/illustrations/CityMap';
 import { ComparisonMap } from '@/components/illustrations/ComparisonMap';
-import { NavigationScreen } from '@/components/product/NavigationScreen';
-import { PhoneFrame } from '@/components/product/PhoneFrame';
 import { ButtonLink } from '@/components/ui/Button';
 import { StatusPill } from '@/components/ui/Chip';
 import { ILLUSTRATIVE_NOTE } from '@/data/city';
@@ -9,8 +6,11 @@ import { cn } from '@/lib/cn';
 import type { ThemeConfig } from '@/theme/config';
 
 import { headlines, toneCaptions } from '../content';
+import { CityMap } from './CityMap';
 import { LabSection } from './LabSection';
 import { cardClasses, labButtonProps } from './labStyles';
+import { NavigationScreen } from './NavigationScreen';
+import { PhoneFrame } from './PhoneFrame';
 import { RoutePickerScreen } from './RoutePickerScreen';
 
 export function LabHero({ config }: { config: ThemeConfig }) {

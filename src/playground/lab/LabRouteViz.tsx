@@ -1,8 +1,8 @@
-import { CityMap } from '@/components/illustrations/CityMap';
 import { ComparisonMap } from '@/components/illustrations/ComparisonMap';
 import { ILLUSTRATIVE_NOTE } from '@/data/city';
 import type { ThemeConfig } from '@/theme/config';
 
+import { CityMap } from './CityMap';
 import { LabSection } from './LabSection';
 import { cardClasses } from './labStyles';
 

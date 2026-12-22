@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { AnimatedCounter } from '@/components/animations/AnimatedCounter';
 import { SafetyScoreRing } from '@/components/illustrations/SafetyScoreRing';
-import { PhoneFrame } from '@/components/product/PhoneFrame';
 import { Chip } from '@/components/ui/Chip';
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
 import { defaultRouteKey, getRoute, ILLUSTRATIVE_NOTE, routes, type RouteKey } from '@/data/city';
@@ -11,6 +10,7 @@ import type { ThemeConfig } from '@/theme/config';
 
 import { LabSection } from './LabSection';
 import { badgeOverride, cardClasses } from './labStyles';
+import { PhoneFrame } from './PhoneFrame';
 import { RoutePickerScreen } from './RoutePickerScreen';
 
 const options = routes.map((r) => ({ value: r.key, label: r.name, meta: `${r.minutes} min` }));
