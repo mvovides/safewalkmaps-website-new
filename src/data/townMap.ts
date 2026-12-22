@@ -1,7 +1,7 @@
 import type { RouteKey } from './city';
 
 /**
- * Where the example walks cross the picture of the town, in the picture's own points.
+ * Where the example walks cross the pictures of the town, in each picture's own points.
  *
  * Written by `npm run draw:town`. Change `src/town/` and run it again, not this file.
  */
@@ -14,6 +14,7 @@ export type WalkOnMap = {
   stretches: ReadonlyArray<{ street: string; at: MapPoint }>;
 };
 
+// The route screen: the whole journey.
 export const townFrame = { x: -75, y: -5, width: 500, height: 780 } as const;
 export const startOnMap: MapPoint = [66.7, 596.7];
 export const homeOnMap: MapPoint = [114.2, 237.5];
@@ -79,3 +80,17 @@ export const walksOnMap: Record<RouteKey, WalkOnMap> = {
     ],
   },
 };
+
+/** The walking screen: on the safest walk, a little short of its first turn. */
+export const walkingView = {
+  frame: { x: 0, y: 0, width: 393, height: 852 },
+  here: [214, 580],
+  behind:
+    'M-485.6 1137.4L-431.8 1098.5L-390.2 1068.8L-355.9 1044.6L-301 1006.3L-234.1 960.4L-99.8 869.3L-71.2 849.7L-39.4 827.5L-13.9 809.3L5.9 794.9L28.8 777.7L50.3 761L63 750.8L81.2 735.7L104.6 715L117 703.4L128.2 692.4L143.2 676.8L156.9 661.4L161.2 656.3L167.9 648.1L182.3 629.3L190.3 617.9L197.8 606.6L207.5 591.1L214 580',
+  ahead:
+    'M214 580L226.1 558.3L239.2 533.6L240 531L239.7 528.6L238.4 526.3L235.9 524.2L203.3 500.9L163.4 471.6L141.2 455.6L128.2 446.5L115.7 438L101.7 428.8L86.7 419.5L75.1 412.7L54.5 401.6L43.4 396.1L29.6 389.7L15.7 383.7L-1 377.1L-11.9 373.1L-28.3 367.4L-46.3 361.5L-83.4 350.3L-148.9 331.3',
+  home: [-148.9, 331.3],
+  metresToTurn: 120,
+  kmToGo: 1,
+  nextStreet: 'Market Street',
+} as const;

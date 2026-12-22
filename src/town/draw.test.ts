@@ -1,16 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import { homeOnMap, startOnMap, townFrame, walksOnMap } from '@/data/townMap';
+import { homeOnMap, startOnMap, townFrame, walkingView, walksOnMap } from '@/data/townMap';
 import { walkKeys, walks } from '@/data/walks';
 
 import { drawWalks, FRAME } from './draw';
-import { distanceToLine, simplify, type Point } from './geometry';
+import { alongTo, distanceToLine, simplify, type Point } from './geometry';
 
 describe('the committed map data', () => {
   it('is what the town draws today: run `npm run draw:town` if this fails', () => {
-    expect({ frame: townFrame, start: startOnMap, home: homeOnMap, walks: walksOnMap }).toEqual(
-      drawWalks(),
-    );
+    expect({
+      frame: townFrame,
+      start: startOnMap,
+      home: homeOnMap,
+      walks: walksOnMap,
+      walking: walkingView,
+    }).toEqual(drawWalks());
   });
 
   it('has a place on the map for every score', () => {
@@ -55,5 +59,22 @@ describe('simplify', () => {
     const simpler = simplify(arc, 0.5);
     expect(simpler.length).toBeLessThan(arc.length / 2);
     for (const point of arc) expect(distanceToLine(point, simpler)).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe('alongTo', () => {
+  const line: Point[] = [
+    [0, 0],
+    [10, 0],
+    [10, 20],
+  ];
+
+  it('finds how far along a line a point on it is', () => {
+    expect(alongTo(line, [10, 5])).toBe(15);
+  });
+
+  it('measures to the nearest point when the point is off the line', () => {
+    expect(alongTo(line, [4, -3])).toBe(4);
+    expect(alongTo(line, [-5, -5])).toBe(0);
   });
 });

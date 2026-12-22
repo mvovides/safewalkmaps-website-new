@@ -58,6 +58,31 @@ export function pointAt(line: readonly Point[], along: number): Point {
   return line[line.length - 1]!;
 }
 
+/** How far along a line its nearest point to a given point is. */
+export function alongTo(line: readonly Point[], point: Point): number {
+  let best = { along: 0, off: Infinity };
+  let travelled = 0;
+  for (let index = 1; index < line.length; index += 1) {
+    const a = line[index - 1]!;
+    const b = line[index]!;
+    const span = distance(a, b);
+    const t =
+      span === 0
+        ? 0
+        : Math.min(
+            1,
+            Math.max(
+              0,
+              ((point[0] - a[0]) * (b[0] - a[0]) + (point[1] - a[1]) * (b[1] - a[1])) / span ** 2,
+            ),
+          );
+    const off = distance(point, mix(a, b, t));
+    if (off < best.off) best = { along: travelled + span * t, off };
+    travelled += span;
+  }
+  return best.along;
+}
+
 /** The part of a line between two distances along it. */
 export function slice(line: readonly Point[], from: number, to: number): Point[] {
   const result: Point[] = [pointAt(line, from)];

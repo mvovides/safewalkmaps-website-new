@@ -15,7 +15,7 @@ import { buildTown, cornerId, type Street, type Town } from './town';
 export const UNITS_PER_KM = 312.6;
 
 /** The corners each walk turns at, from the library to home. */
-const turns: Record<RouteKey, Array<[number, number]>> = {
+export const turns: Record<RouteKey, Array<[number, number]>> = {
   fastest: [
     [-1, 11],
     [0, 11],
